@@ -1,0 +1,40 @@
+{
+  "retrieved": "2026-10-04",
+  "authority": "Eclipse Predictions by Fred Espenak, NASA GSFC; NASA SVS visibility maps",
+  "timeConvention": "NASA UT is treated as UTC (DUT1 omitted, <0.9 s). TT/TDT converted only with the source delta-T; provider Date already UT, never subtract provider delta-T again.",
+  "toleranceSeconds": { "globalPeak": 120, "phaseContact": 180 },
+  "toleranceReason": "Declared before assertions: model/limb/shadow definitions and historical predicted delta-T; one-minute NYC rounding. Event tolerances are separate from P05 arcsecond position bounds. No global guarantee.",
+  "solar": {
+    "source": "https://eclipse.gsfc.nasa.gov/SEbeselm/SEbeselm2001/SE2024Apr08Tbeselm.html",
+    "type": "solar", "kind": "total", "date": "2024-04-08",
+    "rawPeakTt": "2024-04-08T18:18:29.000Z", "sourceDeltaTSeconds": 70.6,
+    "convertedPeakUtc": "2024-04-08T18:17:18.400Z", "printedSourceUt": "2024-04-08T18:17:18.300Z",
+    "roundingNote": "Rounded TT and delta-T yield a 0.1 s difference from separately printed UT; retain both raw inputs.",
+    "peakSite": { "latitudeDeg": 25.286666666666665, "longitudeDeg": -104.13833333333334, "heightM": 0 },
+    "peakSiteExpected": { "kind": "total", "aboveHorizon": true, "sunAltitudeDeg": 69.8, "altitudeToleranceDeg": 0.2 },
+    "newYork": {
+      "source": "https://eclipse.gsfc.nasa.gov/SEcirc/SEcircNA/NewYorkNY2.html",
+      "site": { "latitudeDeg": 40.71666666666667, "longitudeDeg": -74.01666666666667, "heightM": 0 },
+      "kind": "partial", "rawStandardClock": ["13:10", "14:25", "15:36"], "sourceOffsetHours": -5,
+      "conversionNote": "NASA table uses local standard time GMT-5; add 5 hours, NOT modern DST offset -4.",
+      "contactsUtc": { "C1": "2024-04-08T18:10:00Z", "maximum": "2024-04-08T19:25:00Z", "C4": "2024-04-08T20:36:00Z" },
+      "obscuration": 0.900, "obscurationTolerance": 0.005, "aboveHorizon": true
+    },
+    "tehran": { "site": { "latitudeDeg": 35.6892, "longitudeDeg": 51.389, "heightM": 0 }, "expected": "no-visible-local-event", "source": "https://eclipse.gsfc.nasa.gov/SEdecade/SEdecade2021.html", "rawVisibilityRegions": "N. America, C. America [Total: Mexico, c US, e Canada]", "evidence": "The independent NASA regional catalog excludes Iran. Tehran nonvisibility is a geographic inference from that coverage, not a measured local timing/altitude reference." }
+  },
+  "lunar": {
+    "source": "https://eclipse.gsfc.nasa.gov/LEplot/LEplot2001/LE2025Mar14T.pdf",
+    "visibilitySource": "https://svs.gsfc.nasa.gov/5473/",
+    "regionalVisibilitySource": "https://eclipse.gsfc.nasa.gov/LEdecade/LEdecade2021.html",
+    "rawVisibilityRegions": "Pacific, Americas, w Europe, w Africa",
+    "type": "lunar", "kind": "total", "date": "2025-03-14",
+    "rawPeakTt": "2025-03-14T06:59:56.200Z", "sourceDeltaTSeconds": 74.5,
+    "convertedPeakUtc": "2025-03-14T06:58:41.700Z",
+    "roundingNote": "PDF prints peak TD and UT to 0.1 s (difference 74.5 s); its delta-T label is rounded to 75 s. Contacts already marked UT, not TD.",
+    "shadowModel": "NASA Danjon rule, VSOP87/ELP2000-85; differs from provider mean Earth +88 km effective atmosphere",
+    "contactsUtc": { "P1": "2025-03-14T03:57:24Z", "U1": "2025-03-14T05:09:33Z", "U2": "2025-03-14T06:25:59Z", "U3": "2025-03-14T07:31:23Z", "U4": "2025-03-14T08:47:48Z", "P4": "2025-03-14T10:00:01Z" },
+    "newYork": { "site": { "latitudeDeg": 40.71666666666667, "longitudeDeg": -74.01666666666667, "heightM": 0 }, "visibility": "above" },
+    "tehran": { "site": { "latitudeDeg": 35.6892, "longitudeDeg": 51.389, "heightM": 0 }, "visibility": "below" },
+    "visibilityEvidence": "The independent NASA regional catalog includes the Americas and excludes central Asia: qualitative New York visible / Tehran nonvisible cases inferred from coverage. SVS provides a phase-contour map link. The finer all-contacts-above/below status is calculated and tested from local geometric Moon-centre altitudes, not an independently measured local altitude reference."
+  }
+}

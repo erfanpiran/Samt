@@ -1,0 +1,1592 @@
+{
+  "schemaVersion": "sal.problem.v1",
+  "bankVersion": "2.0.0",
+  "author": "Erfan Piran",
+  "sources": [
+    "W. M. Smart — Textbook on Spherical Astronomy (6th ed.)",
+    "Shahabeddin Mohin — Spherical Astronomy Problem Sets (Series 1–5)",
+    "Spherical Astronomy Olympiad Problem Set (Koravi)"
+  ],
+  "conventions": {
+    "angles": "degrees",
+    "azimuthZero": "North (0 deg), clockwise N -> E",
+    "hourAngle": "West-positive",
+    "longitude": "East-positive"
+  },
+  "problems": [
+    {
+      "id": "oly-01-parallel-circumference",
+      "difficulty": "intro",
+      "topic": "spherical-trig",
+      "module": "earth-map",
+      "source": "Koravi #1–#2",
+      "title": {
+        "en": "Circumference of a Small Circle (Parallel of Latitude)",
+        "fa": "محیط دایره فرعی (مدار عرض جغرافیایی)"
+      },
+      "statement": {
+        "en": "Taking Earth as a sphere of radius R = 6371 km: (a) Compute the circumference of the 40° N parallel in km. (b) Find the Northern latitude φ whose parallel has exactly half the circumference of the 30° N parallel.",
+        "fa": "با فرض کروی بودن زمین با شعاع R = 6371 km: (الف) محیط مدار عرض ۴۰ درجه شمالی را بر حسب کیلومتر محاسبه کنید. (ب) عرض جغرافیایی شمالی φ را بیابید که محیط مدار آن دقیقاً نصف محیط مدار ۳۰ درجه شمالی باشد."
+      },
+      "initialScene": {
+        "view": "earth",
+        "dateUtc": "2026-03-20T12:00:00Z",
+        "observer": {
+          "latDeg": 40.0,
+          "lonDeg": 51.39,
+          "heightM": 0
+        },
+        "lockedFields": []
+      },
+      "questions": [
+        {
+          "id": "q1a",
+          "prompt": {
+            "en": "Circumference of 40° N parallel (km)",
+            "fa": "محیط مدار ۴۰ درجه شمالی (کیلومتر)"
+          },
+          "type": "numeric",
+          "unit": "km",
+          "answer": 30664.9,
+          "tolerance": 15.0
+        },
+        {
+          "id": "q1b",
+          "prompt": {
+            "en": "Latitude φ with half the circumference of 30° N (deg)",
+            "fa": "عرض جغرافیایی φ با نصف محیط مدار ۳۰ درجه (درجه)"
+          },
+          "type": "numeric",
+          "unit": "deg",
+          "answer": 64.34,
+          "tolerance": 0.1
+        }
+      ],
+      "hints": [
+        {
+          "en": "A parallel at latitude φ is a small circle of radius r = R·cos(φ).",
+          "fa": "مدار عرض جغرافیایی φ یک دایره فرعی به شعاع r = R·cos(φ) است."
+        },
+        {
+          "en": "Set cos(φ) = 0.5 · cos(30°) to solve part (b).",
+          "fa": "برای قسمت (ب) رابطه cos(φ) = 0.5 · cos(30°) را حل کنید."
+        }
+      ],
+      "solutionSteps": [
+        {
+          "en": "1. C(40°) = 2π·6371·cos(40°) = 30664.9 km.",
+          "fa": "۱. C(40°) = 2π·6371·cos(40°) = 30664.9 کیلومتر."
+        },
+        {
+          "en": "2. cos(φ) = 0.5·cos(30°) = 0.43301 ⇒ φ = 64.34° N.",
+          "fa": "۲. cos(φ) = 0.5·cos(30°) = 0.43301 ← φ = 64.34° شمالی."
+        }
+      ],
+      "visualVerifyAction": {
+        "revealLockedFields": true,
+        "highlightOverlay": "earth-parallels"
+      }
+    },
+    {
+      "id": "oly-02-polar-triangle-equilateral",
+      "difficulty": "intermediate",
+      "topic": "spherical-trig",
+      "module": "celestial-sphere",
+      "source": "Smart §11 / Koravi #7",
+      "title": {
+        "en": "Equilateral Spherical Triangle via Polar Cosine Rule",
+        "fa": "مثلث کروی متساوی‌الاضلاع با قانون کسینوس‌های قطبی"
+      },
+      "statement": {
+        "en": "An equilateral spherical triangle on the unit sphere has all three interior angles equal to A = B = C = 75°. Using the Polar Triangle (Smart §11) and its dual cosine rule, calculate the angular length of each side a in degrees.",
+        "fa": "در یک مثلث کروی متساوی‌الاضلاع روی کره واحد، هر سه زاویه داخلی برابر A = B = C = 75° هستند. با استفاده از مثلث قطبی (اسمارت بخش ۱۱) و قانون کسینوس‌های زاویه‌ای، طول کمانی هر ضلع a را بر حسب درجه بیابید."
+      },
+      "initialScene": {
+        "view": "sphere",
+        "dateUtc": "2026-03-20T12:00:00Z",
+        "observer": {
+          "latDeg": 35.69,
+          "lonDeg": 51.39,
+          "heightM": 0
+        },
+        "lockedFields": []
+      },
+      "questions": [
+        {
+          "id": "q2a",
+          "prompt": {
+            "en": "Side length a (deg)",
+            "fa": "طول کمانی ضلع a (درجه)"
+          },
+          "type": "numeric",
+          "unit": "deg",
+          "answer": 69.56,
+          "tolerance": 0.1
+        }
+      ],
+      "hints": [
+        {
+          "en": "The polar cosine rule states: cos(A) = -cos(B)cos(C) + sin(B)sin(C)cos(a).",
+          "fa": "قانون کسینوس‌های قطبی بیان می‌کند: cos(A) = -cos(B)cos(C) + sin(B)sin(C)cos(a)."
+        },
+        {
+          "en": "Since A = B = C = 75°, cos(a) = (cos 75° + cos² 75°) / sin² 75° = cos 75° / (1 - cos 75°).",
+          "fa": "چون A = B = C = 75° است، داریم: cos(a) = cos 75° / (1 - cos 75°)."
+        }
+      ],
+      "solutionSteps": [
+        {
+          "en": "1. cos(a) = (cos 75° + cos² 75°) / sin² 75° = 0.34920 ⇒ a = 69.56°.",
+          "fa": "۱. cos(a) = (cos 75° + cos² 75°) / sin² 75° = 0.34920 ← a = 69.56°."
+        }
+      ],
+      "visualVerifyAction": {
+        "revealLockedFields": true,
+        "highlightOverlay": "polar-triangle"
+      }
+    },
+    {
+      "id": "oly-03-smart-ships-departure",
+      "difficulty": "intro",
+      "topic": "spherical-trig",
+      "module": "earth-map",
+      "source": "Smart Ch.1 Ex.4 / Koravi #23",
+      "title": {
+        "en": "Sailing Along Parallels at Constant Longitude",
+        "fa": "حرکت دو کشتی روی مدارهای هم‌طول (تمرین اسمارت)"
+      },
+      "statement": {
+        "en": "Ship X sails due East along latitude 48° N at 15.0 knots. Ship Y sails due East along latitude 15° S such that both ships always share the exact same meridian of longitude. Find the speed of Ship Y in knots.",
+        "fa": "کشتی X با سرعت 15.0 گره دریایی دقیقاً به سمت شرق روی مدار ۴۸ درجه شمالی حرکت می‌کند. کشتی Y نیز روی مدار ۱۵ درجه جنوبی به سمت شرق می‌رود به طوری که هر دو کشتی همواره روی یک نصف‌النهار باقی بمانند. سرعت کشتی Y را بر حسب گره دریایی بیابید."
+      },
+      "initialScene": {
+        "view": "earth",
+        "dateUtc": "2026-03-20T12:00:00Z",
+        "observer": {
+          "latDeg": 48.0,
+          "lonDeg": 0.0,
+          "heightM": 0
+        },
+        "lockedFields": []
+      },
+      "questions": [
+        {
+          "id": "q3a",
+          "prompt": {
+            "en": "Speed of Ship Y (knots)",
+            "fa": "سرعت کشتی Y (گره دریایی)"
+          },
+          "type": "numeric",
+          "unit": "kn",
+          "answer": 21.65,
+          "tolerance": 0.1
+        }
+      ],
+      "hints": [
+        {
+          "en": "Departure along a parallel is Δs = Δλ · cos(φ). Equal longitude rate Δλ/Δt implies v / cos(φ) is constant.",
+          "fa": "مسافت پیموده‌شده روی مدار برابر Δs = Δλ · cos(φ) است؛ بنابراین یکسانی نرخ تغییر طول جغرافیایی یعنی v / cos(φ) ثابت است."
+        }
+      ],
+      "solutionSteps": [
+        {
+          "en": "1. v_Y = v_X · cos(15°) / cos(48°) = 15.0 × 0.96593 / 0.66913 = 21.65 knots.",
+          "fa": "۱. v_Y = v_X · cos(15°) / cos(48°) = 15.0 × 0.96593 / 0.66913 = 21.65 گره."
+        }
+      ],
+      "visualVerifyAction": {
+        "revealLockedFields": true,
+        "highlightOverlay": "earth-parallels"
+      }
+    },
+    {
+      "id": "oly-04-horizon-dip-milad",
+      "difficulty": "intro",
+      "topic": "horizon-dip",
+      "module": "celestial-sphere",
+      "source": "Koravi #54 & #58",
+      "title": {
+        "en": "Geometric Horizon Distance & Dip of the Horizon",
+        "fa": "فاصله افق هندسی (برج میلاد) و افت افق"
+      },
+      "statement": {
+        "en": "Neglecting atmospheric refraction (R = 6371 km): (a) How far is the geometric horizon from the top of Tehran's Milad Tower (height h = 435 m)? (b) At what height (in meters) above sea level does the geometric dip of the horizon reach θ = 34 arcminutes?",
+        "fa": "با صرف‌نظر از شکست جوی (R = 6371 km): (الف) فاصله افق هندسی از قله برج میلاد تهران (ارتفاع 435 متر) چند کیلومتر است؟ (ب) در چه ارتفاعی از سطح دریا (بر حسب متر) زاویه افت هندسی افق به 34 دقیقه قوسی می‌رسد؟"
+      },
+      "initialScene": {
+        "view": "sphere",
+        "dateUtc": "2026-06-21T08:30:00Z",
+        "observer": {
+          "latDeg": 35.7448,
+          "lonDeg": 51.3753,
+          "heightM": 435
+        },
+        "lockedFields": []
+      },
+      "questions": [
+        {
+          "id": "q4a",
+          "prompt": {
+            "en": "Horizon distance from 435 m (km)",
+            "fa": "فاصله افق از ارتفاع ۴۳۵ متر (کیلومتر)"
+          },
+          "type": "numeric",
+          "unit": "km",
+          "answer": 74.45,
+          "tolerance": 0.3
+        },
+        {
+          "id": "q4b",
+          "prompt": {
+            "en": "Height for 34' horizon dip (m)",
+            "fa": "ارتفاع برای افت افق ۳۴ دقیقه قوسی (متر)"
+          },
+          "type": "numeric",
+          "unit": "m",
+          "answer": 311.6,
+          "tolerance": 2.0
+        }
+      ],
+      "hints": [
+        {
+          "en": "Use the tangent right triangle: d = √(2Rh + h²) and cos(θ) = R / (R + h).",
+          "fa": "از مثلث قائم‌الزاویه مماس بر زمین استفاده کنید: d = √(2Rh + h²) و cos(θ) = R / (R + h)."
+        }
+      ],
+      "solutionSteps": [
+        {
+          "en": "1. d = √(2 × 6371 × 0.435 + 0.435²) = 74.45 km.",
+          "fa": "۱. d = √(2 × 6371 × 0.435 + 0.435²) = 74.45 کیلومتر."
+        },
+        {
+          "en": "2. h = R·(sec 34' - 1) = 6371000 × 0.00004891 = 311.6 m.",
+          "fa": "۲. h = R·(sec 34' - 1) = 311.6 متر."
+        }
+      ],
+      "visualVerifyAction": {
+        "revealLockedFields": true,
+        "highlightOverlay": "horizon-dip"
+      }
+    },
+    {
+      "id": "oly-05-sunrise-azimuth-declination",
+      "difficulty": "intro",
+      "topic": "diurnal-arc",
+      "module": "celestial-sphere",
+      "source": "Koravi #64",
+      "title": {
+        "en": "Star Declination from Rising Azimuth",
+        "fa": "تعیین میل ستاره از سمت طلوع"
+      },
+      "statement": {
+        "en": "An observer at latitude φ = 36.0° N sees a star rise on the geometric horizon at azimuth A = 15.0° (15° East of True North). Find the star's declination δ in degrees.",
+        "fa": "ناظری در عرض جغرافیایی φ = 36.0° شمالی، طلوع ستاره‌ای را روی افق هندسی در سمت A = 15.0° (۱۵ درجه شرق شمال حقیقی) مشاهده می‌کند. میل ستاره (δ) را بر حسب درجه بیابید."
+      },
+      "initialScene": {
+        "view": "sphere",
+        "dateUtc": "2026-06-21T02:00:00Z",
+        "observer": {
+          "latDeg": 36.0,
+          "lonDeg": 51.39,
+          "heightM": 0
+        },
+        "lockedFields": []
+      },
+      "questions": [
+        {
+          "id": "q5a",
+          "prompt": {
+            "en": "Star declination δ (deg)",
+            "fa": "میل ستاره δ (درجه)"
+          },
+          "type": "numeric",
+          "unit": "deg",
+          "answer": 51.39,
+          "tolerance": 0.1
+        }
+      ],
+      "hints": [
+        {
+          "en": "At h = 0°, the P-Z-X cosine rule reduces to sin(δ) = cos(A_rise) · cos(φ).",
+          "fa": "در ارتفاع h = 0°، قانون کسینوس‌های مثلث P-Z-X به sin(δ) = cos(A_rise) · cos(φ) ساده می‌شود."
+        }
+      ],
+      "solutionSteps": [
+        {
+          "en": "1. sin(δ) = cos(15°)·cos(36°) = 0.78145 ⇒ δ = +51.39°.",
+          "fa": "۱. sin(δ) = cos(15°)·cos(36°) = 0.78145 ← δ = +51.39°."
+        }
+      ],
+      "visualVerifyAction": {
+        "revealLockedFields": true,
+        "highlightOverlay": "pzx-triangle"
+      }
+    },
+    {
+      "id": "oly-06-solstice-prime-vertical",
+      "difficulty": "intermediate",
+      "topic": "pzx-triangle",
+      "module": "celestial-sphere",
+      "source": "Koravi #66",
+      "title": {
+        "en": "Latitude from Prime Vertical Altitude on Solstice",
+        "fa": "یافتن عرض جغرافیایی از ارتفاع خورشید روی اول‌السموت"
+      },
+      "statement": {
+        "en": "On the June solstice (δ = +23.44°), the Sun crosses the Western Prime Vertical (A = 270°) at an altitude of h = 25.0°. Calculate the observer's Northern latitude φ.",
+        "fa": "در روز انقلاب تابستانی (δ = +23.44°)، خورشید هنگام عبور از اول‌السموت غربی (سمت A = 270°) در ارتفاع h = 25.0° دیده می‌شود. عرض جغرافیایی شمالی ناظر (φ) را محاسبه کنید."
+      },
+      "initialScene": {
+        "view": "sphere",
+        "dateUtc": "2026-06-21T14:00:00Z",
+        "observer": {
+          "latDeg": 70.26,
+          "lonDeg": 51.39,
+          "heightM": 0
+        },
+        "lockedFields": [
+          "observer.latDeg"
+        ]
+      },
+      "questions": [
+        {
+          "id": "q6a",
+          "prompt": {
+            "en": "Observer latitude φ (deg N)",
+            "fa": "عرض جغرافیایی ناظر φ (درجه شمالی)"
+          },
+          "type": "numeric",
+          "unit": "deg",
+          "answer": 70.26,
+          "tolerance": 0.15
+        }
+      ],
+      "hints": [
+        {
+          "en": "On the Prime Vertical, angle Z = 90° in the P-Z-X triangle, so sin(δ) = sin(φ)·sin(h).",
+          "fa": "روی اول‌السموت زاویه Z = 90° است؛ پس در مثلث کروی قائم‌الزاویه P-Z-X داریم: sin(δ) = sin(φ)·sin(h)."
+        }
+      ],
+      "solutionSteps": [
+        {
+          "en": "1. sin(φ) = sin(23.44°) / sin(25.0°) = 0.94121 ⇒ φ = 70.26° N.",
+          "fa": "۱. sin(φ) = sin(23.44°) / sin(25.0°) = 0.94121 ← φ = 70.26° شمالی."
+        }
+      ],
+      "visualVerifyAction": {
+        "revealLockedFields": true,
+        "highlightOverlay": "prime-vertical"
+      }
+    },
+    {
+      "id": "oly-07-tehran-culmination-to-set",
+      "difficulty": "intermediate",
+      "topic": "diurnal-arc",
+      "module": "celestial-sphere",
+      "source": "Koravi #68",
+      "title": {
+        "en": "Southern Star Setting Azimuth from Semi-Diurnal Arc",
+        "fa": "میل و سمت غروب ستاره جنوبی از زمان نصف‌النهار تا غروب"
+      },
+      "statement": {
+        "en": "From Tehran (φ = 35.69° N), a star takes 123.0 sidereal minutes to move from upper culmination to the geometric horizon. (a) Find its declination δ (negative for South). (b) Find its setting azimuth A_set (clockwise from North).",
+        "fa": "از تهران (φ = 35.69° شمالی)، ستاره‌ای از لحظه عبور از نصف‌النهار (اوج) تا غروب هندسی دقیقاً 123.0 دقیقه نجومی زمان می‌برد. (الف) میل ستاره δ را بیابید (برای جنوب منفی). (ب) سمت غروب ستاره A_set را (ساعت‌گرد از شمال) محاسبه کنید."
+      },
+      "initialScene": {
+        "view": "sphere",
+        "dateUtc": "2026-06-21T20:00:00Z",
+        "observer": {
+          "latDeg": 35.69,
+          "lonDeg": 51.39,
+          "heightM": 0
+        },
+        "lockedFields": []
+      },
+      "questions": [
+        {
+          "id": "q7a",
+          "prompt": {
+            "en": "Declination δ (deg)",
+            "fa": "میل ستاره δ (درجه)"
+          },
+          "type": "numeric",
+          "unit": "deg",
+          "answer": -50.11,
+          "tolerance": 0.15
+        },
+        {
+          "id": "q7b",
+          "prompt": {
+            "en": "Setting azimuth A_set (deg)",
+            "fa": "سمت غروب A_set (درجه)"
+          },
+          "type": "numeric",
+          "unit": "deg",
+          "answer": 199.14,
+          "tolerance": 0.2
+        }
+      ],
+      "hints": [
+        {
+          "en": "123 sidereal minutes equals H₀ = 123 / 4 = 30.75°. Use tan(δ) = -cos(H₀) / tan(φ).",
+          "fa": "۱۲۳ دقیقه نجومی معادل H₀ = 30.75° است. از رابطه tan(δ) = -cos(H₀) / tan(φ) استفاده کنید."
+        },
+        {
+          "en": "Setting azimuth is in the Western half: A_set = 360° - arccos(sin δ / cos φ).",
+          "fa": "سمت غروب در نیمه غربی است: A_set = 360° - arccos(sin δ / cos φ)."
+        }
+      ],
+      "solutionSteps": [
+        {
+          "en": "1. H₀ = 30.75° ⇒ tan(δ) = -cos(30.75°)/tan(35.69°) = -1.1964 ⇒ δ = -50.11°.",
+          "fa": "۱. H₀ = 30.75° ← tan(δ) = -1.1964 ← δ = -50.11°."
+        },
+        {
+          "en": "2. cos(A_rise) = sin(-50.11°)/cos(35.69°) = -0.9447 ⇒ A_rise = 160.86° ⇒ A_set = 360° - 160.86° = 199.14°.",
+          "fa": "۲. A_rise = 160.86° ← A_set = 360° - 160.86° = 199.14°."
+        }
+      ],
+      "visualVerifyAction": {
+        "revealLockedFields": true,
+        "highlightOverlay": "pzx-triangle"
+      }
+    },
+    {
+      "id": "oly-08-smart-aldebaran-pv-set",
+      "difficulty": "intermediate",
+      "topic": "pzx-triangle",
+      "module": "celestial-sphere",
+      "source": "Smart Ch.2 Ex.3 / Koravi #106",
+      "title": {
+        "en": "Aldebaran from Prime Vertical to Setting (Smart Ex. 3)",
+        "fa": "زمان حرکت دبران از اول‌السموت تا غروب (اسمارت فصل ۲)"
+      },
+      "statement": {
+        "en": "Observed from latitude φ = 36.0° N, Aldebaran (δ = +16° 22') crosses the Western Prime Vertical and later sets on the geometric horizon. Calculate the elapsed time interval in (a) sidereal minutes and (b) mean solar minutes.",
+        "fa": "از عرض جغرافیایی φ = 36.0° شمالی، ستاره دبران (δ = +16° 22') از اول‌السموت غربی عبور کرده و سپس غروب می‌کند. بازه زمانی بین این دو رویداد را بر حسب (الف) دقیقه نجومی و (ب) دقیقه خورشیدی میانگین محاسبه کنید."
+      },
+      "initialScene": {
+        "view": "sphere",
+        "dateUtc": "2026-01-15T20:00:00Z",
+        "observer": {
+          "latDeg": 36.0,
+          "lonDeg": 51.39,
+          "heightM": 0
+        },
+        "lockedFields": []
+      },
+      "questions": [
+        {
+          "id": "q8a",
+          "prompt": {
+            "en": "Elapsed sidereal time (min)",
+            "fa": "زمان سپری‌شده نجومی (دقیقه)"
+          },
+          "type": "numeric",
+          "unit": "min",
+          "answer": 144.65,
+          "tolerance": 0.3
+        },
+        {
+          "id": "q8b",
+          "prompt": {
+            "en": "Elapsed mean solar time (min)",
+            "fa": "زمان سپری‌شده خورشیدی میانگین (دقیقه)"
+          },
+          "type": "numeric",
+          "unit": "min",
+          "answer": 144.25,
+          "tolerance": 0.3
+        }
+      ],
+      "hints": [
+        {
+          "en": "On the Prime Vertical, cos(H_PV) = tan(δ) / tan(φ). At setting, cos(H_set) = -tan(φ)·tan(δ).",
+          "fa": "روی اول‌السموت cos(H_PV) = tan(δ) / tan(φ) و هنگام غروب cos(H_set) = -tan(φ)·tan(δ) است."
+        },
+        {
+          "en": "Convert sidereal minutes to mean solar minutes by multiplying by 365.2422 / 366.2422.",
+          "fa": "برای تبدیل دقیقه نجومی به خورشیدی میانگین در نسبت 365.2422 / 366.2422 ضرب کنید."
+        }
+      ],
+      "solutionSteps": [
+        {
+          "en": "1. H_PV = arccos(tan 16.367° / tan 36°) = 66.16°; H_set = arccos(-tan 36°·tan 16.367°) = 102.32°.",
+          "fa": "۱. H_PV = 66.16° و H_set = 102.32°."
+        },
+        {
+          "en": "2. Δt_sid = 4 × (102.32° - 66.16°) = 144.65 min ⇒ Δt_solar = 144.25 min.",
+          "fa": "۲. Δt_sid = 144.65 دقیقه نجومی ← Δt_solar = 144.25 دقیقه خورشیدی میانگین."
+        }
+      ],
+      "visualVerifyAction": {
+        "revealLockedFields": true,
+        "highlightOverlay": "prime-vertical"
+      }
+    },
+    {
+      "id": "oly-09-smart-max-azimuth-45",
+      "difficulty": "intermediate",
+      "topic": "circumpolar",
+      "module": "celestial-sphere",
+      "source": "Smart Ch.2 Ex.10 / Koravi #113",
+      "title": {
+        "en": "Greatest Elongation in Azimuth (Smart Ex. 10)",
+        "fa": "بیشینه انحراف سمتی ستاره دورقطبی (اسمارت فصل ۲)"
+      },
+      "statement": {
+        "en": "At latitude φ = 45.0° N, a circumpolar star reaches a maximum azimuth of A_max = 45.0° East (and West) of the North celestial meridian. Find its declination δ in degrees.",
+        "fa": "در عرض جغرافیایی φ = 45.0° شمالی، بیشینه انحراف سمتی یک ستاره دورقطبی از نصف‌النهار شمال برابر با A_max = 45.0° (به شرق و غرب) است. میل این ستاره (δ) را بر حسب درجه بیابید."
+      },
+      "initialScene": {
+        "view": "sphere",
+        "dateUtc": "2026-06-21T21:00:00Z",
+        "observer": {
+          "latDeg": 45.0,
+          "lonDeg": 51.39,
+          "heightM": 0
+        },
+        "lockedFields": []
+      },
+      "questions": [
+        {
+          "id": "q9a",
+          "prompt": {
+            "en": "Declination δ (deg)",
+            "fa": "میل ستاره δ (درجه)"
+          },
+          "type": "numeric",
+          "unit": "deg",
+          "answer": 60.0,
+          "tolerance": 0.1
+        }
+      ],
+      "hints": [
+        {
+          "en": "At greatest elongation in azimuth, the parallactic angle X = 90°, giving sin(A_max) = cos(δ) / cos(φ).",
+          "fa": "در بیشینه سمت، زاویه پارالاکتیک X = 90° است؛ بنابراین sin(A_max) = cos(δ) / cos(φ)."
+        }
+      ],
+      "solutionSteps": [
+        {
+          "en": "1. cos(δ) = sin(45°)·cos(45°) = 0.5 ⇒ δ = +60.00°.",
+          "fa": "۱. cos(δ) = sin(45°)·cos(45°) = 0.5 ← δ = +60.00°."
+        }
+      ],
+      "visualVerifyAction": {
+        "revealLockedFields": true,
+        "highlightOverlay": "circumpolar-cap"
+      }
+    },
+    {
+      "id": "oly-10-tehran-circumpolar-max-az",
+      "difficulty": "intro",
+      "topic": "circumpolar",
+      "module": "celestial-sphere",
+      "source": "Koravi #132",
+      "title": {
+        "en": "Maximum Azimuth of a δ = +70° Star in Tehran",
+        "fa": "بیشینه سمت ستاره‌ای با میل +۷۰ درجه در تهران"
+      },
+      "statement": {
+        "en": "For an observer in Tehran (φ = 35.69° N), find the maximum azimuth A_max (measured East of True North) reached by a circumpolar star of declination δ = +70.0°.",
+        "fa": "برای ناظری در تهران (φ = 35.69° شمالی)، بیشینه سمت A_max (از شمال حقیقی به سمت شرق) برای ستاره‌ای دورقطبی با میل δ = +70.0° چقدر است؟"
+      },
+      "initialScene": {
+        "view": "sphere",
+        "dateUtc": "2026-06-21T21:00:00Z",
+        "observer": {
+          "latDeg": 35.69,
+          "lonDeg": 51.39,
+          "heightM": 0
+        },
+        "lockedFields": []
+      },
+      "questions": [
+        {
+          "id": "q10a",
+          "prompt": {
+            "en": "Maximum azimuth A_max (deg)",
+            "fa": "بیشینه سمت A_max (درجه)"
+          },
+          "type": "numeric",
+          "unit": "deg",
+          "answer": 24.9,
+          "tolerance": 0.1
+        }
+      ],
+      "hints": [
+        {
+          "en": "Apply sin(A_max) = cos(δ) / cos(φ) for δ > φ.",
+          "fa": "برای δ > φ از رابطه sin(A_max) = cos(δ) / cos(φ) استفاده کنید."
+        }
+      ],
+      "solutionSteps": [
+        {
+          "en": "1. sin(A_max) = cos(70°)/cos(35.69°) = 0.42111 ⇒ A_max = 24.90°.",
+          "fa": "۱. sin(A_max) = cos(70°)/cos(35.69°) = 0.42111 ← A_max = 24.90°."
+        }
+      ],
+      "visualVerifyAction": {
+        "revealLockedFields": true,
+        "highlightOverlay": "circumpolar-cap"
+      }
+    },
+    {
+      "id": "oly-11-circumpolar-culminations",
+      "difficulty": "intro",
+      "topic": "circumpolar",
+      "module": "celestial-sphere",
+      "source": "Koravi #133",
+      "title": {
+        "en": "Latitude and Declination from Circumpolar Culminations",
+        "fa": "عرض جغرافیایی و میل از اوج و حضیض ستاره دورقطبی"
+      },
+      "statement": {
+        "en": "A circumpolar star reaches an upper culmination at the zenith (h_max = 90°) and a lower culmination at h_min = 20° above the North horizon. Determine (a) the observer's latitude φ and (b) the star's declination δ.",
+        "fa": "ستاره‌ای دورقطبی در اوج خود دقیقاً از سمت‌الرأس (h_max = 90°) و در حضیض خود از ارتفاع h_min = 20° بالای افق شمال عبور می‌کند. (الف) عرض جغرافیایی ناظر φ و (ب) میل ستاره δ را بیابید."
+      },
+      "initialScene": {
+        "view": "sphere",
+        "dateUtc": "2026-06-21T21:00:00Z",
+        "observer": {
+          "latDeg": 55.0,
+          "lonDeg": 51.39,
+          "heightM": 0
+        },
+        "lockedFields": [
+          "observer.latDeg"
+        ]
+      },
+      "questions": [
+        {
+          "id": "q11a",
+          "prompt": {
+            "en": "Observer latitude φ (deg N)",
+            "fa": "عرض جغرافیایی ناظر φ (درجه شمالی)"
+          },
+          "type": "numeric",
+          "unit": "deg",
+          "answer": 55.0,
+          "tolerance": 0.1
+        },
+        {
+          "id": "q11b",
+          "prompt": {
+            "en": "Star declination δ (deg)",
+            "fa": "میل ستاره δ (درجه)"
+          },
+          "type": "numeric",
+          "unit": "deg",
+          "answer": 55.0,
+          "tolerance": 0.1
+        }
+      ],
+      "hints": [
+        {
+          "en": "The North Celestial Pole lies midway in altitude between upper and lower culmination: φ = (h_max + h_min)/2.",
+          "fa": "قطب شمال سماوی دقیقاً در میانه اوج و حضیض قرار دارد: φ = (h_max + h_min)/2."
+        },
+        {
+          "en": "Since the star passes through the zenith at upper culmination, δ = φ.",
+          "fa": "چون ستاره از سمت‌الرأس عبور می‌کند، δ = φ است."
+        }
+      ],
+      "solutionSteps": [
+        {
+          "en": "1. φ = (90° + 20°)/2 = 55.0° N; passing through zenith gives δ = φ = +55.0°.",
+          "fa": "۱. φ = (90° + 20°)/2 = 55.0° شمالی و چون از سمت‌الرأس می‌گذرد δ = +55.0° است."
+        }
+      ],
+      "visualVerifyAction": {
+        "revealLockedFields": true,
+        "highlightOverlay": "circumpolar-cap"
+      }
+    },
+    {
+      "id": "oly-12-ecliptic-to-equatorial",
+      "difficulty": "intermediate",
+      "topic": "ecliptic",
+      "module": "celestial-sphere",
+      "source": "Koravi #148",
+      "title": {
+        "en": "Ecliptic Coordinates & Circumpolar Visibility",
+        "fa": "تبدیل مختصات دایرةالبروجی و بررسی دورقطبی بودن"
+      },
+      "statement": {
+        "en": "A star has ecliptic coordinates λ = 116.78° and β = +38.50° (take obliquity ε = 23.44°). (a) Compute its equatorial declination δ. (b) For how many hours per sidereal day is this star above the geometric horizon in Tehran (φ = 35.69° N)?",
+        "fa": "ستاره‌ای دارای مختصات دایرةالبروجی λ = 116.78° و β = +38.50° است (انحراف محور ε = 23.44°). (الف) میل استوایی δ آن را محاسبه کنید. (ب) این ستاره در هر روز نجومی چند ساعت بالای افق هندسی تهران (φ = 35.69° شمالی) قرار دارد؟"
+      },
+      "initialScene": {
+        "view": "sphere",
+        "dateUtc": "2026-06-21T21:00:00Z",
+        "observer": {
+          "latDeg": 35.69,
+          "lonDeg": 51.39,
+          "heightM": 0
+        },
+        "lockedFields": []
+      },
+      "questions": [
+        {
+          "id": "q12a",
+          "prompt": {
+            "en": "Equatorial declination δ (deg)",
+            "fa": "میل استوایی δ (درجه)"
+          },
+          "type": "numeric",
+          "unit": "deg",
+          "answer": 58.11,
+          "tolerance": 0.15
+        },
+        {
+          "id": "q12b",
+          "prompt": {
+            "en": "Visibility duration in Tehran (hours)",
+            "fa": "مدت حضور بالای افق تهران (ساعت)"
+          },
+          "type": "numeric",
+          "unit": "h",
+          "answer": 24.0,
+          "tolerance": 0.05
+        }
+      ],
+      "hints": [
+        {
+          "en": "sin(δ) = sin(β)cos(ε) + cos(β)sin(ε)sin(λ).",
+          "fa": "از رابطه sin(δ) = sin(β)cos(ε) + cos(β)sin(ε)sin(λ) استفاده کنید."
+        },
+        {
+          "en": "Compare δ against the circumpolar threshold 90° - φ = 54.31°.",
+          "fa": "مقدار δ را با آستانه دورقطبی بودن تهران (90° - φ = 54.31°) مقایسه کنید."
+        }
+      ],
+      "solutionSteps": [
+        {
+          "en": "1. sin(δ) = 0.84906 ⇒ δ = +58.11°.",
+          "fa": "۱. sin(δ) = 0.84906 ← δ = +58.11°."
+        },
+        {
+          "en": "2. Since δ = 58.11° > 90° - 35.69° = 54.31°, the star is circumpolar in Tehran (visible 24.0 h).",
+          "fa": "۲. چون δ > 54.31° است، ستاره در تهران دورقطبی بوده و ۲۴ ساعت بالای افق است."
+        }
+      ],
+      "visualVerifyAction": {
+        "revealLockedFields": true,
+        "highlightOverlay": "ecliptic-plane"
+      }
+    },
+    {
+      "id": "oly-13-gnomon-winter-tehran",
+      "difficulty": "intermediate",
+      "topic": "gnomon",
+      "module": "gnomon",
+      "source": "Koravi #164",
+      "title": {
+        "en": "Winter Solstice Gnomon Shadow 3 Hours Before Sunset",
+        "fa": "طول سایه شاخص در انقلاب زمستانی تهران ۳ ساعت پیش از غروب"
+      },
+      "statement": {
+        "en": "On the December solstice (δ = -23.44°), a vertical gnomon of height 1.00 m stands on level ground in Tehran (φ = 35.69° N). Calculate (a) the Sun's altitude h and (b) the shadow length L exactly 3.00 hours before geometric sunset.",
+        "fa": "در روز انقلاب زمستانی (δ = -23.44°)، شاخص عمودی به ارتفاع 1.00 متر در تهران (φ = 35.69° شمالی) نصب شده است. دقیقاً 3.00 ساعت پیش از غروب هندسی، (الف) ارتفاع خورشید h و (ب) طول سایه شاخص L را محاسبه کنید."
+      },
+      "initialScene": {
+        "view": "gnomon",
+        "dateUtc": "2026-12-21T10:30:00Z",
+        "observer": {
+          "latDeg": 35.69,
+          "lonDeg": 51.39,
+          "heightM": 0
+        },
+        "gnomonHeightM": 1.0,
+        "lockedFields": []
+      },
+      "questions": [
+        {
+          "id": "q13a",
+          "prompt": {
+            "en": "Solar altitude h (deg)",
+            "fa": "ارتفاع خورشید h (درجه)"
+          },
+          "type": "numeric",
+          "unit": "deg",
+          "answer": 25.64,
+          "tolerance": 0.15
+        },
+        {
+          "id": "q13b",
+          "prompt": {
+            "en": "Shadow length L (m)",
+            "fa": "طول سایه L (متر)"
+          },
+          "type": "numeric",
+          "unit": "m",
+          "answer": 2.083,
+          "tolerance": 0.02
+        }
+      ],
+      "hints": [
+        {
+          "en": "Find the sunset hour angle cos(H₀) = -tan(φ)tan(δ), then set H = H₀ - 45°.",
+          "fa": "ابتدا زاویه ساعتی غروب cos(H₀) = -tan(φ)tan(δ) را بیابید و سپس H = H₀ - 45° قرار دهید."
+        },
+        {
+          "en": "Compute sin(h) from the P-Z-X cosine rule, then L = 1 / tan(h).",
+          "fa": "ارتفاع h را از قانون کسینوس‌های P-Z-X یافته و سپس L = 1 / tan(h) را محاسبه کنید."
+        }
+      ],
+      "solutionSteps": [
+        {
+          "en": "1. H₀ = 71.85° ⇒ H = 26.85° ⇒ h = 25.64°.",
+          "fa": "۱. H₀ = 71.85° ← H = 26.85° ← h = 25.64°."
+        },
+        {
+          "en": "2. L = 1.00 / tan(25.64°) = 2.083 m.",
+          "fa": "۲. L = 1.00 / tan(25.64°) = 2.083 متر."
+        }
+      ],
+      "visualVerifyAction": {
+        "revealLockedFields": true,
+        "highlightOverlay": "gnomon-shadow"
+      }
+    },
+    {
+      "id": "oly-14-midnight-sun-gnomon",
+      "difficulty": "intermediate",
+      "topic": "gnomon",
+      "module": "gnomon",
+      "source": "Koravi #166",
+      "title": {
+        "en": "Midnight Sun Gnomon Extrema",
+        "fa": "تعیین عرض جغرافیایی و میل از سایه شاخص در خورشید نیمه‌شب"
+      },
+      "statement": {
+        "en": "In the Arctic during the Midnight Sun, a 1.00 m vertical gnomon casts a shortest shadow of L_min = 2.50 m at local noon and a longest shadow of L_max = 6.00 m at local midnight. Find (a) the observer's latitude φ and (b) the Sun's declination δ.",
+        "fa": "در قطب شمال در ایام خورشید نیمه‌شب، شاخص عمودی به ارتفاع 1.00 متر در ظهر محلی کوتاه‌ترین سایه به طول 2.50 متر و در نیمه‌شب محلی بلندترین سایه به طول 6.00 متر می‌سازد. (الف) عرض جغرافیایی ناظر φ و (ب) میل خورشید δ را بیابید."
+      },
+      "initialScene": {
+        "view": "gnomon",
+        "dateUtc": "2026-05-03T12:00:00Z",
+        "observer": {
+          "latDeg": 83.83,
+          "lonDeg": 0.0,
+          "heightM": 0
+        },
+        "gnomonHeightM": 1.0,
+        "lockedFields": [
+          "observer.latDeg"
+        ]
+      },
+      "questions": [
+        {
+          "id": "q14a",
+          "prompt": {
+            "en": "Observer latitude φ (deg N)",
+            "fa": "عرض جغرافیایی ناظر φ (درجه شمالی)"
+          },
+          "type": "numeric",
+          "unit": "deg",
+          "answer": 83.83,
+          "tolerance": 0.15
+        },
+        {
+          "id": "q14b",
+          "prompt": {
+            "en": "Solar declination δ (deg)",
+            "fa": "میل خورشید δ (درجه)"
+          },
+          "type": "numeric",
+          "unit": "deg",
+          "answer": 15.63,
+          "tolerance": 0.15
+        }
+      ],
+      "hints": [
+        {
+          "en": "Convert shadows to altitudes: h_max = arctan(1/2.5) and h_min = arctan(1/6.0).",
+          "fa": "طول سایه‌ها را به ارتفاع تبدیل کنید: h_max = arctan(1/2.5) و h_min = arctan(1/6.0)."
+        },
+        {
+          "en": "For φ > δ (Sun circumpolar): h_max = 90° - φ + δ and h_min = φ + δ - 90°.",
+          "fa": "برای خورشید دورقطبی (φ > δ): h_max = 90° - φ + δ و h_min = φ + δ - 90°."
+        }
+      ],
+      "solutionSteps": [
+        {
+          "en": "1. h_max = 21.80°, h_min = 9.46°.",
+          "fa": "۱. h_max = 21.80° و h_min = 9.46°."
+        },
+        {
+          "en": "2. δ = (h_max + h_min)/2 = +15.63°; φ = 90° - (h_max - h_min)/2 = 83.83° N.",
+          "fa": "۲. δ = +15.63° و φ = 83.83° شمالی."
+        }
+      ],
+      "visualVerifyAction": {
+        "revealLockedFields": true,
+        "highlightOverlay": "gnomon-shadow"
+      }
+    },
+    {
+      "id": "oly-15-sundial-conic-analemmatic",
+      "difficulty": "advanced",
+      "topic": "sundials",
+      "module": "gnomon",
+      "source": "Mohin S4 #1 & Koravi #313/#317",
+      "title": {
+        "en": "Shadow Conic Eccentricity & Analemmatic Sundial (Mohin S4)",
+        "fa": "خروج از مرکز مقطع مخروطی سایه و ساعت آفتابی آنالماتیک (سری ۴ محین)"
+      },
+      "statement": {
+        "en": "(a) At latitude φ = 83.5° N on the June solstice (δ = +23.5°), the tip of a vertical gnomon's shadow traces an ellipse on level ground. Compute its eccentricity e = cos(φ)/sin(δ). (b) For an analemmatic sundial in Tehran (φ = 35.69° N) with semi-major axis M = 2.00 m, find the hour-marker angle γ at 9:00 AM apparent solar time (tan γ = tan(15h)/sin φ) and the Northward gnomon shift z = M·tan(δ)·cos(φ) on the June solstice (δ = +23.44°).",
+        "fa": "(الف) در عرض جغرافیایی φ = 83.5° شمالی در انقلاب تابستانی (δ = +23.5°)، نوک سایه شاخص عمودی بیضی رسم می‌کند؛ خروج از مرکز آن (e = cos φ / sin δ) را بیابید. (ب) در یک ساعت آفتابی آنالماتیک در تهران (φ = 35.69° شمالی) با نیم‌قطر بزرگ M = 2.00 m، زاویه نشانه ساعت ۹ صبح خورشیدی (tan γ = tan(15h)/sin φ) و جابه‌جایی شاخص به سمت شمال z = M·tan(δ)·cos(φ) را در انقلاب تابستانی (δ = +23.44°) بیابید."
+      },
+      "initialScene": {
+        "view": "gnomon",
+        "dateUtc": "2026-06-21T05:30:00Z",
+        "observer": {
+          "latDeg": 35.69,
+          "lonDeg": 51.39,
+          "heightM": 0
+        },
+        "gnomonHeightM": 1.0,
+        "lockedFields": []
+      },
+      "questions": [
+        {
+          "id": "q15a",
+          "prompt": {
+            "en": "Shadow ellipse eccentricity e",
+            "fa": "خروج از مرکز بیضی سایه e"
+          },
+          "type": "numeric",
+          "unit": "",
+          "answer": 0.2839,
+          "tolerance": 0.005
+        },
+        {
+          "id": "q15b",
+          "prompt": {
+            "en": "Analemmatic hour angle γ at 9 AM (deg)",
+            "fa": "زاویه نشانه ساعت ۹ صبح γ (درجه)"
+          },
+          "type": "numeric",
+          "unit": "deg",
+          "answer": 59.74,
+          "tolerance": 0.15
+        },
+        {
+          "id": "q15c",
+          "prompt": {
+            "en": "June solstice gnomon shift z (m)",
+            "fa": "جابه‌جایی شاخص در انقلاب تابستانی z (متر)"
+          },
+          "type": "numeric",
+          "unit": "m",
+          "answer": 0.704,
+          "tolerance": 0.01
+        }
+      ],
+      "hints": [
+        {
+          "en": "The sunlight cone has half-angle (90° - δ) and axis tilted at φ to the horizontal plane, yielding e = cos(φ)/sin(δ).",
+          "fa": "مخروط پرتوهای خورشید نیم‌زاویه (90° - δ) و زاویه محور φ با افق دارد؛ پس e = cos(φ)/sin(δ) است."
+        },
+        {
+          "en": "At 9:00 AM, h = 3 hours before noon ⇒ 15h = 45° ⇒ tan(γ) = 1 / sin(35.69°).",
+          "fa": "ساعت ۹ صبح یعنی ۳ ساعت قبل از ظهر (45°)؛ پس tan(γ) = 1 / sin(35.69°)."
+        }
+      ],
+      "solutionSteps": [
+        {
+          "en": "1. e = cos(83.5°) / sin(23.5°) = 0.2839 (ellipse since e < 1).",
+          "fa": "۱. e = cos(83.5°) / sin(23.5°) = 0.2839 (بیضی)."
+        },
+        {
+          "en": "2. γ = arctan(tan 45° / sin 35.69°) = 59.74°; z = 2.00 × tan(23.44°) × cos(35.69°) = 0.704 m.",
+          "fa": "۲. γ = 59.74° و z = 0.704 متر."
+        }
+      ],
+      "visualVerifyAction": {
+        "revealLockedFields": true,
+        "highlightOverlay": "gnomon-conic"
+      }
+    },
+    {
+      "id": "oly-16-smart-time-zone-eot",
+      "difficulty": "intermediate",
+      "topic": "time-zones",
+      "module": "earth-map",
+      "source": "Smart §29",
+      "title": {
+        "en": "Zone Time to Apparent Solar Hour Angle (Smart §29)",
+        "fa": "تبدیل زمان منطقه‌ای به زاویه ساعتی خورشید (اسمارت بخش ۲۹)"
+      },
+      "statement": {
+        "en": "An observer at longitude λ = 163° 14' E (Time Zone UTC+11) reads a Zone Time (ZT) of 08h 46m 22s on March 10, when the Equation of Time is E = -10m 36s (LAT - LMT). Calculate the Sun's Apparent Hour Angle HA_☉ in decimal hours (range 0 to 24 h, measured Westward from upper meridian).",
+        "fa": "ناظری در طول جغرافیایی λ = 163° 14' شرقی (منطقه زمانی UTC+11) در ۱۰ مارس زمان منطقه‌ای ZT = 08h 46m 22s را می‌خواند. اگر تعدیل زمان در این روز E = -10m 36s (تفاضل زمان خورشیدی حقیقی منهای میانگین) باشد، زاویه ساعتی حقیقی خورشید HA_☉ را بر حسب ساعت اعشاری (در بازه ۰ تا ۲۴ ساعت) محاسبه کنید."
+      },
+      "initialScene": {
+        "view": "earth",
+        "dateUtc": "2026-03-09T21:46:22Z",
+        "observer": {
+          "latDeg": -10.0,
+          "lonDeg": 163.2333,
+          "heightM": 0
+        },
+        "lockedFields": []
+      },
+      "questions": [
+        {
+          "id": "q16a",
+          "prompt": {
+            "en": "Apparent Solar Hour Angle HA_☉ (hours)",
+            "fa": "زاویه ساعتی حقیقی خورشید HA_☉ (ساعت)"
+          },
+          "type": "numeric",
+          "unit": "h",
+          "answer": 20.4783,
+          "tolerance": 0.01
+        }
+      ],
+      "hints": [
+        {
+          "en": "UT = ZT - 11h. Then LMT = UT + λ/15° (East-positive), and LAT = LMT + E.",
+          "fa": "ابتدا UT = ZT - 11h، سپس LMT = UT + λ/15° و در نهایت LAT = LMT + E."
+        },
+        {
+          "en": "Apparent Hour Angle HA_☉ = (LAT - 12h) mod 24h.",
+          "fa": "زاویه ساعتی خورشید برابر HA_☉ = (LAT - 12h) mod 24h است."
+        }
+      ],
+      "solutionSteps": [
+        {
+          "en": "1. λ/15° = 10h 52m 56s ⇒ LMT = 08h 46m 22s - 11h + 10h 52m 56s = 08h 39m 18s.",
+          "fa": "۱. LMT = 08h 46m 22s - 11h + 10h 52m 56s = 08h 39m 18s."
+        },
+        {
+          "en": "2. LAT = LMT + (-10m 36s) = 08h 28m 42s ⇒ HA_☉ = 20h 28m 42s = 20.4783 h.",
+          "fa": "۲. LAT = 08h 28m 42s ← HA_☉ = 20h 28m 42s = 20.4783 ساعت."
+        }
+      ],
+      "visualVerifyAction": {
+        "revealLockedFields": true,
+        "highlightOverlay": "earth-timezones"
+      }
+    },
+    {
+      "id": "oly-17-retrograde-sidereal-day",
+      "difficulty": "intro",
+      "topic": "time-zones",
+      "module": "celestial-sphere",
+      "source": "Koravi #210",
+      "title": {
+        "en": "Sidereal Day Length on a Retrograde Earth",
+        "fa": "طول روز نجومی در صورت چرخش پسرگرد زمین"
+      },
+      "statement": {
+        "en": "Suppose Earth rotated on its axis in the opposite (retrograde) direction while keeping its mean solar day equal to exactly 1440.00 minutes and its tropical year equal to 365.2422 solar days. What would the length of a sidereal day be in minutes?",
+        "fa": "فرض کنید زمین در جهت عکس (پسرگرد) به دور محور خود می‌چرخید، اما طول روز خورشیدی میانگین دقیقاً 1440.00 دقیقه و سال اعتدالی 365.2422 روز خورشیدی باقی می‌ماند. طول روز نجومی چند دقیقه می‌شد؟"
+      },
+      "initialScene": {
+        "view": "sphere",
+        "dateUtc": "2026-03-20T12:00:00Z",
+        "observer": {
+          "latDeg": 35.69,
+          "lonDeg": 51.39,
+          "heightM": 0
+        },
+        "lockedFields": []
+      },
+      "questions": [
+        {
+          "id": "q17a",
+          "prompt": {
+            "en": "Retrograde sidereal day (minutes)",
+            "fa": "طول روز نجومی پسرگرد (دقیقه)"
+          },
+          "type": "numeric",
+          "unit": "min",
+          "answer": 1443.95,
+          "tolerance": 0.1
+        }
+      ],
+      "hints": [
+        {
+          "en": "For retrograde rotation, synodic frequency adds: 1/T_solar = 1/T_sid + 1/T_year.",
+          "fa": "در چرخش پسرگرد بسامدها جمع می‌شوند: 1/T_solar = 1/T_sid + 1/T_year."
+        }
+      ],
+      "solutionSteps": [
+        {
+          "en": "1. T_sid = 1440 / (1 - 1/365.2422) = 1443.95 min (24h 03m 57s).",
+          "fa": "۱. T_sid = 1440 / (1 - 1/365.2422) = 1443.95 دقیقه (۲۴ ساعت و ۳ دقیقه و ۵۷ ثانیه)."
+        }
+      ],
+      "visualVerifyAction": {
+        "revealLockedFields": true,
+        "highlightOverlay": "ecliptic-plane"
+      }
+    },
+    {
+      "id": "oly-18-spherical-cap-zone-area",
+      "difficulty": "intro",
+      "topic": "spherical-area",
+      "module": "celestial-sphere",
+      "source": "Koravi #231 & #232",
+      "title": {
+        "en": "Celestial Zone & Circumpolar Cap Sky Fractions",
+        "fa": "درصد مساحت نوار کروی و کلاهک دورقطبی آسمان"
+      },
+      "statement": {
+        "en": "(a) What percentage of the entire celestial sphere lies between declinations δ = +15° and δ = +45°? (b) What percentage of the celestial sphere is circumpolar (never sets) for an observer in Tehran (φ = 35.69° N)?",
+        "fa": "(الف) چند درصد از کل مساحت کره سماوی بین میل‌های δ = +15° و δ = +45° قرار دارد؟ (ب) چند درصد از کل آسمان برای ناظری در تهران (φ = 35.69° شمالی) دورقطبی (همیشه‌پیدا) است؟"
+      },
+      "initialScene": {
+        "view": "sphere",
+        "dateUtc": "2026-06-21T21:00:00Z",
+        "observer": {
+          "latDeg": 35.69,
+          "lonDeg": 51.39,
+          "heightM": 0
+        },
+        "lockedFields": []
+      },
+      "questions": [
+        {
+          "id": "q18a",
+          "prompt": {
+            "en": "Sky fraction between +15° and +45° (%)",
+            "fa": "درصد آسمان بین +۱۵ تا +۴۵ درجه (%)"
+          },
+          "type": "numeric",
+          "unit": "%",
+          "answer": 22.41,
+          "tolerance": 0.1
+        },
+        {
+          "id": "q18b",
+          "prompt": {
+            "en": "Tehran circumpolar sky fraction (%)",
+            "fa": "درصد آسمان دورقطبی تهران (%)"
+          },
+          "type": "numeric",
+          "unit": "%",
+          "answer": 9.39,
+          "tolerance": 0.1
+        }
+      ],
+      "hints": [
+        {
+          "en": "A spherical zone between δ₁ and δ₂ covers Ω/(4π) = (sin δ₂ - sin δ₁)/2 of the sphere.",
+          "fa": "سهم یک نوار کروی بین δ₁ و δ₂ برابر (sin δ₂ - sin δ₁)/2 است."
+        },
+        {
+          "en": "The circumpolar cap spans δ from (90° - φ) to 90°, so fraction = (1 - cos φ)/2.",
+          "fa": "کلاهک دورقطبی از میل (90° - φ) تا 90° است؛ پس سهم آن برابر (1 - cos φ)/2 می‌شود."
+        }
+      ],
+      "solutionSteps": [
+        {
+          "en": "1. f = 0.5 × (sin 45° - sin 15°) × 100% = 22.41%.",
+          "fa": "۱. f = 0.5 × (sin 45° - sin 15°) × 100% = 22.41%."
+        },
+        {
+          "en": "2. f_circ = 0.5 × (1 - cos 35.69°) × 100% = 9.39%.",
+          "fa": "۲. f_circ = 0.5 × (1 - cos 35.69°) × 100% = 9.39%."
+        }
+      ],
+      "visualVerifyAction": {
+        "revealLockedFields": true,
+        "highlightOverlay": "circumpolar-cap"
+      }
+    },
+    {
+      "id": "oly-19-summer-triangle-area",
+      "difficulty": "advanced",
+      "topic": "spherical-area",
+      "module": "celestial-sphere",
+      "source": "Koravi #241",
+      "title": {
+        "en": "Solid Angle of the Summer Triangle (Girard's Theorem)",
+        "fa": "مساحت زاویه فضایی مثلث تابستانی (قضیه ژیرار)"
+      },
+      "statement": {
+        "en": "The vertices of the Summer Triangle are Vega (α = 18h 36.9m, δ = +38.78°), Deneb (α = 20h 41.4m, δ = +45.28°), and Altair (α = 19h 50.8m, δ = +8.87°). Using Girard's Theorem (Ω = A + B + C - π), find what percentage of the entire celestial sphere is enclosed by the Summer Triangle.",
+        "fa": "رئوس مثلث تابستانی عبارت‌اند از نسر واقع (α = 18h 36.9m, δ = +38.78°)، دنب (α = 20h 41.4m, δ = +45.28°) و نسر طائر (α = 19h 50.8m, δ = +8.87°). با استفاده از قضیه ژیرار (Ω = A + B + C - π)، محاسبه کنید مثلث تابستانی چند درصد از کل کره سماوی را می‌پوشاند."
+      },
+      "initialScene": {
+        "view": "sphere",
+        "dateUtc": "2026-08-15T20:00:00Z",
+        "observer": {
+          "latDeg": 35.69,
+          "lonDeg": 51.39,
+          "heightM": 0
+        },
+        "lockedFields": []
+      },
+      "questions": [
+        {
+          "id": "q19a",
+          "prompt": {
+            "en": "Summer Triangle sky percentage (%)",
+            "fa": "درصد پوشش مثلث تابستانی از آسمان (%)"
+          },
+          "type": "numeric",
+          "unit": "%",
+          "answer": 1.014,
+          "tolerance": 0.03
+        }
+      ],
+      "hints": [
+        {
+          "en": "Find the three sides from cos(c) = sin(δ₁)sin(δ₂) + cos(δ₁)cos(δ₂)cos(Δα), then find angles A, B, C via the spherical cosine rule.",
+          "fa": "ابتدا سه ضلع را با قانون کسینوس‌ها بیابید، سپس سه زاویه داخلی A، B و C را محاسبه کرده و در E = A + B + C - π قرار دهید."
+        }
+      ],
+      "solutionSteps": [
+        {
+          "en": "1. Spherical excess Ω = 0.12736 sr ⇒ Ω / (4π) × 100% = 1.014%.",
+          "fa": "۱. مازاد کروی Ω = 0.12736 استرادیان ← 1.014% کل کره سماوی."
+        }
+      ],
+      "visualVerifyAction": {
+        "revealLockedFields": true,
+        "highlightOverlay": "pzx-triangle"
+      }
+    },
+    {
+      "id": "oly-20-precession-thuban",
+      "difficulty": "advanced",
+      "topic": "precession",
+      "module": "celestial-sphere",
+      "source": "Koravi #348",
+      "title": {
+        "en": "Epoch When Thuban Was the North Pole Star",
+        "fa": "تعیین زمان قطبی بودن ستاره ثعبان با حرکت تقدیمی"
+      },
+      "statement": {
+        "en": "Thuban (α Draconis) lies on the precession circle of radius ε = 23.44° around the North Ecliptic Pole (period T = 25,772 years). Today its angular separation from the North Celestial Pole is 26° 21'. Assuming constant precession rate, how many years ago was Thuban at the North Celestial Pole?",
+        "fa": "ستاره ثعبان (α اژدها) روی دایره حرکت تقدیمی به شعاع ε = 23.44° حول قطب شمال دایرةالبروج (با دوره 25,772 سال) قرار دارد. امروزه فاصله زاویه‌ای آن از قطب شمال سماوی برابر 26° 21' است. با فرض سرعت تقدیمی ثابت، چند سال پیش ثعبان دقیقاً در قطب شمال سماوی بود؟"
+      },
+      "initialScene": {
+        "view": "sphere",
+        "dateUtc": "2026-06-21T21:00:00Z",
+        "observer": {
+          "latDeg": 35.69,
+          "lonDeg": 51.39,
+          "heightM": 0
+        },
+        "lockedFields": []
+      },
+      "questions": [
+        {
+          "id": "q20a",
+          "prompt": {
+            "en": "Years ago Thuban was at NCP (yr)",
+            "fa": "چند سال پیش ثعبان قطبی بود (سال)"
+          },
+          "type": "numeric",
+          "unit": "yr",
+          "answer": 5005.0,
+          "tolerance": 60.0
+        }
+      ],
+      "hints": [
+        {
+          "en": "In the isosceles spherical triangle (NEP, NCP, Thuban) with two sides ε = 23.44° and base s = 26° 21', sin(s/2) = sin(ε)·sin(Δλ/2).",
+          "fa": "در مثلث کروی متساوی‌الساقین با ساق‌های ε = 23.44° و قاعده s = 26° 21' داریم: sin(s/2) = sin(ε)·sin(Δλ/2)."
+        }
+      ],
+      "solutionSteps": [
+        {
+          "en": "1. sin(Δλ/2) = sin(13.175°)/sin(23.44°) = 0.57306 ⇒ Δλ = 69.92°.",
+          "fa": "۱. Δλ = 69.92°."
+        },
+        {
+          "en": "2. Δt = (69.92° / 360°) × 25772 = 5005 years ago.",
+          "fa": "۲. Δt = (69.92° / 360°) × 25772 = 5005 سال پیش."
+        }
+      ],
+      "visualVerifyAction": {
+        "revealLockedFields": true,
+        "highlightOverlay": "precession-circle"
+      }
+    },
+    {
+      "id": "oly-21-astrolabe-stereographic",
+      "difficulty": "intermediate",
+      "topic": "astrolabe",
+      "module": "celestial-sphere",
+      "source": "Koravi #401",
+      "title": {
+        "en": "Stereographic Projection on a Planispheric Astrolabe",
+        "fa": "فاصله تصویر ستاره روی صفحه اسطرلاب (نگاشت استریوگرافیک)"
+      },
+      "statement": {
+        "en": "A northern planispheric astrolabe uses stereographic projection from the South Celestial Pole onto the equatorial plane, where the Celestial Equator has radius R_eq = 20.0 cm. Find the radial distance r (in cm) from the center of the astrolabe to the projected position of a star at declination δ = +41.5°.",
+        "fa": "در یک اسطرلاب شمالی، از نگاشت استریوگرافیک از قطب جنوب سماوی روی صفحه استوا استفاده می‌شود و شعاع دایره استوای سماوی برابر R_eq = 20.0 cm است. فاصله شعاعی تصویر ستاره‌ای با میل δ = +41.5° از مرکز اسطرلاب (بر حسب سانتی‌متر) چقدر است؟"
+      },
+      "initialScene": {
+        "view": "sphere",
+        "dateUtc": "2026-06-21T21:00:00Z",
+        "observer": {
+          "latDeg": 35.69,
+          "lonDeg": 51.39,
+          "heightM": 0
+        },
+        "lockedFields": []
+      },
+      "questions": [
+        {
+          "id": "q21a",
+          "prompt": {
+            "en": "Projected radial distance r (cm)",
+            "fa": "فاصله شعاعی تصویر r (سانتی‌متر)"
+          },
+          "type": "numeric",
+          "unit": "cm",
+          "answer": 9.009,
+          "tolerance": 0.05
+        }
+      ],
+      "hints": [
+        {
+          "en": "Stereographic projection from the South Pole maps declination δ to radius r = R_eq · tan((90° - δ)/2).",
+          "fa": "نگاشت استریوگرافیک از قطب جنوب، میل δ را به شعاع r = R_eq · tan((90° - δ)/2) می‌نگارد."
+        }
+      ],
+      "solutionSteps": [
+        {
+          "en": "1. r = 20.0 × tan((90° - 41.5°)/2) = 20.0 × tan(24.25°) = 9.009 cm.",
+          "fa": "۱. r = 20.0 × tan(24.25°) = 9.009 سانتی‌متر."
+        }
+      ],
+      "visualVerifyAction": {
+        "revealLockedFields": true,
+        "highlightOverlay": "celestial-equator"
+      }
+    },
+    {
+      "id": "oly-22-geo-satellite-coverage",
+      "difficulty": "intro",
+      "topic": "satellites",
+      "module": "satellites",
+      "source": "Koravi #238",
+      "title": {
+        "en": "Earth Surface Coverage of a Geostationary Satellite",
+        "fa": "درصد پوشش سطح زمین توسط یک ماهواره زمین‌آهنگ"
+      },
+      "statement": {
+        "en": "A geostationary satellite orbits at geocentric radius r = 42,164 km above Earth (R = 6371 km). What percentage of Earth's total surface area can see the satellite above the geometric horizon?",
+        "fa": "یک ماهواره زمین‌آهنگ در فاصله مرکززمینی r = 42,164 km به دور زمین (R = 6371 km) می‌چرخد. چند درصد از کل مساحت سطح زمین می‌تواند این ماهواره را بالای افق هندسی خود ببیند؟"
+      },
+      "initialScene": {
+        "view": "earth",
+        "dateUtc": "2026-06-21T12:00:00Z",
+        "observer": {
+          "latDeg": 35.69,
+          "lonDeg": 51.39,
+          "heightM": 0
+        },
+        "lockedFields": []
+      },
+      "questions": [
+        {
+          "id": "q22a",
+          "prompt": {
+            "en": "Visible Earth surface percentage (%)",
+            "fa": "درصد پوشش سطح زمین (%)"
+          },
+          "type": "numeric",
+          "unit": "%",
+          "answer": 42.44,
+          "tolerance": 0.15
+        }
+      ],
+      "hints": [
+        {
+          "en": "The visible cap has angular radius θ where cos(θ) = R / r. Its fraction of the sphere is (1 - cos θ)/2.",
+          "fa": "شعاع زاویه‌ای کلاهک قابل‌رؤیت از cos(θ) = R / r به دست می‌آید و سهم مساحت آن برابر (1 - cos θ)/2 است."
+        }
+      ],
+      "solutionSteps": [
+        {
+          "en": "1. f = 0.5 × (1 - 6371/42164) × 100% = 42.44%.",
+          "fa": "۱. f = 0.5 × (1 - 6371/42164) × 100% = 42.44%."
+        }
+      ],
+      "visualVerifyAction": {
+        "revealLockedFields": true,
+        "highlightOverlay": "satellite-footprint"
+      }
+    },
+    {
+      "id": "oly-23-satellite-eci-vector",
+      "difficulty": "intermediate",
+      "topic": "satellites",
+      "module": "satellites",
+      "source": "Mohin S3 #5 / Koravi #387",
+      "title": {
+        "en": "Satellite Geocentric RA & Declination from ECI Vector (Mohin S3)",
+        "fa": "بعد و میل ماهواره از بردار موقعیت ECI (سری ۳ محین)"
+      },
+      "statement": {
+        "en": "At a given instant, a satellite's geocentric equatorial (ECI) position vector is r = (13684, 11850, 17523) km. Calculate (a) its geocentric distance r (km), (b) its geocentric right ascension α (degrees), and (c) its geocentric declination δ (degrees).",
+        "fa": "در لحظه‌ای خاص، بردار موقعیت مرکززمینی استوایی (ECI) یک ماهواره برابر r = (13684, 11850, 17523) km است. (الف) فاصله مرکززمینی r (کیلومتر)، (ب) بُعد α (درجه) و (پ) میل δ (درجه) ماهواره را بیابید."
+      },
+      "initialScene": {
+        "view": "sphere",
+        "dateUtc": "2026-06-21T12:00:00Z",
+        "observer": {
+          "latDeg": 35.69,
+          "lonDeg": 51.39,
+          "heightM": 0
+        },
+        "lockedFields": []
+      },
+      "questions": [
+        {
+          "id": "q23a",
+          "prompt": {
+            "en": "Geocentric distance r (km)",
+            "fa": "فاصله مرکززمینی r (کیلومتر)"
+          },
+          "type": "numeric",
+          "unit": "km",
+          "answer": 25193.8,
+          "tolerance": 5.0
+        },
+        {
+          "id": "q23b",
+          "prompt": {
+            "en": "Geocentric Right Ascension α (deg)",
+            "fa": "بُعد مرکززمینی α (درجه)"
+          },
+          "type": "numeric",
+          "unit": "deg",
+          "answer": 40.89,
+          "tolerance": 0.1
+        },
+        {
+          "id": "q23c",
+          "prompt": {
+            "en": "Geocentric Declination δ (deg)",
+            "fa": "میل مرکززمینی δ (درجه)"
+          },
+          "type": "numeric",
+          "unit": "deg",
+          "answer": 44.07,
+          "tolerance": 0.1
+        }
+      ],
+      "hints": [
+        {
+          "en": "r = √(x² + y² + z²), α = atan2(y, x), and δ = arcsin(z / r).",
+          "fa": "از روابط r = √(x² + y² + z²)، α = atan2(y, x) و δ = arcsin(z / r) استفاده کنید."
+        }
+      ],
+      "solutionSteps": [
+        {
+          "en": "1. r = √(13684² + 11850² + 17523²) = 25193.8 km.",
+          "fa": "۱. r = 25193.8 کیلومتر."
+        },
+        {
+          "en": "2. α = atan2(11850, 13684) = 40.89°; δ = arcsin(17523 / 25193.8) = +44.07°.",
+          "fa": "۲. α = 40.89° و δ = +44.07°."
+        }
+      ],
+      "visualVerifyAction": {
+        "revealLockedFields": true,
+        "highlightOverlay": "satellite-orbit"
+      }
+    },
+    {
+      "id": "oly-24-retrograde-equatorial-satellite",
+      "difficulty": "ioaa",
+      "topic": "satellites",
+      "module": "satellites",
+      "source": "Koravi #379 / Mohin S3",
+      "title": {
+        "en": "Pass Duration of a Retrograde Equatorial Satellite over Karaj",
+        "fa": "مدت رؤیت ماهواره استوایی پسرگرد در آسمان کرج"
+      },
+      "statement": {
+        "en": "A satellite moves in a circular retrograde equatorial orbit of radius r = 4 R_E (R_E = 6371 km, GM = 398,600.4 km³/s²). Observed from Karaj (φ = 35.80° N, Earth sidereal period 23.9345 h): (a) Calculate the satellite's orbital period T in hours. (b) Find the satellite's semi-visibility hour angle H_sat (degrees). (c) Calculate the duration of a single pass above the geometric horizon in hours.",
+        "fa": "ماهواره‌ای در مدار دایره‌ای استوایی و به صورت پسرگرد با شعاع r = 4 R_E (R_E = 6371 km و GM = 398,600.4 km³/s²) به دور زمین می‌چرخد. برای ناظری در کرج (φ = 35.80° شمالی، دوره نجومی زمین 23.9345 ساعت): (الف) دوره تناوب مداری T (ساعت)، (ب) نیم‌زاویه ساعتی رؤیت H_sat (درجه) و (پ) مدت زمان هر عبور بالای افق هندسی (ساعت) را محاسبه کنید."
+      },
+      "initialScene": {
+        "view": "earth",
+        "dateUtc": "2026-06-21T12:00:00Z",
+        "observer": {
+          "latDeg": 35.8,
+          "lonDeg": 50.99,
+          "heightM": 0
+        },
+        "lockedFields": []
+      },
+      "questions": [
+        {
+          "id": "q24a",
+          "prompt": {
+            "en": "Orbital period T (hours)",
+            "fa": "دوره تناوب مداری T (ساعت)"
+          },
+          "type": "numeric",
+          "unit": "h",
+          "answer": 11.246,
+          "tolerance": 0.05
+        },
+        {
+          "id": "q24b",
+          "prompt": {
+            "en": "Semi-visibility hour angle H_sat (deg)",
+            "fa": "نیم‌زاویه ساعتی رؤیت H_sat (درجه)"
+          },
+          "type": "numeric",
+          "unit": "deg",
+          "answer": 72.05,
+          "tolerance": 0.2
+        },
+        {
+          "id": "q24c",
+          "prompt": {
+            "en": "Single pass duration (hours)",
+            "fa": "مدت زمان هر عبور (ساعت)"
+          },
+          "type": "numeric",
+          "unit": "h",
+          "answer": 3.062,
+          "tolerance": 0.04
+        }
+      ],
+      "hints": [
+        {
+          "en": "Kepler's 3rd law: T = 2π√(r³/GM). Horizon condition: cos(φ)·cos(H_sat) = R_E / r = 0.25.",
+          "fa": "قانون سوم کپلر: T = 2π√(r³/GM). شرط افق هندسی: cos(φ)·cos(H_sat) = R_E / r = 0.25."
+        },
+        {
+          "en": "Because the orbit is retrograde, relative angular velocity adds: ω_rel = 360°/T_sat + 360°/T_sid.",
+          "fa": "به دلیل پسرگرد بودن مدار، سرعت‌های زاویه‌ای جمع می‌شوند: ω_rel = 360°/T_sat + 360°/T_sid."
+        }
+      ],
+      "solutionSteps": [
+        {
+          "en": "1. T = 2π√((4×6371)³/398600.4)/3600 = 11.246 h.",
+          "fa": "۱. T = 11.246 ساعت."
+        },
+        {
+          "en": "2. cos(H_sat) = 0.25 / cos(35.80°) = 0.30824 ⇒ H_sat = 72.05°.",
+          "fa": "۲. H_sat = 72.05°."
+        },
+        {
+          "en": "3. Duration = 2·72.05° / (360°/11.246 + 360°/23.9345) = 3.062 h.",
+          "fa": "۳. مدت عبور = 3.062 ساعت."
+        }
+      ],
+      "visualVerifyAction": {
+        "revealLockedFields": true,
+        "highlightOverlay": "satellite-orbit"
+      }
+    }
+  ]
+}

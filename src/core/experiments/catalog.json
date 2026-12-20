@@ -1,0 +1,2135 @@
+[
+  {
+    "format": "sal.preset",
+    "version": 1,
+    "id": "octant",
+    "title": {
+      "en": "Octant triangle",
+      "fa": "مثلث اکتانت"
+    },
+    "description": {
+      "en": "Measure curvature on a unit sphere.",
+      "fa": "انحنای کرهٔ واحد را اندازه بگیرید."
+    },
+    "objective": {
+      "en": "Measure curvature on a unit sphere.",
+      "fa": "انحنای کرهٔ واحد را اندازه بگیرید."
+    },
+    "change": {
+      "en": "Move a vertex in an editable copy.",
+      "fa": "در نسخهٔ قابل ویرایش یک رأس را جابه‌جا کنید."
+    },
+    "observe": {
+      "en": "Compare angle sum with a flat triangle.",
+      "fa": "مجموع زاویه‌ها را با مثلث مسطح مقایسه کنید."
+    },
+    "assumptions": {
+      "en": "Three orthogonal EQJ directions; minor geodesic edges.",
+      "fa": "سه جهت متعامد EQJ؛ ضلع‌ها کمان کوتاه دایرهٔ عظیمه‌اند."
+    },
+    "expectation": {
+      "en": "All sides/angles 90°; sum 270°; excess π/2 sr.",
+      "fa": "همهٔ ضلع‌ها و زاویه‌ها ۹۰°؛ مجموع ۲۷۰°؛ اضافهٔ کروی π/2 استرادیان."
+    },
+    "references": [
+      {
+        "title": "Rob Johnson: Spherical Trigonometry (UCLA-hosted)",
+        "url": "https://math.ucla.edu/~robjohn/math/spheretrig.pdf"
+      },
+      {
+        "title": "Astronomy Engine: model and API",
+        "url": "https://github.com/cosinekitty/astronomy"
+      }
+    ],
+    "observer": {
+      "latitudeDeg": 35.6892,
+      "longitudeDeg": 51.389,
+      "heightM": 1190
+    },
+    "timeZone": "Asia/Tehran",
+    "time": {
+      "kind": "utc",
+      "utcMs": 1791018000000
+    },
+    "frames": [
+      "equatorial",
+      "horizontal"
+    ],
+    "objects": [
+      {
+        "kind": "point",
+        "id": "A",
+        "label": "A",
+        "source": {
+          "kind": "vector",
+          "frame": "EQJ",
+          "vector": [
+            1,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "kind": "point",
+        "id": "B",
+        "label": "B",
+        "source": {
+          "kind": "vector",
+          "frame": "EQJ",
+          "vector": [
+            0,
+            1,
+            0
+          ]
+        }
+      },
+      {
+        "kind": "point",
+        "id": "C",
+        "label": "C",
+        "source": {
+          "kind": "vector",
+          "frame": "EQJ",
+          "vector": [
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      {
+        "kind": "arc",
+        "id": "AB",
+        "points": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "kind": "arc",
+        "id": "BC",
+        "points": [
+          "B",
+          "C"
+        ]
+      },
+      {
+        "kind": "arc",
+        "id": "CA",
+        "points": [
+          "C",
+          "A"
+        ]
+      },
+      {
+        "kind": "triangle",
+        "id": "ABC",
+        "points": [
+          "A",
+          "B",
+          "C"
+        ]
+      }
+    ],
+    "select": "ABC",
+    "camera": {
+      "focusEqj": [
+        1,
+        1,
+        1
+      ],
+      "azimuthDeg": 180,
+      "altitudeDeg": 30,
+      "fovDeg": 100
+    },
+    "view": "sphere",
+    "panels": {
+      "tools": true,
+      "inspector": true,
+      "timeBar": true
+    },
+    "playback": {
+      "playing": false,
+      "speed": 3600
+    },
+    "experiment": "geometry",
+    "analemma": null
+  },
+  {
+    "format": "sal.preset",
+    "version": 1,
+    "id": "great-vs-small",
+    "title": {
+      "en": "Great vs small circle",
+      "fa": "دایرهٔ عظیمه و صغیره"
+    },
+    "description": {
+      "en": "Distinguish a parallel from a geodesic.",
+      "fa": "موازی میل را از مسیر ژئودزیک تشخیص دهید."
+    },
+    "objective": {
+      "en": "Distinguish a parallel from a geodesic.",
+      "fa": "موازی میل را از مسیر ژئودزیک تشخیص دهید."
+    },
+    "change": {
+      "en": "Move P or Q; inspect both curves.",
+      "fa": "P یا Q را جابه‌جا و دو منحنی را بررسی کنید."
+    },
+    "observe": {
+      "en": "The shortest arc bends poleward from the +45° parallel.",
+      "fa": "کمان کوتاه از موازی ۴۵° به‌سوی قطب خم می‌شود."
+    },
+    "assumptions": {
+      "en": "EQJ declination parallel; schematic directions, not measured stars.",
+      "fa": "موازی میل EQJ؛ جهت‌ها آموزشی‌اند، نه مشاهدهٔ ستاره."
+    },
+    "expectation": {
+      "en": "P–Q separation 60°; midpoint declination ≈54.736° >45°.",
+      "fa": "جدایی P و Q برابر ۶۰°؛ میل وسط کمان حدود ۵۴٫۷۳۶° است."
+    },
+    "references": [
+      {
+        "title": "Rob Johnson: Spherical Trigonometry (UCLA-hosted)",
+        "url": "https://math.ucla.edu/~robjohn/math/spheretrig.pdf"
+      },
+      {
+        "title": "Astronomy Engine: model and API",
+        "url": "https://github.com/cosinekitty/astronomy"
+      }
+    ],
+    "observer": {
+      "latitudeDeg": 35.6892,
+      "longitudeDeg": 51.389,
+      "heightM": 1190
+    },
+    "timeZone": "Asia/Tehran",
+    "time": {
+      "kind": "utc",
+      "utcMs": 1791018000000
+    },
+    "frames": [
+      "equatorial",
+      "horizontal"
+    ],
+    "objects": [
+      {
+        "kind": "point",
+        "id": "N",
+        "label": "N",
+        "source": {
+          "kind": "vector",
+          "frame": "EQJ",
+          "vector": [
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      {
+        "kind": "point",
+        "id": "P",
+        "label": "P",
+        "source": {
+          "kind": "vector",
+          "frame": "EQJ",
+          "vector": [
+            0.7071067811865476,
+            0,
+            0.7071067811865476
+          ]
+        }
+      },
+      {
+        "kind": "point",
+        "id": "Q",
+        "label": "Q",
+        "source": {
+          "kind": "vector",
+          "frame": "EQJ",
+          "vector": [
+            0,
+            0.7071067811865476,
+            0.7071067811865476
+          ]
+        }
+      },
+      {
+        "kind": "small-circle",
+        "id": "parallel",
+        "pole": "N",
+        "radiusDeg": 45
+      },
+      {
+        "kind": "great-circle",
+        "id": "geodesic",
+        "points": [
+          "P",
+          "Q"
+        ]
+      },
+      {
+        "kind": "arc",
+        "id": "PQ",
+        "points": [
+          "P",
+          "Q"
+        ]
+      }
+    ],
+    "select": "parallel",
+    "camera": {
+      "focusEqj": [
+        0.5,
+        0.5,
+        0.7071067811865476
+      ],
+      "azimuthDeg": 180,
+      "altitudeDeg": 30,
+      "fovDeg": 100
+    },
+    "view": "sphere",
+    "panels": {
+      "tools": true,
+      "inspector": true,
+      "timeBar": true
+    },
+    "playback": {
+      "playing": false,
+      "speed": 3600
+    },
+    "experiment": "geometry",
+    "analemma": null
+  },
+  {
+    "format": "sal.preset",
+    "version": 1,
+    "id": "astronomical-north",
+    "title": {
+      "en": "P–Z–S triangle · North",
+      "fa": "مثلث P–Z–S · شمال"
+    },
+    "description": {
+      "en": "Relate altitude, declination and hour angle.",
+      "fa": "ارتفاع، میل و زاویهٔ ساعتی را مرتبط کنید."
+    },
+    "objective": {
+      "en": "Relate altitude, declination and hour angle.",
+      "fa": "ارتفاع، میل و زاویهٔ ساعتی را مرتبط کنید."
+    },
+    "change": {
+      "en": "Step time, change latitude or edit S.",
+      "fa": "زمان یا عرض جغرافیایی را تغییر دهید؛ S قابل ویرایش است."
+    },
+    "observe": {
+      "en": "Read PZ=90°−φ, ZS=90°−h, PS=90°−δ; angle P is |H| folded to 0…180°.",
+      "fa": "PZ=90°−φ، ZS=90°−h و PS=90°−δ؛ زاویهٔ P شاخهٔ بدون علامت H در بازهٔ ۰ تا ۱۸۰° است."
+    },
+    "assumptions": {
+      "en": "P is the north pole of date, even in the south. S is an inertial direction initialized in true equator of date. Transit and pole coincidences are degenerate.",
+      "fa": "P قطب شمالِ تاریخ است، حتی در جنوب. S از استوای حقیقی تاریخ آغاز و سپس لخت می‌ماند. گذر نصف‌النهاری و انطباق قطب‌ها تباهیده‌اند."
+    },
+    "expectation": {
+      "en": "sin h = sin φ sin δ + cos φ cos δ cos H; minor triangle classified explicitly.",
+      "fa": "sin h = sin φ sin δ + cos φ cos δ cos H؛ مثلث کوتاه و تباهیدگی صریح‌اند."
+    },
+    "references": [
+      {
+        "title": "Rob Johnson: Spherical Trigonometry (UCLA-hosted)",
+        "url": "https://math.ucla.edu/~robjohn/math/spheretrig.pdf"
+      },
+      {
+        "title": "Astronomy Engine: model and API",
+        "url": "https://github.com/cosinekitty/astronomy"
+      }
+    ],
+    "observer": {
+      "latitudeDeg": 35.6892,
+      "longitudeDeg": 51.389,
+      "heightM": 1190
+    },
+    "timeZone": "Asia/Tehran",
+    "time": {
+      "kind": "utc",
+      "utcMs": 1791018000000
+    },
+    "frames": [
+      "equatorial",
+      "horizontal"
+    ],
+    "objects": [
+      {
+        "kind": "point",
+        "id": "P",
+        "label": "P",
+        "source": {
+          "kind": "pole"
+        }
+      },
+      {
+        "kind": "point",
+        "id": "Z",
+        "label": "Z",
+        "source": {
+          "kind": "zenith"
+        }
+      },
+      {
+        "kind": "point",
+        "id": "S",
+        "label": "S",
+        "source": {
+          "kind": "of-date",
+          "hourAngleDeg": 45,
+          "declinationDeg": 20
+        }
+      },
+      {
+        "kind": "arc",
+        "id": "PZ",
+        "points": [
+          "P",
+          "Z"
+        ]
+      },
+      {
+        "kind": "arc",
+        "id": "ZS",
+        "points": [
+          "Z",
+          "S"
+        ]
+      },
+      {
+        "kind": "arc",
+        "id": "PS",
+        "points": [
+          "P",
+          "S"
+        ]
+      },
+      {
+        "kind": "triangle",
+        "id": "PZS",
+        "points": [
+          "P",
+          "Z",
+          "S"
+        ]
+      }
+    ],
+    "select": "PZS",
+    "camera": {
+      "focusEqj": [
+        1,
+        1,
+        1
+      ],
+      "azimuthDeg": 180,
+      "altitudeDeg": 30,
+      "fovDeg": 100
+    },
+    "view": "sphere",
+    "panels": {
+      "tools": true,
+      "inspector": true,
+      "timeBar": true
+    },
+    "playback": {
+      "playing": false,
+      "speed": 3600
+    },
+    "experiment": "triangle",
+    "analemma": null
+  },
+  {
+    "format": "sal.preset",
+    "version": 1,
+    "id": "astronomical-south",
+    "title": {
+      "en": "P–Z–S triangle · South",
+      "fa": "مثلث P–Z–S · جنوب"
+    },
+    "description": {
+      "en": "Relate altitude, declination and hour angle.",
+      "fa": "ارتفاع، میل و زاویهٔ ساعتی را مرتبط کنید."
+    },
+    "objective": {
+      "en": "Relate altitude, declination and hour angle.",
+      "fa": "ارتفاع، میل و زاویهٔ ساعتی را مرتبط کنید."
+    },
+    "change": {
+      "en": "Step time, change latitude or edit S.",
+      "fa": "زمان یا عرض جغرافیایی را تغییر دهید؛ S قابل ویرایش است."
+    },
+    "observe": {
+      "en": "Read PZ=90°−φ, ZS=90°−h, PS=90°−δ; angle P is |H| folded to 0…180°.",
+      "fa": "PZ=90°−φ، ZS=90°−h و PS=90°−δ؛ زاویهٔ P شاخهٔ بدون علامت H در بازهٔ ۰ تا ۱۸۰° است."
+    },
+    "assumptions": {
+      "en": "P is the north pole of date, even in the south. S is an inertial direction initialized in true equator of date. Transit and pole coincidences are degenerate.",
+      "fa": "P قطب شمالِ تاریخ است، حتی در جنوب. S از استوای حقیقی تاریخ آغاز و سپس لخت می‌ماند. گذر نصف‌النهاری و انطباق قطب‌ها تباهیده‌اند."
+    },
+    "expectation": {
+      "en": "sin h = sin φ sin δ + cos φ cos δ cos H; minor triangle classified explicitly.",
+      "fa": "sin h = sin φ sin δ + cos φ cos δ cos H؛ مثلث کوتاه و تباهیدگی صریح‌اند."
+    },
+    "references": [
+      {
+        "title": "Rob Johnson: Spherical Trigonometry (UCLA-hosted)",
+        "url": "https://math.ucla.edu/~robjohn/math/spheretrig.pdf"
+      },
+      {
+        "title": "Astronomy Engine: model and API",
+        "url": "https://github.com/cosinekitty/astronomy"
+      }
+    ],
+    "observer": {
+      "latitudeDeg": -33.9249,
+      "longitudeDeg": 18.4241,
+      "heightM": 10
+    },
+    "timeZone": "Africa/Johannesburg",
+    "time": {
+      "kind": "utc",
+      "utcMs": 1791018000000
+    },
+    "frames": [
+      "equatorial",
+      "horizontal"
+    ],
+    "objects": [
+      {
+        "kind": "point",
+        "id": "P",
+        "label": "P",
+        "source": {
+          "kind": "pole"
+        }
+      },
+      {
+        "kind": "point",
+        "id": "Z",
+        "label": "Z",
+        "source": {
+          "kind": "zenith"
+        }
+      },
+      {
+        "kind": "point",
+        "id": "S",
+        "label": "S",
+        "source": {
+          "kind": "of-date",
+          "hourAngleDeg": 45,
+          "declinationDeg": -20
+        }
+      },
+      {
+        "kind": "arc",
+        "id": "PZ",
+        "points": [
+          "P",
+          "Z"
+        ]
+      },
+      {
+        "kind": "arc",
+        "id": "ZS",
+        "points": [
+          "Z",
+          "S"
+        ]
+      },
+      {
+        "kind": "arc",
+        "id": "PS",
+        "points": [
+          "P",
+          "S"
+        ]
+      },
+      {
+        "kind": "triangle",
+        "id": "PZS",
+        "points": [
+          "P",
+          "Z",
+          "S"
+        ]
+      }
+    ],
+    "select": "PZS",
+    "camera": {
+      "focusEqj": [
+        1,
+        1,
+        1
+      ],
+      "azimuthDeg": 180,
+      "altitudeDeg": 30,
+      "fovDeg": 100
+    },
+    "view": "sphere",
+    "panels": {
+      "tools": true,
+      "inspector": true,
+      "timeBar": true
+    },
+    "playback": {
+      "playing": false,
+      "speed": 3600
+    },
+    "experiment": "triangle",
+    "analemma": null
+  },
+  {
+    "format": "sal.preset",
+    "version": 1,
+    "id": "daily-equator",
+    "title": {
+      "en": "Daily motion · equator",
+      "fa": "حرکت روزانه · استوا"
+    },
+    "description": {
+      "en": "Explore horizon crossings and polar visibility.",
+      "fa": "عبور افق و رؤیت‌پذیری قطبی را بررسی کنید."
+    },
+    "objective": {
+      "en": "Explore horizon crossings and polar visibility.",
+      "fa": "عبور افق و رؤیت‌پذیری قطبی را بررسی کنید."
+    },
+    "change": {
+      "en": "Step one hour; switch among the three daily-motion presets.",
+      "fa": "یک ساعت گام بزنید؛ سه نمونهٔ حرکت روزانه را مقایسه کنید."
+    },
+    "observe": {
+      "en": "At ±65°, the same-hemisphere 60° direction is circumpolar and the opposite one never rises. At the equator both cross.",
+      "fa": "در عرض ±۶۵° جهت ۶۰° هم‌نیمکره پیراقطبی و جهت مقابل همیشه زیر افق است؛ در استوا هر دو عبور می‌کنند."
+    },
+    "assumptions": {
+      "en": "Fixed inertial directions initialized with of-date declination ±60°; one-day trend, ideal geometric horizon, no refraction/proper motion.",
+      "fa": "جهت‌های لخت با میل اولیهٔ ±۶۰°؛ روند یک‌روزه، افق هندسی، بدون شکست یا حرکت خاص."
+    },
+    "expectation": {
+      "en": "Northern/southern classifications reverse; no hemisphere-independent sign rule.",
+      "fa": "با تعویض نیمکره، طبقه‌بندی‌ها معکوس می‌شوند؛ قاعدهٔ علامت مشترک نداریم."
+    },
+    "references": [
+      {
+        "title": "USNO: Rise, Set and Twilight Definitions",
+        "url": "https://aa.usno.navy.mil/faq/RST_defs"
+      },
+      {
+        "title": "Astronomy Engine: model and API",
+        "url": "https://github.com/cosinekitty/astronomy"
+      }
+    ],
+    "observer": {
+      "latitudeDeg": 0,
+      "longitudeDeg": 0,
+      "heightM": 0
+    },
+    "timeZone": "UTC",
+    "time": {
+      "kind": "utc",
+      "utcMs": 1791018000000
+    },
+    "frames": [
+      "equatorial",
+      "horizontal"
+    ],
+    "objects": [
+      {
+        "kind": "point",
+        "id": "N60",
+        "label": "δ +60°",
+        "source": {
+          "kind": "of-date",
+          "hourAngleDeg": 45,
+          "declinationDeg": 60
+        }
+      },
+      {
+        "kind": "point",
+        "id": "S60",
+        "label": "δ −60°",
+        "source": {
+          "kind": "of-date",
+          "hourAngleDeg": 45,
+          "declinationDeg": -60
+        }
+      },
+      {
+        "kind": "point",
+        "id": "E0",
+        "label": "δ 0°",
+        "source": {
+          "kind": "of-date",
+          "hourAngleDeg": 45,
+          "declinationDeg": 0
+        }
+      }
+    ],
+    "select": "N60",
+    "camera": {
+      "focusEqj": [
+        1,
+        1,
+        1
+      ],
+      "azimuthDeg": 180,
+      "altitudeDeg": 30,
+      "fovDeg": 100
+    },
+    "view": "observer",
+    "panels": {
+      "tools": true,
+      "inspector": true,
+      "timeBar": true
+    },
+    "playback": {
+      "playing": false,
+      "speed": 3600
+    },
+    "experiment": "daily-motion",
+    "analemma": null
+  },
+  {
+    "format": "sal.preset",
+    "version": 1,
+    "id": "daily-north",
+    "title": {
+      "en": "Daily motion · north",
+      "fa": "حرکت روزانه · شمال"
+    },
+    "description": {
+      "en": "Explore horizon crossings and polar visibility.",
+      "fa": "عبور افق و رؤیت‌پذیری قطبی را بررسی کنید."
+    },
+    "objective": {
+      "en": "Explore horizon crossings and polar visibility.",
+      "fa": "عبور افق و رؤیت‌پذیری قطبی را بررسی کنید."
+    },
+    "change": {
+      "en": "Step one hour; switch among the three daily-motion presets.",
+      "fa": "یک ساعت گام بزنید؛ سه نمونهٔ حرکت روزانه را مقایسه کنید."
+    },
+    "observe": {
+      "en": "At ±65°, the same-hemisphere 60° direction is circumpolar and the opposite one never rises. At the equator both cross.",
+      "fa": "در عرض ±۶۵° جهت ۶۰° هم‌نیمکره پیراقطبی و جهت مقابل همیشه زیر افق است؛ در استوا هر دو عبور می‌کنند."
+    },
+    "assumptions": {
+      "en": "Fixed inertial directions initialized with of-date declination ±60°; one-day trend, ideal geometric horizon, no refraction/proper motion.",
+      "fa": "جهت‌های لخت با میل اولیهٔ ±۶۰°؛ روند یک‌روزه، افق هندسی، بدون شکست یا حرکت خاص."
+    },
+    "expectation": {
+      "en": "Northern/southern classifications reverse; no hemisphere-independent sign rule.",
+      "fa": "با تعویض نیمکره، طبقه‌بندی‌ها معکوس می‌شوند؛ قاعدهٔ علامت مشترک نداریم."
+    },
+    "references": [
+      {
+        "title": "USNO: Rise, Set and Twilight Definitions",
+        "url": "https://aa.usno.navy.mil/faq/RST_defs"
+      },
+      {
+        "title": "Astronomy Engine: model and API",
+        "url": "https://github.com/cosinekitty/astronomy"
+      }
+    ],
+    "observer": {
+      "latitudeDeg": 65,
+      "longitudeDeg": 0,
+      "heightM": 0
+    },
+    "timeZone": "UTC",
+    "time": {
+      "kind": "utc",
+      "utcMs": 1791018000000
+    },
+    "frames": [
+      "equatorial",
+      "horizontal"
+    ],
+    "objects": [
+      {
+        "kind": "point",
+        "id": "N60",
+        "label": "δ +60°",
+        "source": {
+          "kind": "of-date",
+          "hourAngleDeg": 45,
+          "declinationDeg": 60
+        }
+      },
+      {
+        "kind": "point",
+        "id": "S60",
+        "label": "δ −60°",
+        "source": {
+          "kind": "of-date",
+          "hourAngleDeg": 45,
+          "declinationDeg": -60
+        }
+      },
+      {
+        "kind": "point",
+        "id": "E0",
+        "label": "δ 0°",
+        "source": {
+          "kind": "of-date",
+          "hourAngleDeg": 45,
+          "declinationDeg": 0
+        }
+      }
+    ],
+    "select": "N60",
+    "camera": {
+      "focusEqj": [
+        1,
+        1,
+        1
+      ],
+      "azimuthDeg": 180,
+      "altitudeDeg": 30,
+      "fovDeg": 100
+    },
+    "view": "observer",
+    "panels": {
+      "tools": true,
+      "inspector": true,
+      "timeBar": true
+    },
+    "playback": {
+      "playing": false,
+      "speed": 3600
+    },
+    "experiment": "daily-motion",
+    "analemma": null
+  },
+  {
+    "format": "sal.preset",
+    "version": 1,
+    "id": "daily-south",
+    "title": {
+      "en": "Daily motion · south",
+      "fa": "حرکت روزانه · جنوب"
+    },
+    "description": {
+      "en": "Explore horizon crossings and polar visibility.",
+      "fa": "عبور افق و رؤیت‌پذیری قطبی را بررسی کنید."
+    },
+    "objective": {
+      "en": "Explore horizon crossings and polar visibility.",
+      "fa": "عبور افق و رؤیت‌پذیری قطبی را بررسی کنید."
+    },
+    "change": {
+      "en": "Step one hour; switch among the three daily-motion presets.",
+      "fa": "یک ساعت گام بزنید؛ سه نمونهٔ حرکت روزانه را مقایسه کنید."
+    },
+    "observe": {
+      "en": "At ±65°, the same-hemisphere 60° direction is circumpolar and the opposite one never rises. At the equator both cross.",
+      "fa": "در عرض ±۶۵° جهت ۶۰° هم‌نیمکره پیراقطبی و جهت مقابل همیشه زیر افق است؛ در استوا هر دو عبور می‌کنند."
+    },
+    "assumptions": {
+      "en": "Fixed inertial directions initialized with of-date declination ±60°; one-day trend, ideal geometric horizon, no refraction/proper motion.",
+      "fa": "جهت‌های لخت با میل اولیهٔ ±۶۰°؛ روند یک‌روزه، افق هندسی، بدون شکست یا حرکت خاص."
+    },
+    "expectation": {
+      "en": "Northern/southern classifications reverse; no hemisphere-independent sign rule.",
+      "fa": "با تعویض نیمکره، طبقه‌بندی‌ها معکوس می‌شوند؛ قاعدهٔ علامت مشترک نداریم."
+    },
+    "references": [
+      {
+        "title": "USNO: Rise, Set and Twilight Definitions",
+        "url": "https://aa.usno.navy.mil/faq/RST_defs"
+      },
+      {
+        "title": "Astronomy Engine: model and API",
+        "url": "https://github.com/cosinekitty/astronomy"
+      }
+    ],
+    "observer": {
+      "latitudeDeg": -65,
+      "longitudeDeg": 0,
+      "heightM": 0
+    },
+    "timeZone": "UTC",
+    "time": {
+      "kind": "utc",
+      "utcMs": 1791018000000
+    },
+    "frames": [
+      "equatorial",
+      "horizontal"
+    ],
+    "objects": [
+      {
+        "kind": "point",
+        "id": "N60",
+        "label": "δ +60°",
+        "source": {
+          "kind": "of-date",
+          "hourAngleDeg": 45,
+          "declinationDeg": 60
+        }
+      },
+      {
+        "kind": "point",
+        "id": "S60",
+        "label": "δ −60°",
+        "source": {
+          "kind": "of-date",
+          "hourAngleDeg": 45,
+          "declinationDeg": -60
+        }
+      },
+      {
+        "kind": "point",
+        "id": "E0",
+        "label": "δ 0°",
+        "source": {
+          "kind": "of-date",
+          "hourAngleDeg": 45,
+          "declinationDeg": 0
+        }
+      }
+    ],
+    "select": "N60",
+    "camera": {
+      "focusEqj": [
+        1,
+        1,
+        1
+      ],
+      "azimuthDeg": 180,
+      "altitudeDeg": 30,
+      "fovDeg": 100
+    },
+    "view": "observer",
+    "panels": {
+      "tools": true,
+      "inspector": true,
+      "timeBar": true
+    },
+    "playback": {
+      "playing": false,
+      "speed": 3600
+    },
+    "experiment": "daily-motion",
+    "analemma": null
+  },
+  {
+    "format": "sal.preset",
+    "version": 1,
+    "id": "march-equinox",
+    "title": {
+      "en": "March equinox",
+      "fa": "اعتدال بهاری"
+    },
+    "description": {
+      "en": "Locate the seasonal Sun using an event search.",
+      "fa": "خورشید فصلی را با جست‌وجوی رویداد پیدا کنید."
+    },
+    "objective": {
+      "en": "Locate the seasonal Sun using an event search.",
+      "fa": "خورشید فصلی را با جست‌وجوی رویداد پیدا کنید."
+    },
+    "change": {
+      "en": "Select another year; compare the opposite solstice.",
+      "fa": "سال را تغییر دهید؛ انقلاب مقابل را مقایسه کنید."
+    },
+    "observe": {
+      "en": "Event time is computed; solstice seasons reverse between hemispheres.",
+      "fa": "زمان رویداد محاسبه می‌شود؛ فصل انقلاب در دو نیمکره معکوس است."
+    },
+    "assumptions": {
+      "en": "Apparent geocentric solar longitude in true ecliptic of date; Sun drawing retains the labelled P05 geometric product.",
+      "fa": "طول ظاهری زمین‌مرکزی خورشید در دایرةالبروج حقیقی تاریخ؛ رسم خورشید قرارداد هندسی P05 را حفظ می‌کند."
+    },
+    "expectation": {
+      "en": "Event longitude 0°; not an annual hard-coded timestamp.",
+      "fa": "طول رویداد 0°؛ زمان سالانه ثابت فرض نشده است."
+    },
+    "references": [
+      {
+        "title": "USNO: Earth's seasons",
+        "url": "https://aa.usno.navy.mil/data/Earth_Seasons"
+      },
+      {
+        "title": "Astronomy Engine: model and API",
+        "url": "https://github.com/cosinekitty/astronomy"
+      }
+    ],
+    "observer": {
+      "latitudeDeg": 35.6892,
+      "longitudeDeg": 51.389,
+      "heightM": 1190
+    },
+    "timeZone": "Asia/Tehran",
+    "time": {
+      "kind": "season",
+      "year": 2026,
+      "event": "march-equinox"
+    },
+    "frames": [
+      "equatorial",
+      "ecliptic",
+      "horizontal"
+    ],
+    "objects": [
+      {
+        "kind": "point",
+        "id": "Sun",
+        "label": "Sun",
+        "source": {
+          "kind": "body",
+          "body": "sun",
+          "origin": "topocentric"
+        }
+      }
+    ],
+    "select": "Sun",
+    "camera": {
+      "focusEqj": [
+        1,
+        1,
+        1
+      ],
+      "azimuthDeg": 180,
+      "altitudeDeg": 30,
+      "fovDeg": 100
+    },
+    "view": "sphere",
+    "panels": {
+      "tools": true,
+      "inspector": true,
+      "timeBar": true
+    },
+    "playback": {
+      "playing": false,
+      "speed": 3600
+    },
+    "experiment": "season",
+    "analemma": null
+  },
+  {
+    "format": "sal.preset",
+    "version": 1,
+    "id": "june-solstice",
+    "title": {
+      "en": "June solstice",
+      "fa": "انقلاب تابستانی"
+    },
+    "description": {
+      "en": "Locate the seasonal Sun using an event search.",
+      "fa": "خورشید فصلی را با جست‌وجوی رویداد پیدا کنید."
+    },
+    "objective": {
+      "en": "Locate the seasonal Sun using an event search.",
+      "fa": "خورشید فصلی را با جست‌وجوی رویداد پیدا کنید."
+    },
+    "change": {
+      "en": "Select another year; compare the opposite solstice.",
+      "fa": "سال را تغییر دهید؛ انقلاب مقابل را مقایسه کنید."
+    },
+    "observe": {
+      "en": "Event time is computed; solstice seasons reverse between hemispheres.",
+      "fa": "زمان رویداد محاسبه می‌شود؛ فصل انقلاب در دو نیمکره معکوس است."
+    },
+    "assumptions": {
+      "en": "Apparent geocentric solar longitude in true ecliptic of date; Sun drawing retains the labelled P05 geometric product.",
+      "fa": "طول ظاهری زمین‌مرکزی خورشید در دایرةالبروج حقیقی تاریخ؛ رسم خورشید قرارداد هندسی P05 را حفظ می‌کند."
+    },
+    "expectation": {
+      "en": "Event longitude 90°; not an annual hard-coded timestamp.",
+      "fa": "طول رویداد 90°؛ زمان سالانه ثابت فرض نشده است."
+    },
+    "references": [
+      {
+        "title": "USNO: Earth's seasons",
+        "url": "https://aa.usno.navy.mil/data/Earth_Seasons"
+      },
+      {
+        "title": "Astronomy Engine: model and API",
+        "url": "https://github.com/cosinekitty/astronomy"
+      }
+    ],
+    "observer": {
+      "latitudeDeg": 35.6892,
+      "longitudeDeg": 51.389,
+      "heightM": 1190
+    },
+    "timeZone": "Asia/Tehran",
+    "time": {
+      "kind": "season",
+      "year": 2026,
+      "event": "june-solstice"
+    },
+    "frames": [
+      "equatorial",
+      "ecliptic",
+      "horizontal"
+    ],
+    "objects": [
+      {
+        "kind": "point",
+        "id": "Sun",
+        "label": "Sun",
+        "source": {
+          "kind": "body",
+          "body": "sun",
+          "origin": "topocentric"
+        }
+      }
+    ],
+    "select": "Sun",
+    "camera": {
+      "focusEqj": [
+        1,
+        1,
+        1
+      ],
+      "azimuthDeg": 180,
+      "altitudeDeg": 30,
+      "fovDeg": 100
+    },
+    "view": "sphere",
+    "panels": {
+      "tools": true,
+      "inspector": true,
+      "timeBar": true
+    },
+    "playback": {
+      "playing": false,
+      "speed": 3600
+    },
+    "experiment": "season",
+    "analemma": null
+  },
+  {
+    "format": "sal.preset",
+    "version": 1,
+    "id": "september-equinox",
+    "title": {
+      "en": "September equinox",
+      "fa": "اعتدال پاییزی"
+    },
+    "description": {
+      "en": "Locate the seasonal Sun using an event search.",
+      "fa": "خورشید فصلی را با جست‌وجوی رویداد پیدا کنید."
+    },
+    "objective": {
+      "en": "Locate the seasonal Sun using an event search.",
+      "fa": "خورشید فصلی را با جست‌وجوی رویداد پیدا کنید."
+    },
+    "change": {
+      "en": "Select another year; compare the opposite solstice.",
+      "fa": "سال را تغییر دهید؛ انقلاب مقابل را مقایسه کنید."
+    },
+    "observe": {
+      "en": "Event time is computed; solstice seasons reverse between hemispheres.",
+      "fa": "زمان رویداد محاسبه می‌شود؛ فصل انقلاب در دو نیمکره معکوس است."
+    },
+    "assumptions": {
+      "en": "Apparent geocentric solar longitude in true ecliptic of date; Sun drawing retains the labelled P05 geometric product.",
+      "fa": "طول ظاهری زمین‌مرکزی خورشید در دایرةالبروج حقیقی تاریخ؛ رسم خورشید قرارداد هندسی P05 را حفظ می‌کند."
+    },
+    "expectation": {
+      "en": "Event longitude 180°; not an annual hard-coded timestamp.",
+      "fa": "طول رویداد 180°؛ زمان سالانه ثابت فرض نشده است."
+    },
+    "references": [
+      {
+        "title": "USNO: Earth's seasons",
+        "url": "https://aa.usno.navy.mil/data/Earth_Seasons"
+      },
+      {
+        "title": "Astronomy Engine: model and API",
+        "url": "https://github.com/cosinekitty/astronomy"
+      }
+    ],
+    "observer": {
+      "latitudeDeg": 35.6892,
+      "longitudeDeg": 51.389,
+      "heightM": 1190
+    },
+    "timeZone": "Asia/Tehran",
+    "time": {
+      "kind": "season",
+      "year": 2026,
+      "event": "september-equinox"
+    },
+    "frames": [
+      "equatorial",
+      "ecliptic",
+      "horizontal"
+    ],
+    "objects": [
+      {
+        "kind": "point",
+        "id": "Sun",
+        "label": "Sun",
+        "source": {
+          "kind": "body",
+          "body": "sun",
+          "origin": "topocentric"
+        }
+      }
+    ],
+    "select": "Sun",
+    "camera": {
+      "focusEqj": [
+        1,
+        1,
+        1
+      ],
+      "azimuthDeg": 180,
+      "altitudeDeg": 30,
+      "fovDeg": 100
+    },
+    "view": "sphere",
+    "panels": {
+      "tools": true,
+      "inspector": true,
+      "timeBar": true
+    },
+    "playback": {
+      "playing": false,
+      "speed": 3600
+    },
+    "experiment": "season",
+    "analemma": null
+  },
+  {
+    "format": "sal.preset",
+    "version": 1,
+    "id": "december-solstice",
+    "title": {
+      "en": "December solstice",
+      "fa": "انقلاب زمستانی"
+    },
+    "description": {
+      "en": "Locate the seasonal Sun using an event search.",
+      "fa": "خورشید فصلی را با جست‌وجوی رویداد پیدا کنید."
+    },
+    "objective": {
+      "en": "Locate the seasonal Sun using an event search.",
+      "fa": "خورشید فصلی را با جست‌وجوی رویداد پیدا کنید."
+    },
+    "change": {
+      "en": "Select another year; compare the opposite solstice.",
+      "fa": "سال را تغییر دهید؛ انقلاب مقابل را مقایسه کنید."
+    },
+    "observe": {
+      "en": "Event time is computed; solstice seasons reverse between hemispheres.",
+      "fa": "زمان رویداد محاسبه می‌شود؛ فصل انقلاب در دو نیمکره معکوس است."
+    },
+    "assumptions": {
+      "en": "Apparent geocentric solar longitude in true ecliptic of date; Sun drawing retains the labelled P05 geometric product.",
+      "fa": "طول ظاهری زمین‌مرکزی خورشید در دایرةالبروج حقیقی تاریخ؛ رسم خورشید قرارداد هندسی P05 را حفظ می‌کند."
+    },
+    "expectation": {
+      "en": "Event longitude 270°; not an annual hard-coded timestamp.",
+      "fa": "طول رویداد 270°؛ زمان سالانه ثابت فرض نشده است."
+    },
+    "references": [
+      {
+        "title": "USNO: Earth's seasons",
+        "url": "https://aa.usno.navy.mil/data/Earth_Seasons"
+      },
+      {
+        "title": "Astronomy Engine: model and API",
+        "url": "https://github.com/cosinekitty/astronomy"
+      }
+    ],
+    "observer": {
+      "latitudeDeg": 35.6892,
+      "longitudeDeg": 51.389,
+      "heightM": 1190
+    },
+    "timeZone": "Asia/Tehran",
+    "time": {
+      "kind": "season",
+      "year": 2026,
+      "event": "december-solstice"
+    },
+    "frames": [
+      "equatorial",
+      "ecliptic",
+      "horizontal"
+    ],
+    "objects": [
+      {
+        "kind": "point",
+        "id": "Sun",
+        "label": "Sun",
+        "source": {
+          "kind": "body",
+          "body": "sun",
+          "origin": "topocentric"
+        }
+      }
+    ],
+    "select": "Sun",
+    "camera": {
+      "focusEqj": [
+        1,
+        1,
+        1
+      ],
+      "azimuthDeg": 180,
+      "altitudeDeg": 30,
+      "fovDeg": 100
+    },
+    "view": "sphere",
+    "panels": {
+      "tools": true,
+      "inspector": true,
+      "timeBar": true
+    },
+    "playback": {
+      "playing": false,
+      "speed": 3600
+    },
+    "experiment": "season",
+    "analemma": null
+  },
+  {
+    "format": "sal.preset",
+    "version": 1,
+    "id": "parallax-tehran",
+    "title": {
+      "en": "Moon · Tehran",
+      "fa": "ماه · تهران"
+    },
+    "description": {
+      "en": "Compare the same Moon and UTC at two locations.",
+      "fa": "همان ماه و UTC را در دو مکان مقایسه کنید."
+    },
+    "objective": {
+      "en": "Compare the same Moon and UTC at two locations.",
+      "fa": "همان ماه و UTC را در دو مکان مقایسه کنید."
+    },
+    "change": {
+      "en": "Switch the paired presets, then geocentric/topocentric origin.",
+      "fa": "دو نمونهٔ جفت را عوض کنید؛ مبدأ زمین‌مرکزی و مکان‌مرکزی را مقایسه کنید."
+    },
+    "observe": {
+      "en": "Geocentric EQJ is identical; horizon and topocentric direction differ. Read lunar parallax in Sun/Moon panel.",
+      "fa": "جهت EQJ زمین‌مرکزی یکسان است؛ افق و جهت مکان‌مرکزی فرق دارند. اختلاف منظر ماه را در پنل خورشید/ماه بخوانید."
+    },
+    "assumptions": {
+      "en": "Same fixed UTC; finite lunar distance and ellipsoidal observer height; no refraction.",
+      "fa": "UTC یکسان؛ فاصلهٔ محدود ماه و ارتفاع بیضوی ناظر؛ بدون شکست."
+    },
+    "expectation": {
+      "en": "Both presets have identical geocentric vectors; observer subtraction changes lunar directions.",
+      "fa": "بردارهای زمین‌مرکزی یکسان‌اند؛ کم‌کردن بردار ناظر جهت ماه را تغییر می‌دهد."
+    },
+    "references": [
+      {
+        "title": "Astronomy Engine: model and API",
+        "url": "https://github.com/cosinekitty/astronomy"
+      }
+    ],
+    "observer": {
+      "latitudeDeg": 35.6892,
+      "longitudeDeg": 51.389,
+      "heightM": 1190
+    },
+    "timeZone": "Asia/Tehran",
+    "time": {
+      "kind": "utc",
+      "utcMs": 1791018000000
+    },
+    "frames": [
+      "equatorial",
+      "horizontal"
+    ],
+    "objects": [
+      {
+        "kind": "point",
+        "id": "Moon",
+        "label": "Moon",
+        "source": {
+          "kind": "body",
+          "body": "moon",
+          "origin": "topocentric"
+        }
+      }
+    ],
+    "select": "Moon",
+    "camera": {
+      "focusEqj": [
+        1,
+        1,
+        1
+      ],
+      "azimuthDeg": 180,
+      "altitudeDeg": 30,
+      "fovDeg": 100
+    },
+    "view": "observer",
+    "panels": {
+      "tools": true,
+      "inspector": true,
+      "timeBar": true
+    },
+    "playback": {
+      "playing": false,
+      "speed": 3600
+    },
+    "experiment": "parallax",
+    "analemma": null
+  },
+  {
+    "format": "sal.preset",
+    "version": 1,
+    "id": "parallax-cape-town",
+    "title": {
+      "en": "Moon · Cape Town",
+      "fa": "ماه · کیپ‌تاون"
+    },
+    "description": {
+      "en": "Compare the same Moon and UTC at two locations.",
+      "fa": "همان ماه و UTC را در دو مکان مقایسه کنید."
+    },
+    "objective": {
+      "en": "Compare the same Moon and UTC at two locations.",
+      "fa": "همان ماه و UTC را در دو مکان مقایسه کنید."
+    },
+    "change": {
+      "en": "Switch the paired presets, then geocentric/topocentric origin.",
+      "fa": "دو نمونهٔ جفت را عوض کنید؛ مبدأ زمین‌مرکزی و مکان‌مرکزی را مقایسه کنید."
+    },
+    "observe": {
+      "en": "Geocentric EQJ is identical; horizon and topocentric direction differ. Read lunar parallax in Sun/Moon panel.",
+      "fa": "جهت EQJ زمین‌مرکزی یکسان است؛ افق و جهت مکان‌مرکزی فرق دارند. اختلاف منظر ماه را در پنل خورشید/ماه بخوانید."
+    },
+    "assumptions": {
+      "en": "Same fixed UTC; finite lunar distance and ellipsoidal observer height; no refraction.",
+      "fa": "UTC یکسان؛ فاصلهٔ محدود ماه و ارتفاع بیضوی ناظر؛ بدون شکست."
+    },
+    "expectation": {
+      "en": "Both presets have identical geocentric vectors; observer subtraction changes lunar directions.",
+      "fa": "بردارهای زمین‌مرکزی یکسان‌اند؛ کم‌کردن بردار ناظر جهت ماه را تغییر می‌دهد."
+    },
+    "references": [
+      {
+        "title": "Astronomy Engine: model and API",
+        "url": "https://github.com/cosinekitty/astronomy"
+      }
+    ],
+    "observer": {
+      "latitudeDeg": -33.9249,
+      "longitudeDeg": 18.4241,
+      "heightM": 10
+    },
+    "timeZone": "Africa/Johannesburg",
+    "time": {
+      "kind": "utc",
+      "utcMs": 1791018000000
+    },
+    "frames": [
+      "equatorial",
+      "horizontal"
+    ],
+    "objects": [
+      {
+        "kind": "point",
+        "id": "Moon",
+        "label": "Moon",
+        "source": {
+          "kind": "body",
+          "body": "moon",
+          "origin": "topocentric"
+        }
+      }
+    ],
+    "select": "Moon",
+    "camera": {
+      "focusEqj": [
+        1,
+        1,
+        1
+      ],
+      "azimuthDeg": 180,
+      "altitudeDeg": 30,
+      "fovDeg": 100
+    },
+    "view": "observer",
+    "panels": {
+      "tools": true,
+      "inspector": true,
+      "timeBar": true
+    },
+    "playback": {
+      "playing": false,
+      "speed": 3600
+    },
+    "experiment": "parallax",
+    "analemma": null
+  },
+  {
+    "format": "sal.preset",
+    "version": 1,
+    "id": "daily-gnomon",
+    "title": {
+      "en": "Daily gnomon trace",
+      "fa": "مسیر روزانهٔ سایه"
+    },
+    "description": {
+      "en": "Relate topocentric solar height to shadow length.",
+      "fa": "ارتفاع خورشید مکان‌مرکزی را به طول سایه مرتبط کنید."
+    },
+    "objective": {
+      "en": "Relate topocentric solar height to shadow length.",
+      "fa": "ارتفاع خورشید مکان‌مرکزی را به طول سایه مرتبط کنید."
+    },
+    "change": {
+      "en": "Scrub time, change rod height or location.",
+      "fa": "زمان را پیمایش کنید؛ ارتفاع شاخص یا مکان را تغییر دهید."
+    },
+    "observe": {
+      "en": "Shadow points away from Sun; longer near the horizon; no direct shadow at night.",
+      "fa": "سایه خلاف خورشید است، نزدیک افق بلند می‌شود و شب سایهٔ مستقیم ندارد."
+    },
+    "assumptions": {
+      "en": "Vertical 1 m rod, horizontal local plane, Sun-centre parallel rays; no refraction or penumbra.",
+      "fa": "شاخص قائم ۱ متری، صفحهٔ افقی محلی و پرتو موازی مرکز خورشید؛ بدون شکست یا نیم‌سایه."
+    },
+    "expectation": {
+      "en": "Length g/tan h; doubling g doubles length at identical UTC/site.",
+      "fa": "طول g/tan h؛ در زمان و مکان یکسان، دوبرابرکردن g طول را دوبرابر می‌کند."
+    },
+    "references": [
+      {
+        "title": "Astronomy Engine: model and API",
+        "url": "https://github.com/cosinekitty/astronomy"
+      }
+    ],
+    "observer": {
+      "latitudeDeg": 35.6892,
+      "longitudeDeg": 51.389,
+      "heightM": 1190
+    },
+    "timeZone": "Asia/Tehran",
+    "time": {
+      "kind": "utc",
+      "utcMs": 1791018000000
+    },
+    "frames": [
+      "equatorial",
+      "horizontal"
+    ],
+    "objects": [],
+    "select": null,
+    "camera": {
+      "focusEqj": [
+        1,
+        1,
+        1
+      ],
+      "azimuthDeg": 180,
+      "altitudeDeg": 30,
+      "fovDeg": 100
+    },
+    "view": "gnomon",
+    "panels": {
+      "tools": true,
+      "inspector": true,
+      "timeBar": true
+    },
+    "playback": {
+      "playing": false,
+      "speed": 3600
+    },
+    "experiment": "gnomon",
+    "analemma": null
+  },
+  {
+    "format": "sal.preset",
+    "version": 1,
+    "id": "analemma-tehran-2022",
+    "title": {
+      "en": "Civil-clock analemma · Tehran 2022",
+      "fa": "آنالما با ساعت مدنی · تهران ۲۰۲۲"
+    },
+    "description": {
+      "en": "Sample the Sun at the same local clock time across a year.",
+      "fa": "خورشید را در ساعت محلی یکسان در طول سال نمونه‌برداری کنید."
+    },
+    "objective": {
+      "en": "Sample the Sun at the same local clock time across a year.",
+      "fa": "خورشید را در ساعت محلی یکسان در طول سال نمونه‌برداری کنید."
+    },
+    "change": {
+      "en": "Choose year, IANA zone and clock time; recompute. Compare historical Tehran 2022/2023.",
+      "fa": "سال، منطقهٔ IANA و ساعت را انتخاب و دوباره محاسبه کنید؛ تهران ۲۰۲۲ و ۲۰۲۳ را مقایسه کنید."
+    },
+    "observe": {
+      "en": "DST introduces jumps in hour angle and horizon position. Solar noon has H=0; fixed civil noon usually does not.",
+      "fa": "DST در زاویهٔ ساعتی و موقعیت افقی جهش می‌سازد. ظهر خورشیدی H=0 دارد؛ ظهر مدنی معمولاً ندارد."
+    },
+    "assumptions": {
+      "en": "Gregorian calendar, one sample per civil date. Folds use earlier occurrence; missing times are skipped. Sun-centre geometric topocentric; no fixed UTC offset.",
+      "fa": "تقویم میلادی و یک نمونه در هر تاریخ مدنی؛ ساعت تکراری زودتر انتخاب و ساعت ناموجود حذف می‌شود. مرکز هندسی خورشید مکان‌مرکزی؛ بدون آفست ثابت."
+    },
+    "expectation": {
+      "en": "Annual declination excursion with varying solar hour angle; no line connects across DST/gaps. This is a calculated illustration.",
+      "fa": "میل سالانه و زاویهٔ ساعتی خورشیدی متغیر؛ جهش DST یا شکاف وصل نمی‌شود. این نمودار محاسباتی است."
+    },
+    "references": [
+      {
+        "title": "USNO: Equation of Time",
+        "url": "https://aa.usno.navy.mil/faq/eqtime"
+      },
+      {
+        "title": "Astronomy Engine: model and API",
+        "url": "https://github.com/cosinekitty/astronomy"
+      }
+    ],
+    "observer": {
+      "latitudeDeg": 35.6892,
+      "longitudeDeg": 51.389,
+      "heightM": 1190
+    },
+    "timeZone": "Asia/Tehran",
+    "time": {
+      "kind": "utc",
+      "utcMs": 1641025800000
+    },
+    "frames": [
+      "equatorial",
+      "horizontal"
+    ],
+    "objects": [],
+    "select": null,
+    "camera": {
+      "focusEqj": [
+        1,
+        1,
+        1
+      ],
+      "azimuthDeg": 180,
+      "altitudeDeg": 30,
+      "fovDeg": 100
+    },
+    "view": "experiments",
+    "panels": {
+      "tools": true,
+      "inspector": false,
+      "timeBar": true
+    },
+    "playback": {
+      "playing": false,
+      "speed": 3600
+    },
+    "experiment": "analemma",
+    "analemma": {
+      "year": 2022,
+      "hour": 12,
+      "minute": 0
+    }
+  },
+  {
+    "format": "sal.preset",
+    "version": 1,
+    "id": "analemma-sydney",
+    "title": {
+      "en": "Civil-clock analemma · Sydney",
+      "fa": "آنالما با ساعت مدنی · سیدنی"
+    },
+    "description": {
+      "en": "Sample the Sun at the same local clock time across a year.",
+      "fa": "خورشید را در ساعت محلی یکسان در طول سال نمونه‌برداری کنید."
+    },
+    "objective": {
+      "en": "Sample the Sun at the same local clock time across a year.",
+      "fa": "خورشید را در ساعت محلی یکسان در طول سال نمونه‌برداری کنید."
+    },
+    "change": {
+      "en": "Choose year, IANA zone and clock time; recompute. Compare historical Tehran 2022/2023.",
+      "fa": "سال، منطقهٔ IANA و ساعت را انتخاب و دوباره محاسبه کنید؛ تهران ۲۰۲۲ و ۲۰۲۳ را مقایسه کنید."
+    },
+    "observe": {
+      "en": "DST introduces jumps in hour angle and horizon position. Solar noon has H=0; fixed civil noon usually does not.",
+      "fa": "DST در زاویهٔ ساعتی و موقعیت افقی جهش می‌سازد. ظهر خورشیدی H=0 دارد؛ ظهر مدنی معمولاً ندارد."
+    },
+    "assumptions": {
+      "en": "Gregorian calendar, one sample per civil date. Folds use earlier occurrence; missing times are skipped. Sun-centre geometric topocentric; no fixed UTC offset.",
+      "fa": "تقویم میلادی و یک نمونه در هر تاریخ مدنی؛ ساعت تکراری زودتر انتخاب و ساعت ناموجود حذف می‌شود. مرکز هندسی خورشید مکان‌مرکزی؛ بدون آفست ثابت."
+    },
+    "expectation": {
+      "en": "Annual declination excursion with varying solar hour angle; no line connects across DST/gaps. This is a calculated illustration.",
+      "fa": "میل سالانه و زاویهٔ ساعتی خورشیدی متغیر؛ جهش DST یا شکاف وصل نمی‌شود. این نمودار محاسباتی است."
+    },
+    "references": [
+      {
+        "title": "USNO: Equation of Time",
+        "url": "https://aa.usno.navy.mil/faq/eqtime"
+      },
+      {
+        "title": "Astronomy Engine: model and API",
+        "url": "https://github.com/cosinekitty/astronomy"
+      }
+    ],
+    "observer": {
+      "latitudeDeg": -33.8688,
+      "longitudeDeg": 151.2093,
+      "heightM": 0
+    },
+    "timeZone": "Australia/Sydney",
+    "time": {
+      "kind": "utc",
+      "utcMs": 1791018000000
+    },
+    "frames": [
+      "equatorial",
+      "horizontal"
+    ],
+    "objects": [],
+    "select": null,
+    "camera": {
+      "focusEqj": [
+        1,
+        1,
+        1
+      ],
+      "azimuthDeg": 180,
+      "altitudeDeg": 30,
+      "fovDeg": 100
+    },
+    "view": "experiments",
+    "panels": {
+      "tools": true,
+      "inspector": false,
+      "timeBar": true
+    },
+    "playback": {
+      "playing": false,
+      "speed": 3600
+    },
+    "experiment": "analemma",
+    "analemma": {
+      "year": 2026,
+      "hour": 12,
+      "minute": 0
+    }
+  },
+  {
+    "format": "sal.preset",
+    "version": 1,
+    "id": "solar-2024-nasa-peak",
+    "title": {
+      "en": "2024 solar eclipse — NASA peak site",
+      "fa": "کسوف ۲۰۲۴؛ محل بیشینهٔ NASA"
+    },
+    "description": {
+      "en": "Compare global occurrence, local phases and current sky geometry.",
+      "fa": "رویداد جهانی، مراحل محلی و هندسهٔ فعلی آسمان را مقایسه کنید."
+    },
+    "objective": {
+      "en": "Separate event existence from local visibility.",
+      "fa": "وجود رویداد را از رؤیت محلی جدا کنید."
+    },
+    "change": {
+      "en": "Step through contacts; change observer on the Earth map or change shared UTC.",
+      "fa": "بین تماس‌ها گام بردارید؛ ناظر را روی نقشه یا UTC مشترک را تغییر دهید."
+    },
+    "observe": {
+      "en": "Read the current-site classification and horizon checks; compare physically scaled local disks.",
+      "fa": "نوع گرفت در محل فعلی و آزمون افق را بخوانید؛ قرص‌های محلی با مقیاس زاویه‌ای فیزیکی را مقایسه کنید."
+    },
+    "assumptions": {
+      "en": "Provider apparent/shadow event predictions, UT≈UTC. Illustrative geometry uses unchanged P05 body products, smooth limbs and a flat horizon; no validated atmospheric brightness or exact global path.",
+      "fa": "پیش‌بینی ظاهری/سایهٔ تأمین‌کننده و UT≈UTC؛ تصویر آموزشی از محصولات P05، لبه‌های هموار و افق تخت استفاده می‌کند؛ مدل معتبر روشنایی جو یا مسیر دقیق جهانی ندارد."
+    },
+    "expectation": {
+      "en": "Total locally near NASA’s published peak point; contacts remain provider predictions.",
+      "fa": "در نزدیکی محل بیشینهٔ منتشرشدهٔ NASA، کسوف محلی کامل است؛ تماس‌ها پیش‌بینی تأمین‌کننده‌اند."
+    },
+    "references": [
+      {
+        "title": "Eclipse predictions by Fred Espenak, NASA GSFC",
+        "url": "https://eclipse.gsfc.nasa.gov/SEbeselm/SEbeselm2001/SE2024Apr08Tbeselm.html"
+      },
+      {
+        "title": "NASA local circumstances / visibility",
+        "url": "https://eclipse.gsfc.nasa.gov/SEcirc/SEcircNA/NewYorkNY2.html"
+      }
+    ],
+    "observer": {
+      "latitudeDeg": 25.286666666666665,
+      "longitudeDeg": -104.13833333333334,
+      "heightM": 0
+    },
+    "timeZone": "America/Mexico_City",
+    "time": {
+      "kind": "utc",
+      "utcMs": 1712600238000
+    },
+    "frames": [
+      "equatorial",
+      "horizontal"
+    ],
+    "objects": [],
+    "select": null,
+    "camera": {
+      "focusEqj": [
+        1,
+        0,
+        0
+      ],
+      "azimuthDeg": 180,
+      "altitudeDeg": 30,
+      "fovDeg": 20
+    },
+    "view": "eclipses",
+    "panels": {
+      "tools": true,
+      "inspector": false,
+      "timeBar": true
+    },
+    "playback": {
+      "playing": false,
+      "speed": 60
+    },
+    "experiment": "eclipse-solar",
+    "analemma": null
+  },
+  {
+    "format": "sal.preset",
+    "version": 1,
+    "id": "solar-2024-new-york",
+    "title": {
+      "en": "2024 solar eclipse — New York partial",
+      "fa": "کسوف ۲۰۲۴؛ جزئی در نیویورک"
+    },
+    "description": {
+      "en": "Compare global occurrence, local phases and current sky geometry.",
+      "fa": "رویداد جهانی، مراحل محلی و هندسهٔ فعلی آسمان را مقایسه کنید."
+    },
+    "objective": {
+      "en": "Separate event existence from local visibility.",
+      "fa": "وجود رویداد را از رؤیت محلی جدا کنید."
+    },
+    "change": {
+      "en": "Step through contacts; change observer on the Earth map or change shared UTC.",
+      "fa": "بین تماس‌ها گام بردارید؛ ناظر را روی نقشه یا UTC مشترک را تغییر دهید."
+    },
+    "observe": {
+      "en": "Read the current-site classification and horizon checks; compare physically scaled local disks.",
+      "fa": "نوع گرفت در محل فعلی و آزمون افق را بخوانید؛ قرص‌های محلی با مقیاس زاویه‌ای فیزیکی را مقایسه کنید."
+    },
+    "assumptions": {
+      "en": "Provider apparent/shadow event predictions, UT≈UTC. Illustrative geometry uses unchanged P05 body products, smooth limbs and a flat horizon; no validated atmospheric brightness or exact global path.",
+      "fa": "پیش‌بینی ظاهری/سایهٔ تأمین‌کننده و UT≈UTC؛ تصویر آموزشی از محصولات P05، لبه‌های هموار و افق تخت استفاده می‌کند؛ مدل معتبر روشنایی جو یا مسیر دقیق جهانی ندارد."
+    },
+    "expectation": {
+      "en": "Global total, local partial; C2/C3 absent.",
+      "fa": "جهانی کامل، محلی جزئی؛ C2/C3 وجود ندارند."
+    },
+    "references": [
+      {
+        "title": "Eclipse predictions by Fred Espenak, NASA GSFC",
+        "url": "https://eclipse.gsfc.nasa.gov/SEbeselm/SEbeselm2001/SE2024Apr08Tbeselm.html"
+      },
+      {
+        "title": "NASA local circumstances / visibility",
+        "url": "https://eclipse.gsfc.nasa.gov/SEcirc/SEcircNA/NewYorkNY2.html"
+      }
+    ],
+    "observer": {
+      "latitudeDeg": 40.71666666666667,
+      "longitudeDeg": -74.01666666666667,
+      "heightM": 0
+    },
+    "timeZone": "America/New_York",
+    "time": {
+      "kind": "utc",
+      "utcMs": 1712604300000
+    },
+    "frames": [
+      "equatorial",
+      "horizontal"
+    ],
+    "objects": [],
+    "select": null,
+    "camera": {
+      "focusEqj": [
+        1,
+        0,
+        0
+      ],
+      "azimuthDeg": 180,
+      "altitudeDeg": 30,
+      "fovDeg": 20
+    },
+    "view": "eclipses",
+    "panels": {
+      "tools": true,
+      "inspector": false,
+      "timeBar": true
+    },
+    "playback": {
+      "playing": false,
+      "speed": 60
+    },
+    "experiment": "eclipse-solar",
+    "analemma": null
+  },
+  {
+    "format": "sal.preset",
+    "version": 1,
+    "id": "solar-2024-tehran",
+    "title": {
+      "en": "2024 solar eclipse — Tehran not visible",
+      "fa": "کسوف ۲۰۲۴؛ در تهران نامرئی"
+    },
+    "description": {
+      "en": "Compare global occurrence, local phases and current sky geometry.",
+      "fa": "رویداد جهانی، مراحل محلی و هندسهٔ فعلی آسمان را مقایسه کنید."
+    },
+    "objective": {
+      "en": "Separate event existence from local visibility.",
+      "fa": "وجود رویداد را از رؤیت محلی جدا کنید."
+    },
+    "change": {
+      "en": "Step through contacts; change observer on the Earth map or change shared UTC.",
+      "fa": "بین تماس‌ها گام بردارید؛ ناظر را روی نقشه یا UTC مشترک را تغییر دهید."
+    },
+    "observe": {
+      "en": "Read the current-site classification and horizon checks; compare physically scaled local disks.",
+      "fa": "نوع گرفت در محل فعلی و آزمون افق را بخوانید؛ قرص‌های محلی با مقیاس زاویه‌ای فیزیکی را مقایسه کنید."
+    },
+    "assumptions": {
+      "en": "Provider apparent/shadow event predictions, UT≈UTC. Illustrative geometry uses unchanged P05 body products, smooth limbs and a flat horizon; no validated atmospheric brightness or exact global path.",
+      "fa": "پیش‌بینی ظاهری/سایهٔ تأمین‌کننده و UT≈UTC؛ تصویر آموزشی از محصولات P05، لبه‌های هموار و افق تخت استفاده می‌کند؛ مدل معتبر روشنایی جو یا مسیر دقیق جهانی ندارد."
+    },
+    "expectation": {
+      "en": "No visible local event for this occurrence; do not substitute a later eclipse.",
+      "fa": "برای این رویداد، گرفت محلیِ قابل مشاهده نیست؛ کسوف بعدی جایگزین نشود."
+    },
+    "references": [
+      {
+        "title": "Eclipse predictions by Fred Espenak, NASA GSFC",
+        "url": "https://eclipse.gsfc.nasa.gov/SEbeselm/SEbeselm2001/SE2024Apr08Tbeselm.html"
+      },
+      {
+        "title": "NASA geographic region of eclipse visibility",
+        "url": "https://eclipse.gsfc.nasa.gov/SEdecade/SEdecade2021.html"
+      }
+    ],
+    "observer": {
+      "latitudeDeg": 35.6892,
+      "longitudeDeg": 51.389,
+      "heightM": 0
+    },
+    "timeZone": "Asia/Tehran",
+    "time": {
+      "kind": "utc",
+      "utcMs": 1712600238000
+    },
+    "frames": [
+      "equatorial",
+      "horizontal"
+    ],
+    "objects": [],
+    "select": null,
+    "camera": {
+      "focusEqj": [
+        1,
+        0,
+        0
+      ],
+      "azimuthDeg": 180,
+      "altitudeDeg": 30,
+      "fovDeg": 20
+    },
+    "view": "eclipses",
+    "panels": {
+      "tools": true,
+      "inspector": false,
+      "timeBar": true
+    },
+    "playback": {
+      "playing": false,
+      "speed": 60
+    },
+    "experiment": "eclipse-solar",
+    "analemma": null
+  },
+  {
+    "format": "sal.preset",
+    "version": 1,
+    "id": "lunar-2025-new-york",
+    "title": {
+      "en": "2025 lunar eclipse — New York visible",
+      "fa": "خسوف ۲۰۲۵؛ قابل مشاهده در نیویورک"
+    },
+    "description": {
+      "en": "Compare global occurrence, local phases and current sky geometry.",
+      "fa": "رویداد جهانی، مراحل محلی و هندسهٔ فعلی آسمان را مقایسه کنید."
+    },
+    "objective": {
+      "en": "Separate event existence from local visibility.",
+      "fa": "وجود رویداد را از رؤیت محلی جدا کنید."
+    },
+    "change": {
+      "en": "Step through contacts; change observer on the Earth map or change shared UTC.",
+      "fa": "بین تماس‌ها گام بردارید؛ ناظر را روی نقشه یا UTC مشترک را تغییر دهید."
+    },
+    "observe": {
+      "en": "Read the current-site classification and horizon checks; compare physically scaled local disks.",
+      "fa": "نوع گرفت در محل فعلی و آزمون افق را بخوانید؛ قرص‌های محلی با مقیاس زاویه‌ای فیزیکی را مقایسه کنید."
+    },
+    "assumptions": {
+      "en": "Provider apparent/shadow event predictions, UT≈UTC. Illustrative geometry uses unchanged P05 body products, smooth limbs and a flat horizon; no validated atmospheric brightness or exact global path.",
+      "fa": "پیش‌بینی ظاهری/سایهٔ تأمین‌کننده و UT≈UTC؛ تصویر آموزشی از محصولات P05، لبه‌های هموار و افق تخت استفاده می‌کند؛ مدل معتبر روشنایی جو یا مسیر دقیق جهانی ندارد."
+    },
+    "expectation": {
+      "en": "Global total lunar eclipse; all listed phase contacts have Moon above the local geometric horizon.",
+      "fa": "خسوف جهانی کامل؛ در تماس‌های فهرست‌شده، ماه بالای افق هندسی محلی است."
+    },
+    "references": [
+      {
+        "title": "Eclipse predictions by Fred Espenak, NASA GSFC",
+        "url": "https://eclipse.gsfc.nasa.gov/LEplot/LEplot2001/LE2025Mar14T.pdf"
+      },
+      {
+        "title": "NASA local circumstances / visibility",
+        "url": "https://svs.gsfc.nasa.gov/5473/"
+      },
+      {
+        "title": "NASA geographic region of eclipse visibility",
+        "url": "https://eclipse.gsfc.nasa.gov/LEdecade/LEdecade2021.html"
+      }
+    ],
+    "observer": {
+      "latitudeDeg": 40.71666666666667,
+      "longitudeDeg": -74.01666666666667,
+      "heightM": 0
+    },
+    "timeZone": "America/New_York",
+    "time": {
+      "kind": "utc",
+      "utcMs": 1741935522000
+    },
+    "frames": [
+      "equatorial",
+      "horizontal"
+    ],
+    "objects": [],
+    "select": null,
+    "camera": {
+      "focusEqj": [
+        1,
+        0,
+        0
+      ],
+      "azimuthDeg": 180,
+      "altitudeDeg": 30,
+      "fovDeg": 20
+    },
+    "view": "eclipses",
+    "panels": {
+      "tools": true,
+      "inspector": false,
+      "timeBar": true
+    },
+    "playback": {
+      "playing": false,
+      "speed": 60
+    },
+    "experiment": "eclipse-lunar",
+    "analemma": null
+  },
+  {
+    "format": "sal.preset",
+    "version": 1,
+    "id": "lunar-2025-tehran",
+    "title": {
+      "en": "2025 lunar eclipse — Tehran below horizon",
+      "fa": "خسوف ۲۰۲۵؛ زیر افق تهران"
+    },
+    "description": {
+      "en": "Compare global occurrence, local phases and current sky geometry.",
+      "fa": "رویداد جهانی، مراحل محلی و هندسهٔ فعلی آسمان را مقایسه کنید."
+    },
+    "objective": {
+      "en": "Separate event existence from local visibility.",
+      "fa": "وجود رویداد را از رؤیت محلی جدا کنید."
+    },
+    "change": {
+      "en": "Step through contacts; change observer on the Earth map or change shared UTC.",
+      "fa": "بین تماس‌ها گام بردارید؛ ناظر را روی نقشه یا UTC مشترک را تغییر دهید."
+    },
+    "observe": {
+      "en": "Read the current-site classification and horizon checks; compare physically scaled local disks.",
+      "fa": "نوع گرفت در محل فعلی و آزمون افق را بخوانید؛ قرص‌های محلی با مقیاس زاویه‌ای فیزیکی را مقایسه کنید."
+    },
+    "assumptions": {
+      "en": "Provider apparent/shadow event predictions, UT≈UTC. Illustrative geometry uses unchanged P05 body products, smooth limbs and a flat horizon; no validated atmospheric brightness or exact global path.",
+      "fa": "پیش‌بینی ظاهری/سایهٔ تأمین‌کننده و UT≈UTC؛ تصویر آموزشی از محصولات P05، لبه‌های هموار و افق تخت استفاده می‌کند؛ مدل معتبر روشنایی جو یا مسیر دقیق جهانی ندارد."
+    },
+    "expectation": {
+      "en": "The eclipse exists globally, but Moon is below Tehran’s horizon during these contacts.",
+      "fa": "خسوف در جهان رخ می‌دهد، اما ماه در این تماس‌ها زیر افق تهران است."
+    },
+    "references": [
+      {
+        "title": "Eclipse predictions by Fred Espenak, NASA GSFC",
+        "url": "https://eclipse.gsfc.nasa.gov/LEplot/LEplot2001/LE2025Mar14T.pdf"
+      },
+      {
+        "title": "NASA local circumstances / visibility",
+        "url": "https://svs.gsfc.nasa.gov/5473/"
+      },
+      {
+        "title": "NASA geographic region of eclipse visibility",
+        "url": "https://eclipse.gsfc.nasa.gov/LEdecade/LEdecade2021.html"
+      }
+    ],
+    "observer": {
+      "latitudeDeg": 35.6892,
+      "longitudeDeg": 51.389,
+      "heightM": 0
+    },
+    "timeZone": "Asia/Tehran",
+    "time": {
+      "kind": "utc",
+      "utcMs": 1741935522000
+    },
+    "frames": [
+      "equatorial",
+      "horizontal"
+    ],
+    "objects": [],
+    "select": null,
+    "camera": {
+      "focusEqj": [
+        1,
+        0,
+        0
+      ],
+      "azimuthDeg": 180,
+      "altitudeDeg": 30,
+      "fovDeg": 20
+    },
+    "view": "eclipses",
+    "panels": {
+      "tools": true,
+      "inspector": false,
+      "timeBar": true
+    },
+    "playback": {
+      "playing": false,
+      "speed": 60
+    },
+    "experiment": "eclipse-lunar",
+    "analemma": null
+  }
+]

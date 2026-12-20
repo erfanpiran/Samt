@@ -1,0 +1,27 @@
+{
+  "description": "Fixed P07 acceptance scenarios: observer, UTC instants and camera are fixed; the expected Sun direction (topocentric, geometric, from the adapter) and its image-plane position (x/z, y/z) through the core sky camera are recomputed and checked by tests/unit/view/checklistScenario.test.ts and applied in the UI by tests/e2e/observer.spec.ts. With a 90-degree horizontal FOV, the pixel offset from the centre cross is (x/z, y/z) * W/2 for a first-person view W pixels wide (right, up). These are consistency values of this implementation, not independent references.",
+  "fovAxis": "horizontal",
+  "fovDeg": 90,
+  "scenarios": [
+    {
+      "id": "tehran-facing-south",
+      "preset": "tehran",
+      "site": { "latitudeDeg": 35.6892, "longitudeDeg": 51.389, "heightM": 1190 },
+      "pointing": { "azimuthDeg": 180, "altitudeDeg": 45 },
+      "samples": [
+        { "utc": "2026-10-03 09:00:00", "sun": { "azimuthDeg": 194.051, "altitudeDeg": 49.369, "planeX": 0.1608, "planeY": 0.0915 } },
+        { "utc": "2026-10-03 10:00:00", "sun": { "azimuthDeg": 214.714, "altitudeDeg": 44.285, "planeX": 0.4481, "planeY": 0.0853 } }
+      ]
+    },
+    {
+      "id": "cape-town-facing-north",
+      "preset": "cape-town",
+      "site": { "latitudeDeg": -33.9249, "longitudeDeg": 18.4241, "heightM": 10 },
+      "pointing": { "azimuthDeg": 0, "altitudeDeg": 50 },
+      "samples": [
+        { "utc": "2026-10-03 10:00:00", "sun": { "azimuthDeg": 17.325, "altitudeDeg": 59.008, "planeX": 0.1577, "planeY": 0.1794 } },
+        { "utc": "2026-10-03 11:00:00", "sun": { "azimuthDeg": 347.789, "altitudeDeg": 59.592, "planeX": -0.1094, "planeY": 0.1792 } }
+      ]
+    }
+  ]
+}

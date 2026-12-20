@@ -1,0 +1,702 @@
+{
+  "schemaVersion": "sal.lesson.v1",
+  "generatedBy": "Carbon-Gemini",
+  "conventions": {
+    "angles": "degrees",
+    "azimuthZero": "North (0 deg), clockwise N -> E",
+    "hourAngle": "West-positive (H = LST - RA)",
+    "longitude": "East-positive"
+  },
+  "lessons": [
+    {
+      "id": "lesson-00-spherical-trig-proofs",
+      "order": 0,
+      "difficulty": "intro",
+      "estimatedMinutes": 10,
+      "title": {
+        "en": "0. Spherical Trigonometry & Proofs (Smart)",
+        "fa": "۰. مثلثات کروی و اثبات روابط (سبک اسمارت)"
+      },
+      "summary": {
+        "en": "Derive the Cosine Rule, Sine Rule, Four-Parts Formula, and Napier's Rules directly from Smart's unit-sphere construction.",
+        "fa": "اثبات گام‌به‌گام قانون کسینوس‌ها، سینوس‌ها، فرمول چهار جزء و قواعد نپر از روی رسم کره واحد اسمارت."
+      },
+      "steps": [
+        {
+          "stepId": "l0-s1",
+          "title": {
+            "en": "1. Reference Spherical Triangle (a, b, c; A, B, C)",
+            "fa": "۱. مثلث کروی مرجع (a, b, c; A, B, C)"
+          },
+          "body": {
+            "en": "Three great-circle arcs form spherical triangle ABC on the unit sphere centered at O. Side a subtends angle ∠BOC at the center; spherical angle A is the angle between the tangents to arcs b and c at A.",
+            "fa": "سه کمان از دایره‌های عظیمه روی کره واحد به مرکز O مثلث کروی ABC را می‌سازند. ضلع a برابر زاویه مرکزی ∠BOC و زاویه کروی A برابر زاویه میان مماس‌های دو کمان b و c در رأس A است."
+          },
+          "formula": "0 < a + b + c < 2π,   π < A + B + C < 3π",
+          "sceneState": {
+            "view": "sphere",
+            "dateUtc": "2026-06-21T11:30:00Z",
+            "observer": {
+              "latDeg": 35.6892,
+              "lonDeg": 51.389,
+              "heightM": 0
+            },
+            "highlightOverlay": "smart-triangle",
+            "highlightSymbols": ["A", "B", "C", "a", "b", "c"]
+          }
+        },
+        {
+          "stepId": "l0-s2",
+          "title": {
+            "en": "2. Proof of the Spherical Law of Cosines",
+            "fa": "۲. اثبات قانون کسینوس‌های کروی"
+          },
+          "body": {
+            "en": "Draw tangents AD (to c) and AE (to b) meeting OB and OC extended at D and E. Since OA = 1: AD = tan c, AE = tan b, OD = sec c, OE = sec b. Equate DE² in △ADE (angle A) and △ODE (angle a), subtract (sec² − tan² = 1), and divide by 2·sec b·sec c.",
+            "fa": "مماس‌های AD (بر c) و AE (بر b) را تا برخورد با امتداد OB و OC رسم کنید. با OA = 1 داریم: AD = tan c، AE = tan b، OD = sec c، OE = sec b. با مساوی قرار دادن DE² در مثلث‌های ADE (زاویه A) و ODE (زاویه a) و ساده‌سازی با sec² − tan² = 1، قانون کسینوس‌ها به دست می‌آید."
+          },
+          "formula": "cos a = cos b·cos c + sin b·sin c·cos A",
+          "sceneState": {
+            "view": "sphere",
+            "dateUtc": "2026-06-21T11:30:00Z",
+            "observer": {
+              "latDeg": 35.6892,
+              "lonDeg": 51.389,
+              "heightM": 0
+            },
+            "highlightOverlay": "smart-triangle",
+            "highlightSymbols": ["a", "b", "c", "A"]
+          }
+        },
+        {
+          "stepId": "l0-s3",
+          "title": {
+            "en": "3. Proof of the Spherical Law of Sines",
+            "fa": "۳. اثبات قانون سینوس‌های کروی"
+          },
+          "body": {
+            "en": "Solve the Cosine Rule for cos A, compute sin²A = 1 − cos²A, and divide by sin²a. The numerator √(1 − cos²a − cos²b − cos²c + 2 cos a cos b cos c) is completely symmetric in (a, b, c), so sin A / sin a is identical for all three vertices.",
+            "fa": "از قانون کسینوس‌ها cos A را جدا کرده، sin²A = 1 − cos²A را بر sin²a تقسیم کنید. صورت کسر نسبت به (a, b, c) کاملاً متقارن است؛ پس نسبت sin a / sin A برای هر سه ضلع و زاویه برابر است."
+          },
+          "formula": "sin a / sin A = sin b / sin B = sin c / sin C",
+          "sceneState": {
+            "view": "sphere",
+            "dateUtc": "2026-06-21T11:30:00Z",
+            "observer": {
+              "latDeg": 35.6892,
+              "lonDeg": 51.389,
+              "heightM": 0
+            },
+            "highlightOverlay": "smart-triangle",
+            "highlightSymbols": ["a", "A", "b", "B", "c", "C"]
+          }
+        },
+        {
+          "stepId": "l0-s4",
+          "title": {
+            "en": "4. Four-Parts Formula & Napier's Right-Triangle Rules",
+            "fa": "۴. فرمول چهار جزء و قواعد نپر در مثلث قائم‌الزاویه"
+          },
+          "body": {
+            "en": "Eliminating side c between the Cosine and Sine Rules gives the Four-Parts Formula. When C = 90° (e.g., a star crossing the Prime Vertical or Horizon), the laws collapse into Napier's Rules for right spherical triangles.",
+            "fa": "با حذف ضلع c میان قانون کسینوس‌ها و سینوس‌ها، فرمول چهار جزء به دست می‌آید. در مثلث قائم‌الزاویه کروی (C = 90°، مانند عبور از شرق حقیقی یا افق)، روابط به قواعد ساده نپر تبدیل می‌شوند."
+          },
+          "formula": "cot a·sin b = cos b·cos C + sin C·cot A  |  C = 90° ⇒ cos c = cos a·cos b, sin a = sin c·sin A",
+          "sceneState": {
+            "view": "sphere",
+            "dateUtc": "2026-06-21T11:30:00Z",
+            "observer": {
+              "latDeg": 35.6892,
+              "lonDeg": 51.389,
+              "heightM": 0
+            },
+            "highlightOverlay": "smart-triangle",
+            "highlightSymbols": ["C", "a", "b", "c"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "lesson-01-pzx-triangle",
+      "order": 1,
+      "difficulty": "intro",
+      "estimatedMinutes": 8,
+      "title": {
+        "en": "The Astronomical Triangle (P-Z-X) & Coordinate Transforms",
+        "fa": "مثلث سماوی (P-Z-X) و تبدیل دستگاه‌های مختصات"
+      },
+      "summary": {
+        "en": "Learn how the North Celestial Pole (P), Zenith (Z), and any celestial body (X) form the master spherical triangle linking Equatorial and Horizontal coordinates.",
+        "fa": "بیاموزید که چگونه قطب شمال سماوی (P)، سمت‌الرأس (Z) و هر جرم سماوی (X) مثلث کروی بنیادین را برای تبدیل مختصات استوایی به افقی می‌سازند."
+      },
+      "steps": [
+        {
+          "stepId": "l1-s1",
+          "title": {
+            "en": "1. The Three Vertices: P, Z, and X",
+            "fa": "۱. سه رأس مثلث: P، Z و X"
+          },
+          "body": {
+            "en": "Every observer on Earth defines a Zenith (Z) directly overhead, while Earth's rotation axis defines the Celestial Pole (P). Together with a star or the Sun (X), these three points define a spherical triangle on the celestial sphere.",
+            "fa": "هر ناظر روی زمین یک سمت‌الرأس (Z) دقیقاً بالای سر خود دارد و محور چرخش زمین قطب سماوی (P) را مشخص می‌کند. این دو نقطه همراه با ستاره یا خورشید (X)، مثلث کروی سماوی را تشکیل می‌دهند."
+          },
+          "formula": "PZ = 90° - φ,   PX = 90° - δ,   ZX = 90° - h",
+          "sceneState": {
+            "view": "sphere",
+            "dateUtc": "2026-06-21T11:30:00Z",
+            "observer": {
+              "latDeg": 35.6892,
+              "lonDeg": 51.389,
+              "heightM": 0
+            },
+            "highlightOverlay": "pzx-triangle",
+            "highlightSymbols": [
+              "PZ",
+              "PX",
+              "ZX"
+            ]
+          },
+          "checkpoint": {
+            "question": {
+              "en": "What is the angular length of arc PZ for an observer in Tehran (φ = 35.69° N)?",
+              "fa": "طول زاویه‌ای کمان PZ برای ناظری در تهران (φ = 35.69° شمالی) چقدر است؟"
+            },
+            "options": [
+              {
+                "en": "35.69°",
+                "fa": "35.69°"
+              },
+              {
+                "en": "54.31°",
+                "fa": "54.31°"
+              },
+              {
+                "en": "90.00°",
+                "fa": "90.00°"
+              }
+            ],
+            "correctIndex": 1,
+            "explanation": {
+              "en": "Arc PZ is the colatitude: 90° - φ = 90° - 35.69° = 54.31°.",
+              "fa": "کمان PZ متمم عرض جغرافیایی است: 90° - φ = 90° - 35.69° = 54.31°."
+            }
+          }
+        },
+        {
+          "stepId": "l1-s2",
+          "title": {
+            "en": "2. The Three Angles: H, A, and q",
+            "fa": "۲. سه زاویه داخلی: H، A و q"
+          },
+          "body": {
+            "en": "At vertex P lies the Hour Angle (H, measured West-positive from the meridian). At vertex Z lies the Azimuth angle (A clockwise from True North, or 360° - A when West of meridian). At vertex X lies the Parallactic Angle (q).",
+            "fa": "در رأس P زاویه ساعتی (H، به سمت غرب مثبت) قرار دارد. در رأس Z زاویه سمت (A، ساعت‌گرد از شمال) و در رأس X زاویه پارالاکتیک (q) دیده می‌شود."
+          },
+          "formula": "∠P = |H|,   ∠Z = A (East) or 360° - A (West),   ∠X = |q|",
+          "sceneState": {
+            "view": "sphere",
+            "dateUtc": "2026-06-21T11:30:00Z",
+            "observer": {
+              "latDeg": 35.6892,
+              "lonDeg": 51.389,
+              "heightM": 0
+            },
+            "highlightOverlay": "pzx-triangle",
+            "highlightSymbols": [
+              "H",
+              "A",
+              "q"
+            ]
+          }
+        },
+        {
+          "stepId": "l1-s3",
+          "title": {
+            "en": "3. The Spherical Cosine Rule for Altitude",
+            "fa": "۳. قانون کسینوس‌های کروی برای ارتفاع"
+          },
+          "body": {
+            "en": "Applying the spherical law of cosines to side ZX = 90° - h immediately gives the master formula for altitude h from latitude φ, declination δ, and hour angle H.",
+            "fa": "با نوشتن قانون کسینوس‌های کروی برای ضلع ZX = 90° - h، فرمول اصلی ارتفاع جرم بر حسب عرض جغرافیایی φ، میل δ و زاویه ساعتی H به دست می‌آید."
+          },
+          "formula": "sin(h) = sin(φ)·sin(δ) + cos(φ)·cos(δ)·cos(H)",
+          "sceneState": {
+            "view": "sphere",
+            "dateUtc": "2026-06-21T13:30:00Z",
+            "observer": {
+              "latDeg": 35.6892,
+              "lonDeg": 51.389,
+              "heightM": 0
+            },
+            "highlightOverlay": "pzx-triangle",
+            "highlightSymbols": [
+              "h",
+              "phi",
+              "delta",
+              "H"
+            ]
+          }
+        },
+        {
+          "stepId": "l1-s4",
+          "title": {
+            "en": "4. Special Right Triangles: Horizon & Prime Vertical",
+            "fa": "۴. مثلث‌های کروی قائم‌الزاویه: افق و دایره عمودی اول"
+          },
+          "body": {
+            "en": "In Olympiad problems, watch for right angles! When a body crosses the Prime Vertical (due East A = 90° or due West A = 270°), ∠Z = 90°, so Napier's rules collapse the math to sin(δ) = sin(φ)·sin(h).",
+            "fa": "در مسائل المپیاد همواره به دنبال زوایای ۹۰ درجه باشید! هنگام عبور جرم از دایره عمودی اول (شرق یا غرب حقیقی)، زاویه رأس Z برابر ۹۰ درجه است و روابط به sin(δ) = sin(φ)·sin(h) ساده می‌شوند."
+          },
+          "formula": "A = 90° / 270°  ⇒  sin(δ) = sin(φ)·sin(h_PV),   cos(H_PV) = tan(δ) / tan(φ)",
+          "sceneState": {
+            "view": "sphere",
+            "dateUtc": "2026-06-21T04:15:00Z",
+            "observer": {
+              "latDeg": 35.6892,
+              "lonDeg": 51.389,
+              "heightM": 0
+            },
+            "highlightOverlay": "pzx-right-triangle-pv",
+            "highlightSymbols": [
+              "Z",
+              "h",
+              "delta",
+              "phi"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "lesson-02-circumpolar-and-diurnal",
+      "order": 2,
+      "difficulty": "intro",
+      "estimatedMinutes": 8,
+      "title": {
+        "en": "Circumpolar Stars, Diurnal Arcs & White Nights",
+        "fa": "ستارگان دورقطبی، کمان روزانه و شب‌های سفید"
+      },
+      "summary": {
+        "en": "Explore how observer latitude φ divides the sky into circumpolar, rising/setting, and never-rising zones—and why high latitudes experience Midnight Sun and White Nights.",
+        "fa": "بررسی کنید که عرض جغرافیایی چگونه آسمان را به نواحی دورقطبی، طلوع‌کننده و همیشه پنهان تقسیم می‌کند و چرا عرض‌های بالا خورشید نیمه‌شب و شب‌های سفید دارند."
+      },
+      "steps": [
+        {
+          "stepId": "l2-s1",
+          "title": {
+            "en": "1. Semi-Diurnal Arc & Day Length",
+            "fa": "۱. نیم‌کمان روزانه و طول روز"
+          },
+          "body": {
+            "en": "Setting h = 0° in the altitude formula yields cos(H₀) = -tan(φ)·tan(δ). On an equinox (δ = 0°), cos(H₀) = 0 everywhere, giving a 12-hour geometric day at every non-polar latitude.",
+            "fa": "با قرار دادن h = 0° در فرمول ارتفاع، به cos(H₀) = -tan(φ)·tan(δ) می‌رسیم. در اعتدالین (δ = 0°)، طول روز هندسی در همه عرض‌های غیرقطبی دقیقاً ۱۲ ساعت است."
+          },
+          "formula": "cos(H₀) = (sin(h₀) - sin(φ)·sin(δ)) / (cos(φ)·cos(δ)),   T = 2·H₀ / 15°",
+          "sceneState": {
+            "view": "sphere",
+            "dateUtc": "2026-06-21T08:30:00Z",
+            "observer": {
+              "latDeg": 35.6892,
+              "lonDeg": 51.389,
+              "heightM": 0
+            },
+            "highlightOverlay": "triple-sun-paths",
+            "highlightSymbols": [
+              "H0",
+              "phi",
+              "delta"
+            ]
+          }
+        },
+        {
+          "stepId": "l2-s2",
+          "title": {
+            "en": "2. Circumpolar & Never-Rising Caps",
+            "fa": "۲. کلاهک ستارگان دورقطبی و همیشه پنهان"
+          },
+          "body": {
+            "en": "A star never sets when its lower culmination altitude h_lower = φ + δ - 90° ≥ 0° (for φ > 0), meaning δ ≥ 90° - φ. Symmetrically, stars with δ ≤ -(90° - φ) never rise above the southern horizon.",
+            "fa": "ستاره‌ای در نیم‌کره شمالی زمانی هرگز غروب نمی‌کند که h_lower = φ + δ - 90° ≥ 0° باشد (یعنی δ ≥ 90° - φ). به طور متقارن، ستارگان با δ ≤ -(90° - φ) هرگز طلوع نمی‌کنند."
+          },
+          "formula": "Circumpolar: |δ| ≥ 90° - |φ| (same sign as φ)",
+          "sceneState": {
+            "view": "sphere",
+            "dateUtc": "2026-06-21T20:00:00Z",
+            "observer": {
+              "latDeg": 35.6892,
+              "lonDeg": 51.389,
+              "heightM": 0
+            },
+            "highlightOverlay": "circumpolar-cap",
+            "highlightSymbols": [
+              "phi",
+              "delta"
+            ]
+          }
+        },
+        {
+          "stepId": "l2-s3",
+          "title": {
+            "en": "3. White Nights in Saint Petersburg (φ = 59.93° N)",
+            "fa": "۳. شب‌های سفید در سن‌پترزبورگ (φ = 59.93° شمالی)"
+          },
+          "body": {
+            "en": "Even below the Arctic Circle, the Sun can stay above the astronomical twilight limit (-18°) all night. In Saint Petersburg on June 21, h_lower = 59.93° + 23.44° - 90° = -6.63°—not even nautical twilight (-12°) ends!",
+            "fa": "حتی پایین‌تر از مدار قطبی، ممکن است خورشید در نیمه‌شب از حد شفق نجومی (-18°) پایین‌تر نرود. در سن‌پترزبورگ در ۲۱ ژوئن، کمینه ارتفاع خورشید -6.63° است؛ پس حتی شفق دریایی (-12°) نیز پایان نمی‌یابد!"
+          },
+          "formula": "No astro night if: φ + ε - 90° ≥ -18°  ⇒  φ ≥ 48.56°",
+          "sceneState": {
+            "view": "observer",
+            "dateUtc": "2026-06-21T21:00:00Z",
+            "observer": {
+              "latDeg": 59.9343,
+              "lonDeg": 30.3351,
+              "heightM": 0
+            },
+            "highlightOverlay": "twilight-shells",
+            "highlightSymbols": [
+              "h0",
+              "phi"
+            ]
+          },
+          "checkpoint": {
+            "question": {
+              "en": "At Tromsø (φ = 69.65° N) on June 21 (δ = +23.44°), what is the Sun's altitude at local midnight?",
+              "fa": "در ترومسو (φ = 69.65° شمالی) در ۲۱ ژوئن (δ = +23.44°)، ارتفاع خورشید در نیمه‌شب چقدر است؟"
+            },
+            "options": [
+              {
+                "en": "-3.09° (civil twilight)",
+                "fa": "-3.09° (شفق مدنی)"
+              },
+              {
+                "en": "+3.09° (Midnight Sun)",
+                "fa": "+3.09° (خورشید نیمه‌شب)"
+              },
+              {
+                "en": "+23.44°",
+                "fa": "+23.44°"
+              }
+            ],
+            "correctIndex": 1,
+            "explanation": {
+              "en": "h_lower = 69.65° + 23.44° - 90° = +3.09°, so the Sun stays above the horizon all 24 hours.",
+              "fa": "h_lower = 69.65° + 23.44° - 90° = +3.09°؛ بنابراین خورشید تمام ۲۴ ساعت بالای افق می‌ماند."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "lesson-03-gnomon-and-conics",
+      "order": 3,
+      "difficulty": "national",
+      "estimatedMinutes": 8,
+      "title": {
+        "en": "Gnomon Shadows, Conic Sections & Sundials",
+        "fa": "سایه شاخص (گنومون)، مقاطع مخروطی و ساعت‌های آفتابی"
+      },
+      "summary": {
+        "en": "Understand why a vertical rod's shadow tip traces conic sections across the ground and how horizontal sundials project hour angles.",
+        "fa": "درک کنید که چرا نوک سایه یک شاخص عمودی در طول روز مقاطع مخروطی روی زمین رسم می‌کند و خطوط ساعت آفتابی افقی چگونه محاسبه می‌شوند."
+      },
+      "steps": [
+        {
+          "stepId": "l3-s1",
+          "title": {
+            "en": "1. Shadow Length & Opposite Azimuth",
+            "fa": "۱. طول سایه و سمت متقابل خورشید"
+          },
+          "body": {
+            "en": "A vertical rod of height d casts a flat-ground shadow of length L = d·cot(h) pointing directly opposite the Sun's azimuth: A_shadow = (A_sun + 180°) mod 360°. At local apparent noon, L reaches its daily minimum.",
+            "fa": "شاخص عمودی به ارتفاع d سایه‌ای به طول L = d·cot(h) در خلاف سمت خورشید (A_shadow = A_sun + 180°) می‌سازد. در ظهر حقیقی، طول سایه به کمینه روزانه خود می‌رسد."
+          },
+          "formula": "L = d / tan(h),   A_shadow = (A_sun + 180°) mod 360°",
+          "sceneState": {
+            "view": "gnomon",
+            "dateUtc": "2026-06-21T08:36:00Z",
+            "observer": {
+              "latDeg": 35.6892,
+              "lonDeg": 51.389,
+              "heightM": 0
+            },
+            "highlightOverlay": "gnomon-trace",
+            "highlightSymbols": [
+              "L",
+              "h",
+              "A"
+            ]
+          }
+        },
+        {
+          "stepId": "l3-s2",
+          "title": {
+            "en": "2. Why Shadow Tips Trace Conic Sections",
+            "fa": "۲. چرا نوک سایه مقاطع مخروطی رسم می‌کند؟"
+          },
+          "body": {
+            "en": "During one day (constant δ), rays from the Sun through the rod's tip sweep out a double cone aligned with Earth's axis (half-angle 90° - |δ|). The flat ground plane slices that cone: producing a straight E–W line on equinoxes, a hyperbola at mid-latitudes, a parabola on the Arctic/Antarctic circle at solstice, and an ellipse/circle when the Sun is circumpolar.",
+            "fa": "در طول یک روز (δ ثابت)، پرتوهای خورشید عبوری از نوک شاخص مخروطی هم‌محور با محور زمین (با نیم‌زاویه 90° - |δ|) می‌سازند. تقاطع صفحه افقی زمین با این مخروط در اعتدالین خط راست شرقی-غربی، در عرض‌های میانی هذلولی، در مدار قطبی سهمی و در ناحیه خورشید نیمه‌شب بیضی یا دایره است."
+          },
+          "formula": "δ = 0° -> line | |δ| < 90°-|φ| -> hyperbola | |δ| = 90°-|φ| -> parabola | |δ| > 90°-|φ| -> ellipse",
+          "sceneState": {
+            "view": "gnomon",
+            "dateUtc": "2026-03-20T08:30:00Z",
+            "observer": {
+              "latDeg": 35.6892,
+              "lonDeg": 51.389,
+              "heightM": 0
+            },
+            "highlightOverlay": "gnomon-conic",
+            "highlightSymbols": [
+              "delta",
+              "phi"
+            ]
+          },
+          "checkpoint": {
+            "question": {
+              "en": "What curve does a gnomon shadow tip trace on the Arctic Circle (φ = 66.56° N) on the June solstice (δ = +23.44°)?",
+              "fa": "نوک سایه گنومون در مدار قطبی (φ = 66.56° شمالی) در روز انقلاب تابستانی (δ = +23.44°) چه منحنی‌ای رسم می‌کند؟"
+            },
+            "options": [
+              {
+                "en": "Hyperbola",
+                "fa": "هذلولی"
+              },
+              {
+                "en": "Parabola",
+                "fa": "سهمی"
+              },
+              {
+                "en": "Straight line",
+                "fa": "خط راست"
+              }
+            ],
+            "correctIndex": 1,
+            "explanation": {
+              "en": "Because |δ| = 90° - |φ|, one generator of the shadow cone is parallel to the horizontal ground plane, yielding a parabola.",
+              "fa": "زیرا |δ| = 90° - |φ| است و یک مولد مخروط سایه موازی صفحه افق می‌شود؛ بنابراین مقطع مخروطی سهمی است."
+            }
+          }
+        },
+        {
+          "stepId": "l3-s3",
+          "title": {
+            "en": "3. Horizontal Sundial Hour Lines",
+            "fa": "۳. خطوط ساعت در ساعت آفتابی افقی"
+          },
+          "body": {
+            "en": "When a sundial style tilts at angle φ parallel to Earth's axis, the shadow angle X on the horizontal dial plate depends ONLY on hour angle H (not on season δ!), obeying tan(X) = sin(φ)·tan(H).",
+            "fa": "وقتی میله ساعت آفتابی با زاویه φ موازی محور زمین قرار گیرد، زاویه سایه X روی صفحه افقی مستقل از فصل (δ) است و تنها از رابطه tan(X) = sin(φ)·tan(H) پیروی می‌کند."
+          },
+          "formula": "tan(X) = sin(φ)·tan(H)",
+          "sceneState": {
+            "view": "gnomon",
+            "dateUtc": "2026-06-21T11:30:00Z",
+            "observer": {
+              "latDeg": 35.6892,
+              "lonDeg": 51.389,
+              "heightM": 0
+            },
+            "highlightOverlay": "sundial-hour-lines",
+            "highlightSymbols": [
+              "X",
+              "phi",
+              "H"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "lesson-04-eot-and-analemma",
+      "order": 4,
+      "difficulty": "national",
+      "estimatedMinutes": 7,
+      "title": {
+        "en": "The Equation of Time & Solar Analemma",
+        "fa": "تعدیل زمان و منحنی آنالما"
+      },
+      "summary": {
+        "en": "See why a sundial rarely agrees with your wristwatch—and how Earth's orbital eccentricity and axial tilt combine to paint the figure-8 analemma.",
+        "fa": "ببینید چرا ساعت آفتابی به ندرت با ساعت مچی یکسان است و چگونه خروج از مرکز مدار و میل محور زمین شکل ۸ مانند آنالما را می‌سازند."
+      },
+      "steps": [
+        {
+          "stepId": "l4-s1",
+          "title": {
+            "en": "1. Apparent vs. Mean Solar Time",
+            "fa": "۱. زمان خورشیدی حقیقی در برابر میانگین"
+          },
+          "body": {
+            "en": "Civil clocks track a fictitious Mean Sun moving at constant speed along the celestial equator. The Equation of Time is EoT = AST - MST = (L₀ - α_apparent) × 4 min/deg.",
+            "fa": "ساعت‌های رسمی بر اساس «خورشید میانگین» فرضی با حرکت یکنواخت روی استوای سماوی کار می‌کنند. تعدیل زمان برابر است با EoT = AST - MST."
+          },
+          "formula": "EoT = AST - MST = (L₀ - α_apparent) × 4 min/deg",
+          "sceneState": {
+            "view": "experiments",
+            "dateUtc": "2026-11-03T08:30:00Z",
+            "observer": {
+              "latDeg": 35.6892,
+              "lonDeg": 51.389,
+              "heightM": 0
+            },
+            "highlightOverlay": "eot-chart",
+            "highlightSymbols": [
+              "EoT"
+            ]
+          }
+        },
+        {
+          "stepId": "l4-s2",
+          "title": {
+            "en": "2. Two Independent Causes: Eccentricity & Obliquity",
+            "fa": "۲. دو عامل مستقل: خروج از مرکز و میل محور"
+          },
+          "body": {
+            "en": "First, Kepler's 2nd law makes Earth move faster near January perihelion (once-a-year sine wave, amplitude ~7.66 min). Second, projecting uniform ecliptic motion onto the tilted celestial equator creates a twice-a-year wave (amplitude ~9.87 min).",
+            "fa": "نخست، قانون دوم کپلر باعث حرکت سریع‌تر زمین در حضیض ژانویه می‌شود (موج سینوسی با بسامد سالانه و دامنه ~7.66 دقیقه). دوم، تصویر کردن حرکت روی دایرةالبروج مایل بر استوای سماوی موجی با بسامد دو بار در سال و دامنه ~9.87 دقیقه ایجاد می‌کند."
+          },
+          "formula": "EoT(min) ≈ -7.66·sin(M) + 9.87·sin(2·λ_m)",
+          "sceneState": {
+            "view": "experiments",
+            "dateUtc": "2026-02-11T08:30:00Z",
+            "observer": {
+              "latDeg": 35.6892,
+              "lonDeg": 51.389,
+              "heightM": 0
+            },
+            "highlightOverlay": "eot-chart",
+            "highlightSymbols": [
+              "EoT",
+              "M",
+              "eps"
+            ]
+          }
+        },
+        {
+          "stepId": "l4-s3",
+          "title": {
+            "en": "3. Reading the Analemma",
+            "fa": "۳. خواندن منحنی آنالما"
+          },
+          "body": {
+            "en": "Photographing the Sun at the exact same civil clock time every day traces the figure-8 analemma: its vertical height tracks declination δ (±23.44°), while its horizontal width tracks EoT (-14.2 min in Feb to +16.4 min in Nov).",
+            "fa": "عکاسی از خورشید در یک ساعت رسمی ثابت در طول سال، منحنی آنالما را می‌سازد: ارتفاع عمودی آن بیانگر میل خورشید (±23.44°) و پهنای افقی آن بیانگر تعدیل زمان (-14.2 تا +16.4 دقیقه) است."
+          },
+          "formula": "Apparent Noon (Clock) = 12:00 + 4·(λ_zone - λ_obs) - EoT",
+          "sceneState": {
+            "view": "experiments",
+            "dateUtc": "2026-06-21T08:30:00Z",
+            "observer": {
+              "latDeg": 35.6892,
+              "lonDeg": 51.389,
+              "heightM": 0
+            },
+            "highlightOverlay": "analemma",
+            "highlightSymbols": [
+              "delta",
+              "EoT"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "lesson-05-eclipses-and-cones",
+      "order": 5,
+      "difficulty": "ioaa",
+      "estimatedMinutes": 8,
+      "title": {
+        "en": "Eclipse Cones, Angular Disks & Nodal Limits",
+        "fa": "مخروط‌های سایه، قرص‌های زاویه‌ای و حدود گرهی گرفتگی"
+      },
+      "summary": {
+        "en": "Connect Earth–Moon shadow cone geometry to total vs. annular solar eclipses, lunar eclipse contacts, and why eclipses do not occur every month.",
+        "fa": "هندسه مخروط سایه زمین و ماه را به خورشیدگرفتگی کلی و حلقوی، لحظات تماس ماه‌گرفتگی و علت رخ ندادن گرفت در هر ماه پیوند دهید."
+      },
+      "steps": [
+        {
+          "stepId": "l5-s1",
+          "title": {
+            "en": "1. Umbra, Penumbra & Antumbra Cones",
+            "fa": "۱. مخروط‌های تمام‌سایه، نیم‌سایه و پادتمام‌سایه"
+          },
+          "body": {
+            "en": "Because the Sun has finite angular size (~32'), Earth and the Moon cast tapering umbral cones of length L_u = R_body · d_Sun / (R_Sun - R_body). Earth's umbra reaches ~1.38 million km—far beyond the Moon (~384,400 km).",
+            "fa": "به دلیل قطر زاویه‌ای غیرصفر خورشید (~32')، زمین و ماه مخروط‌های تمام‌سایه مخروطی به طول L_u می‌سازند. تمام‌سایه زمین حدود ۱.۳۸ میلیون کیلومتر طول دارد که بسیار فراتر از مدار ماه است."
+          },
+          "formula": "L_u = R_E · d_SE / (R_S - R_E) ≈ 1.383 × 10⁶ km",
+          "sceneState": {
+            "view": "eclipses",
+            "dateUtc": "2025-03-14T06:58:00Z",
+            "observer": {
+              "latDeg": 35.6892,
+              "lonDeg": 51.389,
+              "heightM": 0
+            },
+            "highlightOverlay": "eclipse-cone",
+            "highlightSymbols": [
+              "Lu",
+              "Ru"
+            ]
+          }
+        },
+        {
+          "stepId": "l5-s2",
+          "title": {
+            "en": "2. Total vs. Annular Solar Eclipses",
+            "fa": "۲. خورشیدگرفتگی کلی در برابر حلقوی"
+          },
+          "body": {
+            "en": "The Moon's umbral cone averages ~374,000 km—slightly shorter than the mean Earth–Moon distance (384,400 km). Near perigee (Moon closer), the umbra touches Earth (total eclipse); near apogee, Earth intersects the antumbra (annular eclipse).",
+            "fa": "طول میانگین تمام‌سایه ماه حدود ۳۷۴,۰۰۰ کیلومتر است. وقتی ماه نزدیک حضیض باشد تمام‌سایه به زمین می‌رسد (گرفت کلی) و در نزدیکی اوج زمین در ناحیه پادتمام‌سایه قرار می‌گیرد (گرفت حلقوی)."
+          },
+          "formula": "Total if θ_Moon ≥ θ_Sun  (i.e. R_M/d_EM ≥ R_S/d_SE)",
+          "sceneState": {
+            "view": "eclipses",
+            "dateUtc": "2024-04-08T18:17:00Z",
+            "observer": {
+              "latDeg": 25.0,
+              "lonDeg": -104.0,
+              "heightM": 0
+            },
+            "highlightOverlay": "eclipse-disks",
+            "highlightSymbols": [
+              "thetaM",
+              "thetaS"
+            ]
+          }
+        },
+        {
+          "stepId": "l5-s3",
+          "title": {
+            "en": "3. Lunar Eclipse Contacts (P1–U1–U2–Max–U3–U4–P4)",
+            "fa": "۳. لحظات تماس در ماه‌گرفتگی"
+          },
+          "body": {
+            "en": "Step through the 7 classic lunar eclipse contacts in the Eclipse view: penumbral entry (P1), umbral entry (U1), totality start (U2), greatest eclipse, totality end (U3), umbral exit (U4), and penumbral exit (P4). Total duration depends on how close to the lunar node the Full Moon occurs (5.145° orbital inclination).",
+            "fa": "در نمای گرفتگی، ۷ لحظه تماس ماه‌گرفتگی (P1 تا P4) را گام‌به‌گام بررسی کنید. به دلیل انحراف ۵.۱۴۵ درجه‌ای مدار ماه نسبت به دایرةالبروج، گرفتگی تنها زمانی رخ می‌دهد که ماه کامل یا نو به اندازه کافی به گره‌های مداری نزدیک باشد."
+          },
+          "formula": "Solar ecliptic limit ≈ 15.4°–18.5°  |  Lunar ecliptic limit ≈ 9.5°–12.2°",
+          "sceneState": {
+            "view": "eclipses",
+            "dateUtc": "2025-03-14T06:58:00Z",
+            "observer": {
+              "latDeg": 35.6892,
+              "lonDeg": 51.389,
+              "heightM": 0
+            },
+            "highlightOverlay": "eclipse-contacts",
+            "highlightSymbols": [
+              "U1",
+              "U2",
+              "U3",
+              "U4"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,739 @@
+{
+ "schema": "sal.sun-moon-references.v1",
+ "provenance": {
+  "generator": "tools/validation/generate_sun_moon_fixtures.py",
+  "generatedUtc": "2026-10-03T07:36:25+00:00",
+  "python": "3.11.15",
+  "skyfield": "1.55",
+  "skyfieldData": "7.0.0",
+  "astropyIersData": "0.2026.9.28.0.59.37",
+  "jplephem": "2.24",
+  "pyerfa": "2.0.1.5",
+  "numpy": "2.1.3",
+  "ephemeris": {
+   "file": "de421.bsp",
+   "sha256": "a20a7139da04cbc462454634918e9a9ca69127044e2cc9d4f9c16e238d2deedc",
+   "origin": "JPL DE421 (via PyPI skyfield-data 7.0.0)"
+  },
+  "earthOrientation": {
+   "file": "finals2000A.all",
+   "sha256": "c672540e026d3cd4840c0858d4ce2bc4a18c3bc9751f9636c3285e11950d58a1",
+   "origin": "IERS finals2000A.all (via PyPI astropy-iers-data 0.2026.9.28.0.59.37)",
+   "lastMeasuredUt1": "2026-09-17",
+   "lastPredictedUt1": "2027-09-25"
+  },
+  "jplAccess": "ssd.jpl.nasa.gov, naif.jpl.nasa.gov, datacenter.iers.org and maia.usno.navy.mil were blocked through the session proxy; Horizons not used",
+  "independentOf": "astronomy-engine (the provider under test)",
+  "units": "distance km (AU = 149597870.700 km); angles degrees; directions unit vectors in mean J2000 (EQJ) axes"
+ },
+ "samples": [
+  {
+   "name": "Greenwich 1901 summer morning",
+   "timeScale": "UT1",
+   "timestamp": "1901-06-15T06:00:00Z",
+   "timestampMs": -2163175200000,
+   "latitudeDeg": 51.4769,
+   "longitudeEastDeg": -0.0005,
+   "heightM": 46,
+   "ttMinusUt1Seconds": -0.1406054830405532,
+   "ut1MinusUtcSeconds": null,
+   "ut1Source": "Skyfield long-term model (outside the IERS table)",
+   "sunAltitudeState": "day",
+   "bodies": {
+    "sun": {
+     "geocentric": {
+      "eqj": [
+       0.09069351370426837,
+       0.9136112316084374,
+       0.3963448044958933
+      ],
+      "distanceKm": 151987212.1103994,
+      "apparentMinusThisArcsec": 20.16693297512749
+     },
+     "topocentric": {
+      "eqj": [
+       0.09066894635140692,
+       0.913625733300389,
+       0.39631699637897483
+      ],
+      "distanceKm": 151985249.40760148,
+      "apparentMinusThisArcsec": 20.171162008917616,
+      "altitudeDeg": 18.007513877338738,
+      "azimuthDeg": 74.98541512221124
+     }
+    },
+    "moon": {
+     "geocentric": {
+      "eqj": [
+       0.3939495507998541,
+       0.8512015071929313,
+       0.3467848693023892
+      ],
+      "distanceKm": 363186.21640351263,
+      "apparentMinusThisArcsec": 0.7462749558423527
+     },
+     "topocentric": {
+      "eqj": [
+       0.38624396056603144,
+       0.8591514982649979,
+       0.3356699360313272
+      ],
+      "distanceKm": 360303.80134986795,
+      "apparentMinusThisArcsec": 0.6918907717773412,
+      "altitudeDeg": 26.470449264556837,
+      "azimuthDeg": 91.73451818954591
+     }
+    }
+   }
+  },
+  {
+   "name": "Quito 1987 midday (equator, high altitude)",
+   "timeScale": "UTC",
+   "timestamp": "1987-11-03T17:00:00Z",
+   "timestampMs": 562957200000,
+   "latitudeDeg": -0.1807,
+   "longitudeEastDeg": -78.4678,
+   "heightM": 2850,
+   "ttMinusUt1Seconds": 55.72291638333264,
+   "ut1MinusUtcSeconds": -0.5389163833326407,
+   "ut1Source": "IERS measured",
+   "sunAltitudeState": "day",
+   "bodies": {
+    "sun": {
+     "geocentric": {
+      "eqj": [
+       -0.7557121259180026,
+       -0.6008553085372985,
+       -0.2605227071543684
+      ],
+      "distanceKm": 148388690.49335685,
+      "apparentMinusThisArcsec": 20.64136649594479
+     },
+     "topocentric": {
+      "eqj": [
+       -0.7557101644169025,
+       -0.6008531558314609,
+       -0.26053336163407587
+      ],
+      "distanceKm": 148382523.58412084,
+      "apparentMinusThisArcsec": 20.337200748503136,
+      "altitudeDeg": 75.11753520858704,
+      "azimuthDeg": 182.37081465368632
+     }
+    },
+    "moon": {
+     "geocentric": {
+      "eqj": [
+       0.9613661383641678,
+       0.24317864292781952,
+       0.12899339374770938
+      ],
+      "distanceKm": 376049.6157884866,
+      "apparentMinusThisArcsec": 0.7215924855339646
+     },
+     "topocentric": {
+      "eqj": [
+       0.9598504849302982,
+       0.2500565252462335,
+       0.1271171930182976
+      ],
+      "distanceKm": 381801.992329064,
+      "apparentMinusThisArcsec": 0.9945093102936992,
+      "altitudeDeg": -64.5625739407991,
+      "azimuthDeg": 73.33973044650982
+     }
+    }
+   }
+  },
+  {
+   "name": "Greenwich J2000.0",
+   "timeScale": "UTC",
+   "timestamp": "2000-01-01T12:00:00Z",
+   "timestampMs": 946728000000,
+   "latitudeDeg": 51.4769,
+   "longitudeEastDeg": -0.0005,
+   "heightM": 46,
+   "ttMinusUt1Seconds": 63.8289604,
+   "ut1MinusUtcSeconds": 0.3550395999999978,
+   "ut1Source": "IERS measured",
+   "sunAltitudeState": "day",
+   "bodies": {
+    "sun": {
+     "geocentric": {
+      "eqj": [
+       0.18015143523907737,
+       -0.9024726930882061,
+       -0.391265253519171
+      ],
+      "distanceKm": 147103719.13020283,
+      "apparentMinusThisArcsec": 20.837015666272134
+     },
+     "topocentric": {
+      "eqj": [
+       0.18014862853077981,
+       -0.9024566312036393,
+       -0.3913035911348859
+      ],
+      "distanceKm": 147101999.4992706,
+      "apparentMinusThisArcsec": 20.63782679072101,
+      "altitudeDeg": 15.485186780362428,
+      "azimuthDeg": 179.2106257737313
+     }
+    },
+    "moon": {
+     "geocentric": {
+      "eqj": [
+       -0.7244789563984158,
+       -0.6628379665788686,
+       -0.18914563647478913
+      ],
+      "distanceKm": 402450.7018107978,
+      "apparentMinusThisArcsec": 0.6701665540499481
+     },
+     "topocentric": {
+      "eqj": [
+       -0.7282341564635685,
+       -0.6548730585967295,
+       -0.20203041969950766
+      ],
+      "distanceKm": 401367.78574851836,
+      "apparentMinusThisArcsec": 0.5603067016581837,
+      "altitudeDeg": 9.24811078175097,
+      "azimuthDeg": 237.78371794008842
+     }
+    }
+   }
+  },
+  {
+   "name": "Tehran 2012 night",
+   "timeScale": "UTC",
+   "timestamp": "2012-06-05T22:00:00Z",
+   "timestampMs": 1338933600000,
+   "latitudeDeg": 35.6892,
+   "longitudeEastDeg": 51.389,
+   "heightM": 1190,
+   "ttMinusUt1Seconds": 66.76197551666684,
+   "ut1MinusUtcSeconds": -0.5779755166668394,
+   "ut1Source": "IERS measured",
+   "sunAltitudeState": "night",
+   "bodies": {
+    "sun": {
+     "geocentric": {
+      "eqj": [
+       0.2512515787731195,
+       0.8880620501458024,
+       0.3849914794574668
+      ],
+      "distanceKm": 151800297.21762776,
+      "apparentMinusThisArcsec": 20.190436056028204
+     },
+     "topocentric": {
+      "eqj": [
+       0.25124300511916686,
+       0.8880783633898935,
+       0.38495944313319325
+      ],
+      "distanceKm": 151803318.26535344,
+      "apparentMinusThisArcsec": 20.434787073524873,
+      "altitudeDeg": -28.13435097417815,
+      "azimuthDeg": 22.784328338010493
+     }
+    },
+    "moon": {
+     "geocentric": {
+      "eqj": [
+       0.09849356889323019,
+       -0.9308040761046147,
+       -0.35199827953231433
+      ],
+      "distanceKm": 363514.86721105507,
+      "apparentMinusThisArcsec": 0.7441990446219292
+     },
+     "topocentric": {
+      "eqj": [
+       0.09794823741824032,
+       -0.9255594758805404,
+       -0.3657127279633556
+      ],
+      "distanceKm": 360000.4607359835,
+      "apparentMinusThisArcsec": 0.4869690683153199,
+      "altitudeDeg": 32.86805439103756,
+      "azimuthDeg": 179.8709248305587
+     }
+    }
+   }
+  },
+  {
+   "name": "Nashville 2017-08-21 eclipse afternoon",
+   "timeScale": "UTC",
+   "timestamp": "2017-08-21T19:27:00Z",
+   "timestampMs": 1503343620000,
+   "latitudeDeg": 36.1627,
+   "longitudeEastDeg": -86.7816,
+   "heightM": 160,
+   "ttMinusUt1Seconds": 68.84441843083317,
+   "ut1MinusUtcSeconds": 0.3395815691668247,
+   "ut1Source": "IERS measured",
+   "sunAltitudeState": "day",
+   "bodies": {
+    "sun": {
+     "geocentric": {
+      "eqj": [
+       -0.8542956293065163,
+       0.4769026098744395,
+       0.20674350882852738
+      ],
+      "distanceKm": 151322652.4028741,
+      "apparentMinusThisArcsec": 20.268525973688806
+     },
+     "topocentric": {
+      "eqj": [
+       -0.8542920456559999,
+       0.4769165962059877,
+       0.20672605300779562
+      ],
+      "distanceKm": 151317282.3072105,
+      "apparentMinusThisArcsec": 20.05518832732921,
+      "altitudeDeg": 57.325960047719796,
+      "azimuthDeg": 228.0349151646759
+     }
+    },
+    "moon": {
+     "geocentric": {
+      "eqj": [
+       -0.8588611467850419,
+       0.4665470170589857,
+       0.21140343283978444
+      ],
+      "distanceKm": 372260.46673849225,
+      "apparentMinusThisArcsec": 0.7288140705086639
+     },
+     "topocentric": {
+      "eqj": [
+       -0.8574987051160915,
+       0.47219069537610936,
+       0.2042839149919857
+      ],
+      "distanceKm": 366869.5145884301,
+      "apparentMinusThisArcsec": 0.5128083976534324,
+      "altitudeDeg": 57.41123515348627,
+      "azimuthDeg": 227.39415522615064
+     }
+    }
+   }
+  },
+  {
+   "name": "Tehran 2021-07-01 (Iran DST) morning",
+   "timeScale": "UTC",
+   "timestamp": "2021-07-01T07:30:00Z",
+   "timestampMs": 1625124600000,
+   "latitudeDeg": 35.6892,
+   "longitudeEastDeg": 51.389,
+   "heightM": 1190,
+   "ttMinusUt1Seconds": 69.35121268125,
+   "ut1MinusUtcSeconds": -0.16721268125000677,
+   "ut1Source": "IERS measured",
+   "sunAltitudeState": "day",
+   "bodies": {
+    "sun": {
+     "geocentric": {
+      "eqj": [
+       -0.1633593290484861,
+       0.905176667344089,
+       0.3923887492126614
+      ],
+      "distanceKm": 152091967.41847178,
+      "apparentMinusThisArcsec": 20.14453311684503
+     },
+     "topocentric": {
+      "eqj": [
+       -0.16336988020977558,
+       0.9051785838869739,
+       0.39237993515547676
+      ],
+      "distanceKm": 152085955.22642767,
+      "apparentMinusThisArcsec": 19.894288876967227,
+      "altitudeDeg": 70.54506278843809,
+      "azimuthDeg": 125.74487821944142
+     }
+    },
+    "moon": {
+     "geocentric": {
+      "eqj": [
+       0.9951759149739081,
+       0.07973862850562975,
+       -0.05715460943691369
+      ],
+      "distanceKm": 394899.06351945974,
+      "apparentMinusThisArcsec": 0.6805727854289696
+     },
+     "topocentric": {
+      "eqj": [
+       0.9955359011163673,
+       0.06682574376231938,
+       -0.06665275357429336
+      ],
+      "distanceKm": 394130.94075524586,
+      "apparentMinusThisArcsec": 0.6454691582565354,
+      "altitudeDeg": 6.434684497854948,
+      "azimuthDeg": 260.7319354076254
+     }
+    }
+   }
+  },
+  {
+   "name": "Mazatlan 2024-04-08 eclipse",
+   "timeScale": "UTC",
+   "timestamp": "2024-04-08T18:18:00Z",
+   "timestampMs": 1712600280000,
+   "latitudeDeg": 23.2494,
+   "longitudeEastDeg": -106.4111,
+   "heightM": 10,
+   "ttMinusUt1Seconds": 69.20057054499975,
+   "ut1MinusUtcSeconds": -0.016570544999751746,
+   "ut1Source": "IERS measured",
+   "sunAltitudeState": "day",
+   "bodies": {
+    "sun": {
+     "geocentric": {
+      "eqj": [
+       0.945139330187997,
+       0.29972099981627903,
+       0.12991908559143467
+      ],
+      "distanceKm": 149823336.55788088,
+      "apparentMinusThisArcsec": 20.477939607359104
+     },
+     "topocentric": {
+      "eqj": [
+       0.9451382263559305,
+       0.2997294213715731,
+       0.12990768662795946
+      ],
+      "distanceKm": 149817328.00497678,
+      "apparentMinusThisArcsec": 20.21541845876204,
+      "altitudeDeg": 70.37456289589703,
+      "azimuthDeg": 140.95328390412652
+     }
+    },
+    "moon": {
+     "geocentric": {
+      "eqj": [
+       0.9453117625519906,
+       0.2968052176083313,
+       0.1352491566750801
+      ],
+      "distanceKm": 359803.4923009517,
+      "apparentMinusThisArcsec": 0.7529984215255779
+     },
+     "topocentric": {
+      "eqj": [
+       0.9448646759762673,
+       0.30032740918082196,
+       0.13051510022598234
+      ],
+      "distanceKm": 353788.4195974409,
+      "apparentMinusThisArcsec": 0.5212260234927323,
+      "altitudeDeg": 70.38112493345463,
+      "azimuthDeg": 140.8018041574312
+     }
+    }
+   }
+  },
+  {
+   "name": "Tehran 2025-03-20 evening",
+   "timeScale": "UTC",
+   "timestamp": "2025-03-20T18:30:00Z",
+   "timestampMs": 1742495400000,
+   "latitudeDeg": 35.6892,
+   "longitudeEastDeg": 51.389,
+   "heightM": 1190,
+   "ttMinusUt1Seconds": 69.14237872708338,
+   "ut1MinusUtcSeconds": 0.04162127291661477,
+   "ut1Source": "IERS measured",
+   "sunAltitudeState": "night",
+   "bodies": {
+    "sun": {
+     "geocentric": {
+      "eqj": [
+       0.9999996852083428,
+       0.0007314885020051007,
+       0.00030742118817970706
+      ],
+      "distanceKm": 148999731.4396729,
+      "apparentMinusThisArcsec": 20.57258065722637
+     },
+     "topocentric": {
+      "eqj": [
+       0.9999997062248576,
+       0.0007125601148090609,
+       0.00028250359516736675
+      ],
+      "distanceKm": 149004074.75561517,
+      "apparentMinusThisArcsec": 20.773027563978616,
+      "altitudeDeg": -42.848895471056764,
+      "azimuthDeg": 312.1344298175135
+     }
+    },
+    "moon": {
+     "geocentric": {
+      "eqj": [
+       -0.328215889622606,
+       -0.8276377670167971,
+       -0.4552911776069147
+      ],
+      "distanceKm": 400963.22684098955,
+      "apparentMinusThisArcsec": 0.6705716542448276
+     },
+     "topocentric": {
+      "eqj": [
+       -0.3153023635682238,
+       -0.8292108071181685,
+       -0.4615125750038965
+      ],
+      "distanceKm": 403600.0696586472,
+      "apparentMinusThisArcsec": 0.7518218938771235,
+      "altitudeDeg": -24.910587494238904,
+      "azimuthDeg": 107.09937979550837
+     }
+    }
+   }
+  },
+  {
+   "name": "Tromso 2025-12-21 polar night",
+   "timeScale": "UTC",
+   "timestamp": "2025-12-21T11:00:00Z",
+   "timestampMs": 1766314800000,
+   "latitudeDeg": 69.6492,
+   "longitudeEastDeg": 18.9553,
+   "heightM": 10,
+   "ttMinusUt1Seconds": 69.10699375000016,
+   "ut1MinusUtcSeconds": 0.07700624999984029,
+   "ut1Source": "IERS measured",
+   "sunAltitudeState": "night",
+   "bodies": {
+    "sun": {
+     "geocentric": {
+      "eqj": [
+       -0.009256879762382564,
+       -0.9174655719499255,
+       -0.39770747348228314
+      ],
+      "distanceKm": 147176290.0367037,
+      "apparentMinusThisArcsec": 20.826892521579268
+     },
+     "topocentric": {
+      "eqj": [
+       -0.009257987593044836,
+       -0.9174484058343433,
+       -0.39774704561787655
+      ],
+      "distanceKm": 147176624.77263883,
+      "apparentMinusThisArcsec": 20.715596394528582,
+      "altitudeDeg": -3.1439786423371294,
+      "azimuthDeg": 184.05022485250734
+     }
+    },
+    "moon": {
+     "geocentric": {
+      "eqj": [
+       0.25585017781349095,
+       -0.8554421275072376,
+       -0.4502881888287724
+      ],
+      "distanceKm": 400444.65920758346,
+      "apparentMinusThisArcsec": 0.6779958688804044
+     },
+     "topocentric": {
+      "eqj": [
+       0.2549316106983887,
+       -0.8482241080394085,
+       -0.46424749477781235
+      ],
+      "distanceKm": 401235.8122573925,
+      "apparentMinusThisArcsec": 0.5687637019603916,
+      "altitudeDeg": -7.720563015140058,
+      "azimuthDeg": 168.478622575275
+     }
+    }
+   }
+  },
+  {
+   "name": "McMurdo 2026-06-21 polar night",
+   "timeScale": "UTC",
+   "timestamp": "2026-06-21T00:00:00Z",
+   "timestampMs": 1782000000000,
+   "latitudeDeg": -77.846,
+   "longitudeEastDeg": 166.676,
+   "heightM": 10,
+   "ttMinusUt1Seconds": 69.1723504,
+   "ut1MinusUtcSeconds": 0.011649599999998372,
+   "ut1Source": "IERS measured",
+   "sunAltitudeState": "night",
+   "bodies": {
+    "sun": {
+     "geocentric": {
+      "eqj": [
+       0.012229496274060258,
+       0.9174376599255756,
+       0.3976915633643324
+      ],
+      "distanceKm": 152017266.01884097,
+      "apparentMinusThisArcsec": 20.173824076229643
+     },
+     "topocentric": {
+      "eqj": [
+       0.012227287444260871,
+       0.9174214098043213,
+       0.39772911670433075
+      ],
+      "distanceKm": 152018536.93607494,
+      "apparentMinusThisArcsec": 20.108208539625004,
+      "altitudeDeg": -11.60982941062742,
+      "azimuthDeg": 12.870046785602934
+     }
+    },
+    "moon": {
+     "geocentric": {
+      "eqj": [
+       -0.9789887060072163,
+       0.19581866428208816,
+       0.05688729409187114
+      ],
+      "distanceKm": 383106.46151673386,
+      "apparentMinusThisArcsec": 0.701827391119392
+     },
+     "topocentric": {
+      "eqj": [
+       -0.9786391184493315,
+       0.19218124109924178,
+       0.07301949335807892
+      ],
+      "distanceKm": 383570.54433618934,
+      "apparentMinusThisArcsec": 0.7032355255140493,
+      "altitudeDeg": -4.656409837876054,
+      "azimuthDeg": 92.42185457760651
+     }
+    }
+   }
+  },
+  {
+   "name": "Cape Town 2026-10-03 morning",
+   "timeScale": "UTC",
+   "timestamp": "2026-10-03T07:00:00Z",
+   "timestampMs": 1791010800000,
+   "latitudeDeg": -33.9249,
+   "longitudeEastDeg": 18.4241,
+   "heightM": 10,
+   "ttMinusUt1Seconds": 69.20980600833322,
+   "ut1MinusUtcSeconds": -0.025806008333219665,
+   "ut1Source": "IERS prediction",
+   "sunAltitudeState": "day",
+   "bodies": {
+    "sun": {
+     "geocentric": {
+      "eqj": [
+       -0.9856387374925251,
+       -0.15494037657144352,
+       -0.06715473819501101
+      ],
+      "distanceKm": 149700531.87329414,
+      "apparentMinusThisArcsec": 20.476758419596628
+     },
+     "topocentric": {
+      "eqj": [
+       -0.9856357650937574,
+       -0.15496884692106552,
+       -0.06713266754716897
+      ],
+      "distanceKm": 149697167.6823864,
+      "apparentMinusThisArcsec": 20.338647476138558,
+      "altitudeDeg": 31.81314531058917,
+      "azimuthDeg": 71.43539590018118
+     }
+    },
+    "moon": {
+     "geocentric": {
+      "eqj": [
+       -0.10756807461190676,
+       0.8813424319340815,
+       0.4600702413727782
+      ],
+      "distanceKm": 369915.89528561087,
+      "apparentMinusThisArcsec": 0.728132559612879
+     },
+     "topocentric": {
+      "eqj": [
+       -0.09793829246859168,
+       0.8760330785160015,
+       0.47220137252459754
+      ],
+      "distanceKm": 367887.812600429,
+      "apparentMinusThisArcsec": 0.5384922579108951,
+      "altitudeDeg": 17.945521100909225,
+      "azimuthDeg": 324.65862595712514
+     }
+    }
+   }
+  },
+  {
+   "name": "Sydney 2049-09-01 (late range, UT1)",
+   "timeScale": "UT1",
+   "timestamp": "2049-09-01T02:00:00Z",
+   "timestampMs": 2514074400000,
+   "latitudeDeg": -33.8688,
+   "longitudeEastDeg": 151.2093,
+   "heightM": 40,
+   "ttMinusUt1Seconds": 74.30323993491628,
+   "ut1MinusUtcSeconds": null,
+   "ut1Source": "Skyfield long-term model (outside the IERS table)",
+   "sunAltitudeState": "day",
+   "bodies": {
+    "sun": {
+     "geocentric": {
+      "eqj": [
+       -0.929836322774334,
+       0.33762248407735795,
+       0.1463402579433929
+      ],
+      "distanceKm": 150991507.84443358,
+      "apparentMinusThisArcsec": 20.31105015789498
+     },
+     "topocentric": {
+      "eqj": [
+       -0.9298321849955049,
+       0.33762180906019684,
+       0.1463681037432861
+      ],
+      "distanceKm": 150986762.40963197,
+      "apparentMinusThisArcsec": 20.065062529311323,
+      "altitudeDeg": 47.96181919149982,
+      "azimuthDeg": 358.23445051539517
+     }
+    },
+    "moon": {
+     "geocentric": {
+      "eqj": [
+       -0.9406016332333212,
+       -0.2824016469422997,
+       -0.18846187243865828
+      ],
+      "distanceKm": 392215.70084110915,
+      "apparentMinusThisArcsec": 0.6892730840980233
+     },
+     "topocentric": {
+      "eqj": [
+       -0.9394888084936003,
+       -0.290371907017321,
+       -0.18178265684712525
+      ],
+      "distanceKm": 387318.6121920119,
+      "apparentMinusThisArcsec": 0.5039482303809566,
+      "altitudeDeg": 49.84700338037169,
+      "azimuthDeg": 63.41354985565404
+     }
+    }
+   }
+  }
+ ]
+}

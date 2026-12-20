@@ -1,0 +1,1 @@
+These certificate/key files were generated solely for the P14 loopback HTTPS test server with OpenSSL, CN=P14_TEST_ONLY and SAN IP:127.0.0.1. The private key is public test material, never an owner/service credential. Do not trust or use it outside tests. Tests supply the certificate to one client explicitly; system/global TLS trust is unchanged.

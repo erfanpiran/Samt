@@ -1,0 +1,416 @@
+{
+  "schemaVersion": "sal.p17.fixtures.v1",
+  "generatedBy": "Carbon-Gemini",
+  "conventions": {
+    "anglesAtBoundary": "degrees",
+    "azimuthZero": "True North (0 deg), clockwise N -> E (90 deg)",
+    "hourAngleSign": "West-positive (H = LST - RA)",
+    "longitudeSign": "East-positive [-180, 180]",
+    "obliquityJ2000Deg": 23.439291,
+    "earthMeanRadiusM": 6371000.0
+  },
+  "diurnalCases": [
+    {
+      "id": "tehran-equinox-geom",
+      "description": "Tehran on equinox, geometric horizon (h0 = 0)",
+      "input": {
+        "phi_deg": 35.6892,
+        "delta_deg": 0.0,
+        "h0_deg": 0.0
+      },
+      "expected": {
+        "regime": "normal",
+        "H0_deg": 90.0,
+        "duration_hours": 12.0,
+        "A_rise_deg": 90.0,
+        "A_set_deg": 270.0,
+        "h_upper_deg": 54.3108,
+        "h_lower_deg": -54.3108,
+        "meridian_side": "south"
+      },
+      "tolerance_deg": 1e-05
+    },
+    {
+      "id": "tehran-june-solstice-geom",
+      "description": "Tehran on June solstice, geometric horizon",
+      "input": {
+        "phi_deg": 35.6892,
+        "delta_deg": 23.439291,
+        "h0_deg": 0.0
+      },
+      "expected": {
+        "regime": "normal",
+        "H0_deg": 108.14456,
+        "duration_hours": 14.419275,
+        "A_rise_deg": 60.675413,
+        "A_set_deg": 299.324587,
+        "h_upper_deg": 77.750091,
+        "h_lower_deg": -30.871509,
+        "meridian_side": "south"
+      },
+      "tolerance_deg": 1e-05
+    },
+    {
+      "id": "tehran-june-solstice-apparent",
+      "description": "Tehran on June solstice, apparent sunrise/sunset (h0 = -50 arcmin)",
+      "input": {
+        "phi_deg": 35.6892,
+        "delta_deg": 23.439291,
+        "h0_deg": -0.8333333333333334
+      },
+      "expected": {
+        "regime": "normal",
+        "H0_deg": 109.325418,
+        "duration_hours": 14.576722,
+        "A_rise_deg": 59.983046,
+        "A_set_deg": 300.016954,
+        "h_upper_deg": 77.750091,
+        "h_lower_deg": -30.871509,
+        "meridian_side": "south"
+      },
+      "tolerance_deg": 1e-05
+    },
+    {
+      "id": "tehran-june-solstice-astro-twilight",
+      "description": "Tehran on June solstice, astronomical twilight bound (h0 = -18 deg)",
+      "input": {
+        "phi_deg": 35.6892,
+        "delta_deg": 23.439291,
+        "h0_deg": -18.0
+      },
+      "expected": {
+        "regime": "normal",
+        "H0_deg": 136.561032,
+        "duration_hours": 18.208138,
+        "A_rise_deg": 41.552675,
+        "A_set_deg": 318.447325,
+        "h_upper_deg": 77.750091,
+        "h_lower_deg": -30.871509,
+        "meridian_side": "south"
+      },
+      "tolerance_deg": 1e-05
+    },
+    {
+      "id": "st-petersburg-white-night-nautical",
+      "description": "Saint Petersburg on June solstice: nautical twilight never ends (circumpolar above -12 deg)",
+      "input": {
+        "phi_deg": 59.9343,
+        "delta_deg": 23.439291,
+        "h0_deg": -12.0
+      },
+      "expected": {
+        "regime": "circumpolar",
+        "H0_deg": 180.0,
+        "duration_hours": 24.0,
+        "A_rise_deg": null,
+        "A_set_deg": null,
+        "h_upper_deg": 53.504991,
+        "h_lower_deg": -6.626409,
+        "meridian_side": "south"
+      },
+      "tolerance_deg": 1e-05
+    },
+    {
+      "id": "tromso-midnight-sun",
+      "description": "Tromso on June solstice: Midnight Sun (circumpolar above 0 deg)",
+      "input": {
+        "phi_deg": 69.6492,
+        "delta_deg": 23.439291,
+        "h0_deg": 0.0
+      },
+      "expected": {
+        "regime": "circumpolar",
+        "H0_deg": 180.0,
+        "duration_hours": 24.0,
+        "A_rise_deg": null,
+        "A_set_deg": null,
+        "h_upper_deg": 43.790091,
+        "h_lower_deg": 3.088491,
+        "meridian_side": "south"
+      },
+      "tolerance_deg": 1e-05
+    },
+    {
+      "id": "sydney-dec-solstice-southern-hemi",
+      "description": "Sydney on December solstice: Southern Hemisphere upper culmination North of zenith",
+      "input": {
+        "phi_deg": -33.8688,
+        "delta_deg": -23.439291,
+        "h0_deg": 0.0
+      },
+      "expected": {
+        "regime": "normal",
+        "H0_deg": 106.917415,
+        "duration_hours": 14.255655,
+        "A_rise_deg": 118.624501,
+        "A_set_deg": 241.375499,
+        "h_upper_deg": 79.570491,
+        "h_lower_deg": -32.691909,
+        "meridian_side": "north"
+      },
+      "tolerance_deg": 1e-05
+    },
+    {
+      "id": "equator-arbitrary-star",
+      "description": "Equator (phi = 0): every star has H0 = 90 deg for h0 = 0 and rises at A = 90 - delta",
+      "input": {
+        "phi_deg": 0.0,
+        "delta_deg": 20.0,
+        "h0_deg": 0.0
+      },
+      "expected": {
+        "regime": "normal",
+        "H0_deg": 90.0,
+        "duration_hours": 12.0,
+        "A_rise_deg": 70.0,
+        "A_set_deg": 290.0,
+        "h_upper_deg": 70.0,
+        "h_lower_deg": -70.0,
+        "meridian_side": "north"
+      },
+      "tolerance_deg": 1e-05
+    },
+    {
+      "id": "north-pole-degenerate-summer",
+      "description": "North Pole degenerate case (phi = +90): constant altitude = delta",
+      "input": {
+        "phi_deg": 90.0,
+        "delta_deg": 15.0,
+        "h0_deg": 0.0
+      },
+      "expected": {
+        "regime": "circumpolar",
+        "H0_deg": 180.0,
+        "duration_hours": 24.0,
+        "A_rise_deg": null,
+        "A_set_deg": null,
+        "h_upper_deg": 15.0,
+        "h_lower_deg": 15.0,
+        "meridian_side": "south"
+      },
+      "tolerance_deg": 1e-05
+    },
+    {
+      "id": "tehran-never-rises-crux",
+      "description": "Acrux (delta = -63.099 deg) never rises from Tehran",
+      "input": {
+        "phi_deg": 35.6892,
+        "delta_deg": -63.0991,
+        "h0_deg": 0.0
+      },
+      "expected": {
+        "regime": "never_rises",
+        "H0_deg": 0.0,
+        "duration_hours": 0.0,
+        "A_rise_deg": null,
+        "A_set_deg": null,
+        "h_upper_deg": -8.7883,
+        "h_lower_deg": -62.5901,
+        "meridian_side": "south"
+      },
+      "tolerance_deg": 1e-05
+    }
+  ],
+  "parallacticAngleCases": [
+    {
+      "id": "tehran-vega-west",
+      "description": "Vega west of meridian (H = +45 deg) from Tehran -> positive q",
+      "input": {
+        "phi_deg": 35.6892,
+        "delta_deg": 38.7837,
+        "H_deg": 45.0
+      },
+      "expected_q_deg": 80.604996,
+      "tolerance_deg": 0.0001
+    },
+    {
+      "id": "tehran-sirius-east",
+      "description": "Sirius east of meridian (H = -30 deg) from Tehran -> negative q",
+      "input": {
+        "phi_deg": 35.6892,
+        "delta_deg": -16.7161,
+        "H_deg": -30.0
+      },
+      "expected_q_deg": -28.084467,
+      "tolerance_deg": 0.0001
+    },
+    {
+      "id": "tehran-orion-west",
+      "description": "Orion Nebula (delta = -5.3911 deg) at H = +30 deg from Tehran",
+      "input": {
+        "phi_deg": 35.6892,
+        "delta_deg": -5.3911,
+        "H_deg": 30.0
+      },
+      "expected_q_deg": 32.119174,
+      "tolerance_deg": 0.0001
+    },
+    {
+      "id": "meridian-south-of-zenith",
+      "description": "Upper culmination south of zenith (delta < phi, H = 0) -> q = 0 deg",
+      "input": {
+        "phi_deg": 35.6892,
+        "delta_deg": 10.0,
+        "H_deg": 0.0
+      },
+      "expected_q_deg": 0.0,
+      "tolerance_deg": 1e-06
+    },
+    {
+      "id": "meridian-north-of-zenith",
+      "description": "Upper culmination north of zenith (delta > phi, H = 0) -> q = 180 deg",
+      "input": {
+        "phi_deg": 35.6892,
+        "delta_deg": 60.0,
+        "H_deg": 0.0
+      },
+      "expected_q_deg": 180.0,
+      "tolerance_deg": 1e-06
+    },
+    {
+      "id": "zenith-degeneracy",
+      "description": "Object exactly at zenith (delta = phi, H = 0) -> undefined (null)",
+      "input": {
+        "phi_deg": 35.6892,
+        "delta_deg": 35.6892,
+        "H_deg": 0.0
+      },
+      "expected_q_deg": null,
+      "tolerance_deg": 0
+    }
+  ],
+  "horizonDipCases": [
+    {
+      "id": "sea-level",
+      "input": {
+        "height_m": 0.0
+      },
+      "expected": {
+        "geometric_deg": 0.0,
+        "geometric_arcmin": 0.0,
+        "refracted_deg": 0.0,
+        "refracted_arcmin": 0.0
+      },
+      "tolerance_deg": 1e-06
+    },
+    {
+      "id": "burj-khalifa",
+      "input": {
+        "height_m": 828.0
+      },
+      "expected": {
+        "geometric_deg": 0.923688,
+        "geometric_arcmin": 55.4213,
+        "refracted_deg": 0.849793,
+        "refracted_arcmin": 50.9876
+      },
+      "tolerance_deg": 0.0001
+    },
+    {
+      "id": "mount-damavand",
+      "input": {
+        "height_m": 5610.0
+      },
+      "expected": {
+        "geometric_deg": 2.403566,
+        "geometric_arcmin": 144.2139,
+        "refracted_deg": 2.21128,
+        "refracted_arcmin": 132.6768
+      },
+      "tolerance_deg": 0.0001
+    }
+  ],
+  "sundialAndConicCases": {
+    "conicClassification": [
+      {
+        "phi_deg": 35.6892,
+        "delta_deg": 0.0,
+        "expected": "straight_line"
+      },
+      {
+        "phi_deg": 35.6892,
+        "delta_deg": 23.439291,
+        "expected": "hyperbola"
+      },
+      {
+        "phi_deg": 66.560709,
+        "delta_deg": 23.439291,
+        "expected": "parabola"
+      },
+      {
+        "phi_deg": 75.0,
+        "delta_deg": 23.439291,
+        "expected": "ellipse"
+      },
+      {
+        "phi_deg": 90.0,
+        "delta_deg": 23.439291,
+        "expected": "circle"
+      },
+      {
+        "phi_deg": -75.0,
+        "delta_deg": -23.439291,
+        "expected": "ellipse"
+      }
+    ],
+    "horizontalSundialTehran": [
+      {
+        "phi_deg": 35.6892,
+        "H_deg": -60.0,
+        "expected_X_deg": -45.298035
+      },
+      {
+        "phi_deg": 35.6892,
+        "H_deg": -45.0,
+        "expected_X_deg": -30.258779
+      },
+      {
+        "phi_deg": 35.6892,
+        "H_deg": 0.0,
+        "expected_X_deg": 0.0
+      },
+      {
+        "phi_deg": 35.6892,
+        "H_deg": 45.0,
+        "expected_X_deg": 30.258779
+      },
+      {
+        "phi_deg": 35.6892,
+        "H_deg": 60.0,
+        "expected_X_deg": 45.298035
+      }
+    ]
+  },
+  "equationOfTimeAnalyticCases": [
+    {
+      "day_of_year": 42,
+      "eccentricity_min": -4.7614,
+      "obliquity_min": -9.4287,
+      "total_min": -14.1901
+    },
+    {
+      "day_of_year": 105,
+      "eccentricity_min": -7.5295,
+      "obliquity_min": 7.6922,
+      "total_min": 0.1627
+    },
+    {
+      "day_of_year": 135,
+      "eccentricity_min": -5.8578,
+      "obliquity_min": 9.2447,
+      "total_min": 3.3869
+    },
+    {
+      "day_of_year": 207,
+      "eccentricity_min": 2.7536,
+      "obliquity_min": -9.3972,
+      "total_min": -6.6436
+    },
+    {
+      "day_of_year": 307,
+      "eccentricity_min": 6.6567,
+      "obliquity_min": 9.8623,
+      "total_min": 16.5191
+    }
+  ]
+}

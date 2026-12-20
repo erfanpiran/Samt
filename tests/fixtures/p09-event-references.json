@@ -1,0 +1,22 @@
+{
+  "provenance": {
+    "retrieved": "2026-10-04",
+    "authority": "US Naval Observatory Astronomical Applications API 4.0.1",
+    "seasons": "https://aa.usno.navy.mil/api/seasons?year=2026",
+    "phases": "https://aa.usno.navy.mil/api/moon/phases/year?year=2026",
+    "scale": "UTC, tz=0, dst=false; service rounded to one minute",
+    "definition": "Apparent geocentric solar longitude of date; primary lunar phases from geocentric ecliptic longitude separation",
+    "toleranceSeconds": 120,
+    "toleranceReason": "30 s source rounding plus 90 s model/time-scale allowance; only these 8 samples, not a global accuracy guarantee"
+  },
+  "samples": [
+    { "event": "march-equinox", "utc": "2026-03-20T14:46:00Z" },
+    { "event": "june-solstice", "utc": "2026-06-21T08:24:00Z" },
+    { "event": "september-equinox", "utc": "2026-09-23T00:05:00Z" },
+    { "event": "december-solstice", "utc": "2026-12-21T20:50:00Z" },
+    { "event": "full-moon", "utc": "2026-01-03T10:03:00Z" },
+    { "event": "last-quarter", "utc": "2026-01-10T15:48:00Z" },
+    { "event": "new-moon", "utc": "2026-01-18T19:52:00Z" },
+    { "event": "first-quarter", "utc": "2026-01-26T04:47:00Z" }
+  ]
+}

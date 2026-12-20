@@ -1,0 +1,36 @@
+# Windows packaging. Output: release/. `scripts/package-windows.mjs` supplies provenance/notices.
+# Unsigned on purpose: no certificate is configured. SmartScreen will warn on first run of an unsigned build.
+appId: com.erfanpiran.samt
+productName: SAMT
+copyright: Copyright (C) 2026 Erfan Piran
+directories:
+  output: release
+  buildResources: build
+files:
+  - out/**/*
+  - build/icon.png
+  - package.json
+asar: true
+extraResources:
+  - from: .tmp/distribution
+    to: distribution
+    filter: ['**/*']
+npmRebuild: false
+compression: normal
+icon: build/icon.png
+win:
+  icon: build/icon.png
+  target:
+    - target: nsis
+      arch: [x64]
+    - target: portable
+      arch: [x64]
+  artifactName: SAMT-${version}-win-${arch}-${target}.${ext}
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  deleteAppDataOnUninstall: false
+  artifactName: SAMT-${version}-Setup.${ext}
+portable:
+  artifactName: SAMT-${version}-Portable.${ext}

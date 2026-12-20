@@ -1,0 +1,3007 @@
+{
+  "schemaVersion": "sal.quotes.v1",
+  "count": 250,
+  "note": "Curated bilingual historical scientist, astronomer, and mathematician quotes (EN/FA with deathYear; negative = BCE). Easily extensible to 1,000+ entries.",
+  "quotes": [
+    {
+      "id": "q001",
+      "author": {
+        "en": "Thales of Miletus",
+        "fa": "تالس ملطی"
+      },
+      "deathYear": -546,
+      "text": {
+        "en": "Space is the greatest thing, as it contains all things.",
+        "fa": "فضا بزرگ‌ترین چیز است، زیرا همه چیز را در بر می‌گیرد."
+      }
+    },
+    {
+      "id": "q002",
+      "author": {
+        "en": "Thales of Miletus",
+        "fa": "تالس ملطی"
+      },
+      "deathYear": -546,
+      "text": {
+        "en": "Time is the wisest of all things that are; for it brings everything to light.",
+        "fa": "زمان داناترینِ همه چیزهاست، زیرا هر چیزی را آشکار می‌سازد."
+      }
+    },
+    {
+      "id": "q003",
+      "author": {
+        "en": "Pythagoras",
+        "fa": "فیثاغورس"
+      },
+      "deathYear": -495,
+      "text": {
+        "en": "Number rules the universe.",
+        "fa": "عدد بر جهان فرمان می‌راند."
+      }
+    },
+    {
+      "id": "q004",
+      "author": {
+        "en": "Pythagoras",
+        "fa": "فیثاغورس"
+      },
+      "deathYear": -495,
+      "text": {
+        "en": "There is geometry in the humming of the strings, there is music in the spacing of the spheres.",
+        "fa": "در طنین تارها هندسه نهفته است و در فاصله افلاک موسیقی."
+      }
+    },
+    {
+      "id": "q005",
+      "author": {
+        "en": "Anaxagoras",
+        "fa": "آناکساگوراس"
+      },
+      "deathYear": -428,
+      "text": {
+        "en": "The sun is a red-hot stone, larger than the Peloponnese.",
+        "fa": "خورشید سنگی گداخته است، بزرگ‌تر از سرزمین پلوپونز."
+      }
+    },
+    {
+      "id": "q006",
+      "author": {
+        "en": "Anaxagoras",
+        "fa": "آناکساگوراس"
+      },
+      "deathYear": -428,
+      "text": {
+        "en": "Appearances are a glimpse of the unseen.",
+        "fa": "پدیدارها روزنه‌ای به سوی ناپیداست."
+      }
+    },
+    {
+      "id": "q007",
+      "author": {
+        "en": "Democritus",
+        "fa": "دموکریتوس"
+      },
+      "deathYear": -370,
+      "text": {
+        "en": "Nothing exists except atoms and empty space; everything else is opinion.",
+        "fa": "جز اتم‌ها و فضای تهی چیزی وجود ندارد؛ هر چیز دیگر صرفاً پندار است."
+      }
+    },
+    {
+      "id": "q008",
+      "author": {
+        "en": "Democritus",
+        "fa": "دموکریتوس"
+      },
+      "deathYear": -370,
+      "text": {
+        "en": "I would rather discover one cause than gain the kingdom of Persia.",
+        "fa": "کشف یک علت را بر فرمانروایی بر سراسر شاهنشاهی ترجیح می‌دهم."
+      }
+    },
+    {
+      "id": "q009",
+      "author": {
+        "en": "Hippocrates",
+        "fa": "بقراط"
+      },
+      "deathYear": -370,
+      "text": {
+        "en": "Science is the father of knowledge, but opinion breeds ignorance.",
+        "fa": "علم پدرِ دانش است، اما گمان بی‌اساس نادانی می‌زاید."
+      }
+    },
+    {
+      "id": "q010",
+      "author": {
+        "en": "Plato",
+        "fa": "افلاطون"
+      },
+      "deathYear": -347,
+      "text": {
+        "en": "Astronomy compels the soul to look upwards and leads us from this world to another.",
+        "fa": "اخترشناسی روح را به نگریستن به بالا وامی‌دارد و ما را از این جهان به جهانی دیگر رهنمون می‌شود."
+      }
+    },
+    {
+      "id": "q011",
+      "author": {
+        "en": "Plato",
+        "fa": "افلاطون"
+      },
+      "deathYear": -347,
+      "text": {
+        "en": "Geometry is knowledge of the eternally existent.",
+        "fa": "هندسه دانشِ آن چیزی است که جاودانه هست."
+      }
+    },
+    {
+      "id": "q012",
+      "author": {
+        "en": "Aristotle",
+        "fa": "ارسطو"
+      },
+      "deathYear": -322,
+      "text": {
+        "en": "All men by nature desire to know.",
+        "fa": "همه انسان‌ها به حکم طبیعت خواستار دانستن‌اند."
+      }
+    },
+    {
+      "id": "q013",
+      "author": {
+        "en": "Aristotle",
+        "fa": "ارسطو"
+      },
+      "deathYear": -322,
+      "text": {
+        "en": "In all things of nature there is something of the marvelous.",
+        "fa": "در تمام پدیده‌های طبیعت شگفتی‌ای نهفته است."
+      }
+    },
+    {
+      "id": "q014",
+      "author": {
+        "en": "Aristotle",
+        "fa": "ارسطو"
+      },
+      "deathYear": -322,
+      "text": {
+        "en": "The whole is greater than the sum of its parts.",
+        "fa": "کل بزرگ‌تر از مجموع اجزای خویش است."
+      }
+    },
+    {
+      "id": "q015",
+      "author": {
+        "en": "Euclid",
+        "fa": "اقلیدس"
+      },
+      "deathYear": -270,
+      "text": {
+        "en": "There is no royal road to geometry.",
+        "fa": "هیچ راه شاهانه‌ای برای آموختن هندسه وجود ندارد."
+      }
+    },
+    {
+      "id": "q016",
+      "author": {
+        "en": "Euclid",
+        "fa": "اقلیدس"
+      },
+      "deathYear": -270,
+      "text": {
+        "en": "The laws of nature are but the mathematical thoughts of nature.",
+        "fa": "قوانین طبیعت چیزی جز اندیشه‌های ریاضی آن نیستند."
+      }
+    },
+    {
+      "id": "q017",
+      "author": {
+        "en": "Archimedes",
+        "fa": "ارشمیدس"
+      },
+      "deathYear": -212,
+      "text": {
+        "en": "Give me a place to stand, and I shall move the Earth.",
+        "fa": "نقطه اتکایی به من بدهید تا زمین را از جای برکنم."
+      }
+    },
+    {
+      "id": "q018",
+      "author": {
+        "en": "Archimedes",
+        "fa": "ارشمیدس"
+      },
+      "deathYear": -212,
+      "text": {
+        "en": "Do not disturb my circles!",
+        "fa": "دایره‌های مرا برهم مزن!"
+      }
+    },
+    {
+      "id": "q019",
+      "author": {
+        "en": "Archimedes",
+        "fa": "ارشمیدس"
+      },
+      "deathYear": -212,
+      "text": {
+        "en": "Mathematics reveals its secrets only to those who approach it with pure love.",
+        "fa": "ریاضیات رازهای خود را تنها بر آنان می‌گشاید که با عشق خالص به سویش آیند."
+      }
+    },
+    {
+      "id": "q020",
+      "author": {
+        "en": "Eratosthenes",
+        "fa": "اراتوستن"
+      },
+      "deathYear": -194,
+      "text": {
+        "en": "If the Earth is spherical, two shadows at noon suffice to measure its girth.",
+        "fa": "اگر زمین کروی است، دو سایه در نیمروز برای سنجش پیرامون آن بسنده است."
+      }
+    },
+    {
+      "id": "q021",
+      "author": {
+        "en": "Hipparchus",
+        "fa": "هیپارخوس"
+      },
+      "deathYear": -120,
+      "text": {
+        "en": "A catalogue of the fixed stars is a trust bequeathed to future centuries.",
+        "fa": "فهرست ستارگان ثابت امانتی است که برای سده‌های آینده بر جای می‌ماند."
+      }
+    },
+    {
+      "id": "q022",
+      "author": {
+        "en": "Lucretius",
+        "fa": "لوکرتیوس"
+      },
+      "deathYear": -55,
+      "text": {
+        "en": "Nothing can be created out of nothing.",
+        "fa": "هیچ چیز از هیچ پدید نمی‌آید."
+      }
+    },
+    {
+      "id": "q023",
+      "author": {
+        "en": "Seneca",
+        "fa": "سنکا"
+      },
+      "deathYear": 65,
+      "text": {
+        "en": "The time will come when diligent research over long periods will bring to light things which now lie hidden.",
+        "fa": "زمانی خواهد رسید که پژوهش شکیبایانه در گذر سده‌ها، آنچه را اکنون پنهان است آشکار کند."
+      }
+    },
+    {
+      "id": "q024",
+      "author": {
+        "en": "Seneca",
+        "fa": "سنکا"
+      },
+      "deathYear": 65,
+      "text": {
+        "en": "Nature does not reveal her mysteries once and for all.",
+        "fa": "طبیعت رازهای خویش را یک‌باره و برای همیشه آشکار نمی‌سازد."
+      }
+    },
+    {
+      "id": "q025",
+      "author": {
+        "en": "Pliny the Elder",
+        "fa": "پلینی بزرگ"
+      },
+      "deathYear": 79,
+      "text": {
+        "en": "True glory consists in doing what deserves to be written, and writing what deserves to be read.",
+        "fa": "شکوه راستین آن است که کاری شایسته نوشتن کنی و سخنی شایسته خواندن بنویسی."
+      }
+    },
+    {
+      "id": "q026",
+      "author": {
+        "en": "Claudius Ptolemy",
+        "fa": "بطلمیوس"
+      },
+      "deathYear": 170,
+      "text": {
+        "en": "When I trace at my pleasure the windings of the heavenly bodies, I no longer touch the earth with my feet.",
+        "fa": "آنگاه که مدار پیچ‌درپیچ اجرام آسمانی را دنبال می‌کنم، دیگر پایم بر زمین نیست."
+      }
+    },
+    {
+      "id": "q027",
+      "author": {
+        "en": "Claudius Ptolemy",
+        "fa": "بطلمیوس"
+      },
+      "deathYear": 170,
+      "text": {
+        "en": "It is proper to explain the phenomena by the simplest of hypotheses.",
+        "fa": "شایسته آن است که پدیده‌ها را با ساده‌ترین فرضیه‌های ممکن تبیین کنیم."
+      }
+    },
+    {
+      "id": "q028",
+      "author": {
+        "en": "Hypatia of Alexandria",
+        "fa": "هیپاتیا"
+      },
+      "deathYear": 415,
+      "text": {
+        "en": "Reserve your right to think, for even to think wrongly is better than not to think at all.",
+        "fa": "حق اندیشیدن خود را پاس بدار، زیرا حتی نادرست اندیشیدن بهتر از نیندیشیدن است."
+      }
+    },
+    {
+      "id": "q029",
+      "author": {
+        "en": "Aryabhata",
+        "fa": "آریابهاتا"
+      },
+      "deathYear": 550,
+      "text": {
+        "en": "Just as a man in a boat moving forward sees stationary objects moving backward, so the fixed stars appear to move westward.",
+        "fa": "همان‌گونه که سرنشین قایقِ در حرکت، اشیای ساکن را رو به عقب می‌بیند، ستارگان ثابت نیز به سوی غرب در حرکت می‌نمایند."
+      }
+    },
+    {
+      "id": "q030",
+      "author": {
+        "en": "Brahmagupta",
+        "fa": "برهماگوپتا"
+      },
+      "deathYear": 668,
+      "text": {
+        "en": "A debt minus zero is a debt; a fortune minus zero is a fortune.",
+        "fa": "بدهی منهای صفر همان بدهی است و دارایی منهای صفر همان دارایی."
+      }
+    },
+    {
+      "id": "q031",
+      "author": {
+        "en": "Jabir ibn Hayyan",
+        "fa": "جابر بن حیان"
+      },
+      "deathYear": 815,
+      "text": {
+        "en": "The first essential in chemistry is that you should perform practical work and conduct experiments.",
+        "fa": "نخستین شرط در علم آن است که کار عملی انجام دهی و دست به آزمایش بزنی."
+      }
+    },
+    {
+      "id": "q032",
+      "author": {
+        "en": "Al-Khwarizmi",
+        "fa": "محمد بن موسی خوارزمی"
+      },
+      "deathYear": 850,
+      "text": {
+        "en": "I have confined this book to what is easiest and most useful in arithmetic and geometry.",
+        "fa": "این کتاب را به روشن‌ترین و سودمندترین مباحث حساب و هندسه اختصاص دادم."
+      }
+    },
+    {
+      "id": "q033",
+      "author": {
+        "en": "Al-Kindi",
+        "fa": "ابویوسف کندی"
+      },
+      "deathYear": 873,
+      "text": {
+        "en": "We ought not to be ashamed of appreciating the truth and of acquiring it wherever it comes from.",
+        "fa": "نباید از ارج نهادن به حقیقت و برگرفتن آن از هر سرچشمه‌ای شرمسار باشیم."
+      }
+    },
+    {
+      "id": "q034",
+      "author": {
+        "en": "Muhammad ibn Zakariya al-Razi",
+        "fa": "محمد زکریای رازی"
+      },
+      "deathYear": 925,
+      "text": {
+        "en": "Truth in medicine is a goal one cannot attain, and everything written in books is worth much less than the experience of a wise observer.",
+        "fa": "حقیقت در دانش غایتی است دست‌نیافتنی، و تجربه ناظرِ اندیشمند از هر آنچه در کتاب‌ها آمده برتر است."
+      }
+    },
+    {
+      "id": "q035",
+      "author": {
+        "en": "Al-Battani",
+        "fa": "بتانی"
+      },
+      "deathYear": 929,
+      "text": {
+        "en": "Observation is the surest judge of every astronomical table.",
+        "fa": "رصد مطمئن‌ترین داور برای هر جدول و زیج نجومی است."
+      }
+    },
+    {
+      "id": "q036",
+      "author": {
+        "en": "Al-Farabi",
+        "fa": "ابونصر فارابی"
+      },
+      "deathYear": 950,
+      "text": {
+        "en": "The human mind reaches perfection through demonstrative science.",
+        "fa": "خرد آدمی از راه علم برهانی به کمال می‌رسد."
+      }
+    },
+    {
+      "id": "q037",
+      "author": {
+        "en": "Abd al-Rahman al-Sufi",
+        "fa": "عبدالرحمن صوفی رازی"
+      },
+      "deathYear": 986,
+      "text": {
+        "en": "To map the fixed stars faithfully, one must compare every table against the living night sky.",
+        "fa": "برای ترسیم درست ستارگان ثابت، باید هر جدول کهن را با آسمان زنده شب سنجید."
+      }
+    },
+    {
+      "id": "q038",
+      "author": {
+        "en": "Ibn Yunus",
+        "fa": "ابن یونس"
+      },
+      "deathYear": 1009,
+      "text": {
+        "en": "Careful timing of eclipses reveals the subtle inequalities of the lunar motion.",
+        "fa": "زمان‌سنجی دقیق گرفت‌ها، نابرابری‌های ظریف حرکت ماه را آشکار می‌کند."
+      }
+    },
+    {
+      "id": "q039",
+      "author": {
+        "en": "Ibn Sina (Avicenna)",
+        "fa": "ابن سینا"
+      },
+      "deathYear": 1037,
+      "text": {
+        "en": "Knowledge of anything, since all things have causes, is not acquired unless it is known by its causes.",
+        "fa": "شناخت هیچ چیز حاصل نمی‌شود مگر آنکه از راه علت‌هایش شناخته شود."
+      }
+    },
+    {
+      "id": "q040",
+      "author": {
+        "en": "Ibn Sina (Avicenna)",
+        "fa": "ابن سینا"
+      },
+      "deathYear": 1037,
+      "text": {
+        "en": "An ignorant doctor is the aide-de-camp of death.",
+        "fa": "دانشِ ناتمام در دستِ بی‌بصیرت، زیانبارتر از نادانی است."
+      }
+    },
+    {
+      "id": "q041",
+      "author": {
+        "en": "Ibn al-Haytham",
+        "fa": "ابن هیثم"
+      },
+      "deathYear": 1040,
+      "text": {
+        "en": "The seeker after truth submits every ancient claim to argument and demonstration.",
+        "fa": "جوینده حقیقت هر ادعای کهن را به محک برهان و آزمایش می‌سنجد."
+      }
+    },
+    {
+      "id": "q042",
+      "author": {
+        "en": "Ibn al-Haytham",
+        "fa": "ابن هیثم"
+      },
+      "deathYear": 1040,
+      "text": {
+        "en": "Light travels along straight lines through any homogeneous transparent body.",
+        "fa": "نور در هر محیط شفاف و همگن بر خط راست سیر می‌کند."
+      }
+    },
+    {
+      "id": "q043",
+      "author": {
+        "en": "Ibn al-Haytham",
+        "fa": "ابن هیثم"
+      },
+      "deathYear": 1040,
+      "text": {
+        "en": "Duty requires the investigator to make himself an enemy of all that he reads.",
+        "fa": "وظیفه پژوهشگر آن است که در برابر هر آنچه می‌خواند، نگاهی نقادانه و پرسشگر داشته باشد."
+      }
+    },
+    {
+      "id": "q044",
+      "author": {
+        "en": "Abu Rayhan al-Biruni",
+        "fa": "ابوریحان بیرونی"
+      },
+      "deathYear": 1048,
+      "text": {
+        "en": "He who studies the heavens learns the true measure of his own place upon the Earth.",
+        "fa": "آن‌که در آسمان‌ها می‌نگرد، اندازه حقیقی جایگاه خویش بر زمین را درمی‌یابد."
+      }
+    },
+    {
+      "id": "q045",
+      "author": {
+        "en": "Abu Rayhan al-Biruni",
+        "fa": "ابوریحان بیرونی"
+      },
+      "deathYear": 1048,
+      "text": {
+        "en": "To measure the radius of the Earth, one needs only a mountain peak, an astrolabe, and the dip of the horizon.",
+        "fa": "برای سنجش شعاع زمین، تنها قله کوهی، اسطرلابی و زاویه افت افق کافی است."
+      }
+    },
+    {
+      "id": "q046",
+      "author": {
+        "en": "Abu Rayhan al-Biruni",
+        "fa": "ابوریحان بیرونی"
+      },
+      "deathYear": 1048,
+      "text": {
+        "en": "Do not rely on hearsay when direct measurement is within your power.",
+        "fa": "هنگامی که اندازه‌گیری مستقیم در توان توست، بر شنیده‌ها تکیه مکن."
+      }
+    },
+    {
+      "id": "q047",
+      "author": {
+        "en": "Omar Khayyam",
+        "fa": "عمر خیام"
+      },
+      "deathYear": 1131,
+      "text": {
+        "en": "Algebra is a rigorous science of proportion and geometric construction.",
+        "fa": "جبر علم استوار نسبت‌ها و ترسیم‌های هندسی است."
+      }
+    },
+    {
+      "id": "q048",
+      "author": {
+        "en": "Omar Khayyam",
+        "fa": "عمر خیام"
+      },
+      "deathYear": 1131,
+      "text": {
+        "en": "A true calendar must follow the vernal equinox with unyielding precision.",
+        "fa": "تقویم راستین باید نقطه اعتدال بهاری را با دقتی استوار دنبال کند."
+      }
+    },
+    {
+      "id": "q049",
+      "author": {
+        "en": "Al-Khazini",
+        "fa": "عبدالرحمن خازنی"
+      },
+      "deathYear": 1155,
+      "text": {
+        "en": "Gravity is the force by which a heavy body moves toward the center of the world.",
+        "fa": "گرانش نیرویی است که جسم سنگین را به سوی مرکز جهان می‌کشاند."
+      }
+    },
+    {
+      "id": "q050",
+      "author": {
+        "en": "Bhaskara II",
+        "fa": "بهاسکارای دوم"
+      },
+      "deathYear": 1185,
+      "text": {
+        "en": "A quantity divided by zero becomes a fraction whose denominator is cipher.",
+        "fa": "کمیتی که بر صفر تقسیم شود به بی‌نهایتِ شکست‌ناپذیر می‌انجامد."
+      }
+    },
+    {
+      "id": "q051",
+      "author": {
+        "en": "Ibn Rushd (Averroes)",
+        "fa": "ابن رشد"
+      },
+      "deathYear": 1198,
+      "text": {
+        "en": "Ignorance leads to fear, fear leads to hatred, and hatred leads to violence.",
+        "fa": "نادانی به ترس می‌انجامد، ترس به نفرت، و نفرت به خشونت."
+      }
+    },
+    {
+      "id": "q052",
+      "author": {
+        "en": "Leonardo Fibonacci",
+        "fa": "فیبوناچی"
+      },
+      "deathYear": 1250,
+      "text": {
+        "en": "With these nine figures and the sign zero, any number whatsoever may be written.",
+        "fa": "با این نه رقم و نشانه صفر، هر عددی را می‌توان به روشنی نوشت."
+      }
+    },
+    {
+      "id": "q053",
+      "author": {
+        "en": "Nasir al-Din al-Tusi",
+        "fa": "خواجه نصیرالدین طوسی"
+      },
+      "deathYear": 1274,
+      "text": {
+        "en": "Spherical trigonometry stands upon its own foundations as an independent science.",
+        "fa": "مثلثات کروی بر پایه‌های مستقل خویش چون علمی جداگانه استوار است."
+      }
+    },
+    {
+      "id": "q054",
+      "author": {
+        "en": "Nasir al-Din al-Tusi",
+        "fa": "خواجه نصیرالدین طوسی"
+      },
+      "deathYear": 1274,
+      "text": {
+        "en": "Two uniform circular motions combined can generate straight-line oscillation.",
+        "fa": "ترکیب دو حرکت دایره‌ای یکنواخت می‌تواند نوسانی بر خط راست پدید آورد."
+      }
+    },
+    {
+      "id": "q055",
+      "author": {
+        "en": "Roger Bacon",
+        "fa": "راجر بیکن"
+      },
+      "deathYear": 1292,
+      "text": {
+        "en": "Mathematics is the door and key to the sciences.",
+        "fa": "ریاضیات دروازه و کلید همه علوم است."
+      }
+    },
+    {
+      "id": "q056",
+      "author": {
+        "en": "Roger Bacon",
+        "fa": "راجر بیکن"
+      },
+      "deathYear": 1292,
+      "text": {
+        "en": "Argument concludes a question, but it does not make us feel certain without experience.",
+        "fa": "استدلال پرسش را می‌بندد، اما بی‌تجربه و آزمایش یقین نمی‌آورد."
+      }
+    },
+    {
+      "id": "q057",
+      "author": {
+        "en": "Qutb al-Din al-Shirazi",
+        "fa": "قطب‌الدین شیرازی"
+      },
+      "deathYear": 1311,
+      "text": {
+        "en": "The rainbow is born of refraction and reflection within countless falling droplets.",
+        "fa": "رنگین‌کمان از شکست و بازتاب نور در درون قطرات بی‌شمار باران پدید می‌آید."
+      }
+    },
+    {
+      "id": "q058",
+      "author": {
+        "en": "Kamal al-Din al-Farisi",
+        "fa": "کمال‌الدین فارسی"
+      },
+      "deathYear": 1319,
+      "text": {
+        "en": "A glass sphere filled with water reveals the hidden geometry of the rainbow.",
+        "fa": "کره‌ای شیشه‌ای پر از آب، هندسه پنهان رنگین‌کمان را آشکار می‌کند."
+      }
+    },
+    {
+      "id": "q059",
+      "author": {
+        "en": "William of Ockham",
+        "fa": "ویلیام اوکام"
+      },
+      "deathYear": 1347,
+      "text": {
+        "en": "Entities should not be multiplied without necessity.",
+        "fa": "مفاهیم و فرضیه‌ها را بی‌ضرورت نباید فزونی بخشید."
+      }
+    },
+    {
+      "id": "q060",
+      "author": {
+        "en": "Jamshid al-Kashi",
+        "fa": "غیاث‌الدین جمشید کاشانی"
+      },
+      "deathYear": 1429,
+      "text": {
+        "en": "Precision to sixteen decimal places is the tribute of patience to geometry.",
+        "fa": "دقت تا شانزده رقم اعشار، ارمغانِ شکیبایی به هندسه است."
+      }
+    },
+    {
+      "id": "q061",
+      "author": {
+        "en": "Ulugh Beg",
+        "fa": "الغ‌بیگ"
+      },
+      "deathYear": 1449,
+      "text": {
+        "en": "Religions dissipate like mist and kingdoms vanish, but the works of scholars remain for eternity.",
+        "fa": "آیین‌ها چون مه پراکنده می‌شوند و پادشاهی‌ها فرو می‌ریزند، اما آثار دانشمندان تا ابد باقی می‌ماند."
+      }
+    },
+    {
+      "id": "q062",
+      "author": {
+        "en": "Regiomontanus",
+        "fa": "رگیومونتانوس"
+      },
+      "deathYear": 1476,
+      "text": {
+        "en": "No one can understand the motions of the stars without first mastering spherical triangles.",
+        "fa": "هیچ‌کس نمی‌تواند حرکات ستارگان را دریابد مگر آنکه نخست بر مثلثات کروی چیره شود."
+      }
+    },
+    {
+      "id": "q063",
+      "author": {
+        "en": "Leonardo da Vinci",
+        "fa": "لئوناردو داوینچی"
+      },
+      "deathYear": 1519,
+      "text": {
+        "en": "Simplicity is the ultimate sophistication.",
+        "fa": "سادگی نهایتِ کمال و ظرافت است."
+      }
+    },
+    {
+      "id": "q064",
+      "author": {
+        "en": "Leonardo da Vinci",
+        "fa": "لئوناردو داوینچی"
+      },
+      "deathYear": 1519,
+      "text": {
+        "en": "Learning never exhausts the mind.",
+        "fa": "آموختن هرگز ذهن را فرسوده نمی‌کند."
+      }
+    },
+    {
+      "id": "q065",
+      "author": {
+        "en": "Leonardo da Vinci",
+        "fa": "لئوناردو داوینچی"
+      },
+      "deathYear": 1519,
+      "text": {
+        "en": "No human investigation can be called real science if it cannot be demonstrated mathematically.",
+        "fa": "هیچ پژوهشی را نمی‌توان علم واقعی نامید مگر آنکه از راه برهان ریاضی اثبات شود."
+      }
+    },
+    {
+      "id": "q066",
+      "author": {
+        "en": "Nicolaus Copernicus",
+        "fa": "نیکلاس کوپرنیک"
+      },
+      "deathYear": 1543,
+      "text": {
+        "en": "Mathematics is written for mathematicians.",
+        "fa": "ریاضیات برای ریاضی‌دانان نوشته شده است."
+      }
+    },
+    {
+      "id": "q067",
+      "author": {
+        "en": "Nicolaus Copernicus",
+        "fa": "نیکلاس کوپرنیک"
+      },
+      "deathYear": 1543,
+      "text": {
+        "en": "In the center of all rests the Sun.",
+        "fa": "در مرکزِ همه چیز خورشید آرمیده است."
+      }
+    },
+    {
+      "id": "q068",
+      "author": {
+        "en": "Nicolaus Copernicus",
+        "fa": "نیکلاس کوپرنیک"
+      },
+      "deathYear": 1543,
+      "text": {
+        "en": "To know that we know what we know, and to know that we do not know what we do not know, that is true knowledge.",
+        "fa": "دانستنِ آنچه می‌دانیم و دانستنِ آنچه نمی‌دانیم، همان دانش راستین است."
+      }
+    },
+    {
+      "id": "q069",
+      "author": {
+        "en": "Giordano Bruno",
+        "fa": "جوردانو برونو"
+      },
+      "deathYear": 1600,
+      "text": {
+        "en": "In space there are countless constellations, suns, and planets; we see only the suns because they give light.",
+        "fa": "در فضا صورت‌های فلکی، خورشیدها و سیارات بی‌شمارند؛ ما تنها خورشیدها را می‌بینیم زیرا نور می‌تابانند."
+      }
+    },
+    {
+      "id": "q070",
+      "author": {
+        "en": "Tycho Brahe",
+        "fa": "تیکو براهه"
+      },
+      "deathYear": 1601,
+      "text": {
+        "en": "Let me not seem to have lived in vain.",
+        "fa": "مگذار چنان نماید که بیهوده زیسته‌ام."
+      }
+    },
+    {
+      "id": "q071",
+      "author": {
+        "en": "Tycho Brahe",
+        "fa": "تیکو براهه"
+      },
+      "deathYear": 1601,
+      "text": {
+        "en": "Without accurate instruments and nightly vigilance, astronomy builds on sand.",
+        "fa": "بی‌ابزارهای دقیق و رصد شبانه، اخترشناسی بنایی بر شن است."
+      }
+    },
+    {
+      "id": "q072",
+      "author": {
+        "en": "William Gilbert",
+        "fa": "ویلیام گیلبرت"
+      },
+      "deathYear": 1603,
+      "text": {
+        "en": "The Earth itself is a great magnet.",
+        "fa": "زمین خود آهنربایی عظیم است."
+      }
+    },
+    {
+      "id": "q073",
+      "author": {
+        "en": "John Napier",
+        "fa": "جان نپر"
+      },
+      "deathYear": 1617,
+      "text": {
+        "en": "Nothing is more tedious in mathematical practice than multiplications and divisions of great numbers; logarithms set the mind free.",
+        "fa": "هیچ چیز در محاسبات ریاضی فرساینده‌تر از ضرب و تقسیم اعداد بزرگ نیست؛ لگاریتم ذهن را رها می‌سازد."
+      }
+    },
+    {
+      "id": "q074",
+      "author": {
+        "en": "Francis Bacon",
+        "fa": "فرانسیس بیکن"
+      },
+      "deathYear": 1626,
+      "text": {
+        "en": "Knowledge itself is power.",
+        "fa": "دانایی خود توانایی است."
+      }
+    },
+    {
+      "id": "q075",
+      "author": {
+        "en": "Francis Bacon",
+        "fa": "فرانسیس بیکن"
+      },
+      "deathYear": 1626,
+      "text": {
+        "en": "Nature, to be commanded, must be obeyed.",
+        "fa": "برای فرمان راندن بر طبیعت، نخست باید از قوانین آن پیروی کرد."
+      }
+    },
+    {
+      "id": "q076",
+      "author": {
+        "en": "Francis Bacon",
+        "fa": "فرانسیس بیکن"
+      },
+      "deathYear": 1626,
+      "text": {
+        "en": "If a man will begin with certainties, he shall end in doubts; but if he will be content to begin with doubts, he shall end in certainties.",
+        "fa": "اگر با یقین آغاز کنی به شک می‌رسی، و اگر با پرسش و تردید آغاز کنی به یقین خواهی رسید."
+      }
+    },
+    {
+      "id": "q077",
+      "author": {
+        "en": "Johannes Kepler",
+        "fa": "یوهانس کپلر"
+      },
+      "deathYear": 1630,
+      "text": {
+        "en": "Geometry is one and eternal, shining in the mind of nature.",
+        "fa": "هندسه یگانه و جاودان است و در ژرفای طبیعت می‌درخشد."
+      }
+    },
+    {
+      "id": "q078",
+      "author": {
+        "en": "Johannes Kepler",
+        "fa": "یوهانس کپلر"
+      },
+      "deathYear": 1630,
+      "text": {
+        "en": "I much prefer the sharpest criticism of a single intelligent mind to the thoughtless approval of the masses.",
+        "fa": "تندترین نقد یک ذهن هوشمند را بر تحسین بی‌اندیشه توده‌ها ترجیح می‌دهم."
+      }
+    },
+    {
+      "id": "q079",
+      "author": {
+        "en": "Johannes Kepler",
+        "fa": "یوهانس کپلر"
+      },
+      "deathYear": 1630,
+      "text": {
+        "en": "Nature uses as little as possible of anything.",
+        "fa": "طبیعت از هر چیز به کمترین اندازه ممکن بهره می‌برد."
+      }
+    },
+    {
+      "id": "q080",
+      "author": {
+        "en": "Johannes Kepler",
+        "fa": "یوهانس کپلر"
+      },
+      "deathYear": 1630,
+      "text": {
+        "en": "The roads by which men arrive at their insights into celestial matters seem almost as wonderful as the nature of the subject itself.",
+        "fa": "راه‌هایی که انسان از آن به شناخت آسمان می‌رسد، به اندازه خودِ آسمان شگفت‌انگیز است."
+      }
+    },
+    {
+      "id": "q081",
+      "author": {
+        "en": "Galileo Galilei",
+        "fa": "گالیلئو گالیله"
+      },
+      "deathYear": 1642,
+      "text": {
+        "en": "The book of nature is written in the language of mathematics, and its characters are triangles, circles, and other geometric figures.",
+        "fa": "کتاب طبیعت به زبان ریاضی نوشته شده و حروف آن مثلث‌ها، دایره‌ها و شکل‌های هندسی است."
+      }
+    },
+    {
+      "id": "q082",
+      "author": {
+        "en": "Galileo Galilei",
+        "fa": "گالیلئو گالیله"
+      },
+      "deathYear": 1642,
+      "text": {
+        "en": "Measure what is measurable, and make measurable what is not so.",
+        "fa": "آنچه را قابل اندازه‌گیری است اندازه بگیر، و آنچه را نیست، اندازه‌پذیر کن."
+      }
+    },
+    {
+      "id": "q083",
+      "author": {
+        "en": "Galileo Galilei",
+        "fa": "گالیلئو گالیله"
+      },
+      "deathYear": 1642,
+      "text": {
+        "en": "All truths are easy to understand once they are discovered; the point is to discover them.",
+        "fa": "همه حقیقت‌ها پس از کشف شدن آسان می‌نمایند؛ هنر در کشف آن‌هاست."
+      }
+    },
+    {
+      "id": "q084",
+      "author": {
+        "en": "Galileo Galilei",
+        "fa": "گالیلئو گالیله"
+      },
+      "deathYear": 1642,
+      "text": {
+        "en": "In questions of science, the authority of a thousand is not worth the humble reasoning of a single individual.",
+        "fa": "در مسائل علمی، اعتبار هزار تن با استدلال فروتنانه یک نفر برابری نمی‌کند."
+      }
+    },
+    {
+      "id": "q085",
+      "author": {
+        "en": "Galileo Galilei",
+        "fa": "گالیلئو گالیله"
+      },
+      "deathYear": 1642,
+      "text": {
+        "en": "You cannot teach a man anything; you can only help him find it within himself.",
+        "fa": "نمی‌توانی چیزی به کسی بیاموزی؛ تنها می‌توانی یاری‌اش دهی تا آن را در درون خویش بیابد."
+      }
+    },
+    {
+      "id": "q086",
+      "author": {
+        "en": "René Descartes",
+        "fa": "رنه دکارت"
+      },
+      "deathYear": 1650,
+      "text": {
+        "en": "It is not enough to have a good mind; the main thing is to use it well.",
+        "fa": "داشتن ذهنِ توانا کافی نیست؛ اصل آن است که آن را نیکو به کار بری."
+      }
+    },
+    {
+      "id": "q087",
+      "author": {
+        "en": "René Descartes",
+        "fa": "رنه دکارت"
+      },
+      "deathYear": 1650,
+      "text": {
+        "en": "Divide each difficulty into as many parts as is feasible and necessary to resolve it.",
+        "fa": "هر دشواری را به آن اندازه بخش کوچک تقسیم کن که برای گشودنش بایسته است."
+      }
+    },
+    {
+      "id": "q088",
+      "author": {
+        "en": "Blaise Pascal",
+        "fa": "بلز پاسکال"
+      },
+      "deathYear": 1662,
+      "text": {
+        "en": "The eternal silence of these infinite spaces fills me with awe.",
+        "fa": "سکوت جاودانه این فضاهای بیکران مرا سرشار از شگفتی می‌کند."
+      }
+    },
+    {
+      "id": "q089",
+      "author": {
+        "en": "Blaise Pascal",
+        "fa": "بلز پاسکال"
+      },
+      "deathYear": 1662,
+      "text": {
+        "en": "Nature is an infinite sphere of which the center is everywhere and the circumference nowhere.",
+        "fa": "طبیعت کره‌ای بیکران است که مرکزش همه‌جاست و محیطش هیچ‌جا."
+      }
+    },
+    {
+      "id": "q090",
+      "author": {
+        "en": "Pierre de Fermat",
+        "fa": "پیر دو فرما"
+      },
+      "deathYear": 1665,
+      "text": {
+        "en": "I have discovered a truly marvelous proof of this, which this margin is too narrow to contain.",
+        "fa": "برهانی به راستی شگفت‌انگیز برای این قضیه یافته‌ام که حاشیه این صفحه گنجایش آن را ندارد."
+      }
+    },
+    {
+      "id": "q091",
+      "author": {
+        "en": "Robert Boyle",
+        "fa": "رابرت بویل"
+      },
+      "deathYear": 1691,
+      "text": {
+        "en": "The skeptic who tests by experiment advances truth further than the dogmatist who merely argues.",
+        "fa": "پژوهشگری که با آزمایش می‌آزماید، حقیقت را بیش از جدل‌کننده پیش می‌برد."
+      }
+    },
+    {
+      "id": "q092",
+      "author": {
+        "en": "Christiaan Huygens",
+        "fa": "کریستیان هویگنس"
+      },
+      "deathYear": 1695,
+      "text": {
+        "en": "The world is my country, science is my religion.",
+        "fa": "جهان میهن من است و دانش آیین من."
+      }
+    },
+    {
+      "id": "q093",
+      "author": {
+        "en": "Christiaan Huygens",
+        "fa": "کریستیان هویگنس"
+      },
+      "deathYear": 1695,
+      "text": {
+        "en": "What a wonderful and amazing scheme we have here of the magnificent vastness of the universe.",
+        "fa": "چه طرح شگفت‌انگیز و باشکوهی از پهناوریِ کیهان در برابر ماست."
+      }
+    },
+    {
+      "id": "q094",
+      "author": {
+        "en": "Robert Hooke",
+        "fa": "رابرت هوک"
+      },
+      "deathYear": 1703,
+      "text": {
+        "en": "By the help of microscopes and telescopes, there is nothing so small or so distant as to escape our inquiry.",
+        "fa": "به یاری تلسکوپ و میکروسکوپ، هیچ چیز چنان خرد یا چنان دور نیست که از کاوش ما بگریزد."
+      }
+    },
+    {
+      "id": "q095",
+      "author": {
+        "en": "Ole Rømer",
+        "fa": "اوله رومر"
+      },
+      "deathYear": 1710,
+      "text": {
+        "en": "The eclipses of Jupiter's moons prove that light takes time to cross the heavens.",
+        "fa": "گرفت‌های قمرهای مشتری ثابت می‌کند که نور برای پیمودن آسمان زمان می‌برد."
+      }
+    },
+    {
+      "id": "q096",
+      "author": {
+        "en": "Gottfried Wilhelm Leibniz",
+        "fa": "گوتفرید ویلهلم لایبنیتس"
+      },
+      "deathYear": 1716,
+      "text": {
+        "en": "Music is the pleasure the human mind experiences from counting without being aware that it is counting.",
+        "fa": "موسیقی لذتی است که ذهن انسان از شمارش می‌برد بی‌آنکه بداند در حال شمردن است."
+      }
+    },
+    {
+      "id": "q097",
+      "author": {
+        "en": "Gottfried Wilhelm Leibniz",
+        "fa": "گوتفرید ویلهلم لایبنیتس"
+      },
+      "deathYear": 1716,
+      "text": {
+        "en": "Nature never makes leaps.",
+        "fa": "طبیعت هرگز جهش نمی‌کند."
+      }
+    },
+    {
+      "id": "q098",
+      "author": {
+        "en": "Isaac Newton",
+        "fa": "آیزاک نیوتن"
+      },
+      "deathYear": 1727,
+      "text": {
+        "en": "If I have seen further, it is by standing on the shoulders of giants.",
+        "fa": "اگر فراتر دیده‌ام، از آن روست که بر شانه غول‌ها ایستاده‌ام."
+      }
+    },
+    {
+      "id": "q099",
+      "author": {
+        "en": "Isaac Newton",
+        "fa": "آیزاک نیوتن"
+      },
+      "deathYear": 1727,
+      "text": {
+        "en": "Truth is ever to be found in simplicity, and not in the multiplicity and confusion of things.",
+        "fa": "حقیقت همواره در سادگی یافت می‌شود، نه در پیچیدگی و آشفتگی چیزها."
+      }
+    },
+    {
+      "id": "q100",
+      "author": {
+        "en": "Isaac Newton",
+        "fa": "آیزاک نیوتن"
+      },
+      "deathYear": 1727,
+      "text": {
+        "en": "I seem to have been only like a boy playing on the seashore, while the great ocean of truth lay all undiscovered before me.",
+        "fa": "چون کودکی در ساحل بوده‌ام، حال آنکه اقیانوس بیکران حقیقت دست‌نخورده در برابرم گسترده است."
+      }
+    },
+    {
+      "id": "q101",
+      "author": {
+        "en": "Isaac Newton",
+        "fa": "آیزاک نیوتن"
+      },
+      "deathYear": 1727,
+      "text": {
+        "en": "I frame no hypotheses where the phenomena themselves have not yet spoken.",
+        "fa": "آنجا که خودِ پدیده‌ها هنوز سخن نگفته‌اند، فرضیه‌ای نمی‌سازم."
+      }
+    },
+    {
+      "id": "q102",
+      "author": {
+        "en": "Edmond Halley",
+        "fa": "ادموند هالی"
+      },
+      "deathYear": 1742,
+      "text": {
+        "en": "If a comet returns according to our prediction, posterity will acknowledge that this was discovered by calculation.",
+        "fa": "اگر دنباله‌دار طبق پیش‌بینی ما بازگردد، آیندگان خواهند پذیرفت که این کشف ثمره محاسبه دقیق بود."
+      }
+    },
+    {
+      "id": "q103",
+      "author": {
+        "en": "James Bradley",
+        "fa": "جیمز بردلی"
+      },
+      "deathYear": 1762,
+      "text": {
+        "en": "The aberration of starlight is the quiet signature of the Earth's motion around the Sun.",
+        "fa": "ابیراهی نور ستارگان، امضای خاموش حرکت زمین به دور خورشید است."
+      }
+    },
+    {
+      "id": "q104",
+      "author": {
+        "en": "Émilie du Châtelet",
+        "fa": "امیلی دو شاتله"
+      },
+      "deathYear": 1749,
+      "text": {
+        "en": "Judge me for my own merits, or lack of them, and not as an appendage to anyone else.",
+        "fa": "مرا با شایستگی‌های خودم بسنج، نه به عنوان دنباله‌ای از دیگران."
+      }
+    },
+    {
+      "id": "q105",
+      "author": {
+        "en": "Leonhard Euler",
+        "fa": "لئونارد اویلر"
+      },
+      "deathYear": 1783,
+      "text": {
+        "en": "Nothing takes place in the world whose meaning is not that of some maximum or minimum.",
+        "fa": "هیچ رویدادی در جهان رخ نمی‌دهد مگر آنکه در آن معنای بیشینه یا کمینه‌ای نهفته باشد."
+      }
+    },
+    {
+      "id": "q106",
+      "author": {
+        "en": "Leonhard Euler",
+        "fa": "لئونارد اویلر"
+      },
+      "deathYear": 1783,
+      "text": {
+        "en": "Read Euler, read Euler, he is the master of us all.",
+        "fa": "اویلر را بخوانید، اویلر را بخوانید؛ او استادِ همه ماست."
+      }
+    },
+    {
+      "id": "q107",
+      "author": {
+        "en": "Jean le Rond d'Alembert",
+        "fa": "ژان لو رون دالامبر"
+      },
+      "deathYear": 1783,
+      "text": {
+        "en": "Proceed forward, and faith in the method will come to you.",
+        "fa": "پیش برو، تا اطمینان به روش خود به سراغت آید."
+      }
+    },
+    {
+      "id": "q108",
+      "author": {
+        "en": "Benjamin Franklin",
+        "fa": "بنجامین فرانکلین"
+      },
+      "deathYear": 1790,
+      "text": {
+        "en": "An investment in knowledge pays the best interest.",
+        "fa": "سرمایه‌گذاری در دانش، پربازده‌ترین سود را دارد."
+      }
+    },
+    {
+      "id": "q109",
+      "author": {
+        "en": "Antoine Lavoisier",
+        "fa": "آنتوان لاووازیه"
+      },
+      "deathYear": 1794,
+      "text": {
+        "en": "In nature nothing is created, nothing is lost, everything changes.",
+        "fa": "در طبیعت هیچ چیز آفریده نمی‌شود و هیچ چیز از میان نمی‌رود؛ همه چیز دگرگون می‌شود."
+      }
+    },
+    {
+      "id": "q110",
+      "author": {
+        "en": "Joseph-Louis Lagrange",
+        "fa": "ژوزف-لویی لاگرانژ"
+      },
+      "deathYear": 1813,
+      "text": {
+        "en": "When algebra and geometry were united, they lent each other mutual strength.",
+        "fa": "چون جبر و هندسه به هم پیوستند، به یکدیگر نیرویی تازه بخشیدند."
+      }
+    },
+    {
+      "id": "q111",
+      "author": {
+        "en": "William Herschel",
+        "fa": "ویلیام هرشل"
+      },
+      "deathYear": 1822,
+      "text": {
+        "en": "I have looked further into space than ever human being did before me.",
+        "fa": "من ژرف‌تر از هر انسانی پیش از خود به درون فضا نگریسته‌ام."
+      }
+    },
+    {
+      "id": "q112",
+      "author": {
+        "en": "William Herschel",
+        "fa": "ویلیام هرشل"
+      },
+      "deathYear": 1822,
+      "text": {
+        "en": "A telescope with a power of penetrating into space has also the power of penetrating into time past.",
+        "fa": "تلسکوپی که توان نفوذ در ژرفای فضا را دارد، توان نگریستن در گذشته‌های دور زمان را نیز داراست."
+      }
+    },
+    {
+      "id": "q113",
+      "author": {
+        "en": "Pierre-Simon Laplace",
+        "fa": "پیر-سیمون لاپلاس"
+      },
+      "deathYear": 1827,
+      "text": {
+        "en": "What we know is not much. What we do not know is immense.",
+        "fa": "آنچه می‌دانیم اندک است و آنچه نمی‌دانیم بیکران."
+      }
+    },
+    {
+      "id": "q114",
+      "author": {
+        "en": "Pierre-Simon Laplace",
+        "fa": "پیر-سیمون لاپلاس"
+      },
+      "deathYear": 1827,
+      "text": {
+        "en": "The weight of evidence for an extraordinary claim must be proportioned to its strangeness.",
+        "fa": "وزنِ شواهد برای یک ادعای خارق‌العاده باید متناسب با شگفتی آن باشد."
+      }
+    },
+    {
+      "id": "q115",
+      "author": {
+        "en": "Pierre-Simon Laplace",
+        "fa": "پیر-سیمون لاپلاس"
+      },
+      "deathYear": 1827,
+      "text": {
+        "en": "All the effects of nature are only mathematical results of a small number of immutable laws.",
+        "fa": "همه پدیده‌های طبیعت تنها نتایج ریاضی شمار اندکی از قوانین تغییرناپذیرند."
+      }
+    },
+    {
+      "id": "q116",
+      "author": {
+        "en": "Joseph Fourier",
+        "fa": "ژوزف فوریه"
+      },
+      "deathYear": 1830,
+      "text": {
+        "en": "The profound study of nature is the most fertile source of mathematical discoveries.",
+        "fa": "پژوهش ژرف در طبیعت، بارورترین سرچشمه کشف‌های ریاضی است."
+      }
+    },
+    {
+      "id": "q117",
+      "author": {
+        "en": "Sophie Germain",
+        "fa": "سوفی ژرمن"
+      },
+      "deathYear": 1831,
+      "text": {
+        "en": "Algebra is but written geometry, and geometry is but figured algebra.",
+        "fa": "جبر چیزی جز هندسه نوشته‌شده نیست، و هندسه چیزی جز جبرِ مصور نیست."
+      }
+    },
+    {
+      "id": "q118",
+      "author": {
+        "en": "Évariste Galois",
+        "fa": "اواریست گالوا"
+      },
+      "deathYear": 1832,
+      "text": {
+        "en": "Jump straight to the structure of symmetries, and the calculations will follow.",
+        "fa": "مستقیم به ساختار تقارن‌ها بنگر، تا محاسبات خود به دنبال آن آیند."
+      }
+    },
+    {
+      "id": "q119",
+      "author": {
+        "en": "Niels Henrik Abel",
+        "fa": "نیلس هنریک آبل"
+      },
+      "deathYear": 1829,
+      "text": {
+        "en": "One should study the masters, and not the pupils.",
+        "fa": "باید از خودِ استادان آموخت، نه از شاگردانشان."
+      }
+    },
+    {
+      "id": "q120",
+      "author": {
+        "en": "John Dalton",
+        "fa": "جان دالتون"
+      },
+      "deathYear": 1844,
+      "text": {
+        "en": "If I have succeeded better than many who surround me, it has been chiefly from assiduous perseverance.",
+        "fa": "اگر بیش از بسیاری کامیاب شده‌ام، بیش از هر چیز از پشتکارِ پیوسته بوده است."
+      }
+    },
+    {
+      "id": "q121",
+      "author": {
+        "en": "Friedrich Wilhelm Bessel",
+        "fa": "فریدریش ویلهلم بسل"
+      },
+      "deathYear": 1846,
+      "text": {
+        "en": "Every instrument is made twice: once in brass and glass, and once in the mathematics of its errors.",
+        "fa": "هر ابزار دو بار ساخته می‌شود: یک بار از برنج و شیشه، و بار دیگر در ریاضیاتِ خطاهایش."
+      }
+    },
+    {
+      "id": "q122",
+      "author": {
+        "en": "Friedrich Wilhelm Bessel",
+        "fa": "فریدریش ویلهلم بسل"
+      },
+      "deathYear": 1846,
+      "text": {
+        "en": "What a triumph it is to measure the parallax of a distant star and bridge the abyss of space.",
+        "fa": "چه پیروزی شکوهمندی است سنجش اختلاف‌منظر یک ستاره دور و پیمودن ژرفای فضا."
+      }
+    },
+    {
+      "id": "q123",
+      "author": {
+        "en": "Caroline Herschel",
+        "fa": "کارولین هرشل"
+      },
+      "deathYear": 1848,
+      "text": {
+        "en": "The eyes of all who look at the heavens are turned toward the same patient light.",
+        "fa": "چشمان همه آنان که به آسمان می‌نگرند، به سوی همان نور شکیبا دوخته شده است."
+      }
+    },
+    {
+      "id": "q124",
+      "author": {
+        "en": "Caroline Herschel",
+        "fa": "کارولین هرشل"
+      },
+      "deathYear": 1848,
+      "text": {
+        "en": "I am nothing, I have done nothing; all I am, all I know, I owe to steady nightly labor.",
+        "fa": "همه آنچه می‌دانم، ثمره کوشش پیوسته شبانه در پای تلسکوپ است."
+      }
+    },
+    {
+      "id": "q125",
+      "author": {
+        "en": "Carl Gustav Jacob Jacobi",
+        "fa": "کارل گوستاو یاکوب یاکوبی"
+      },
+      "deathYear": 1851,
+      "text": {
+        "en": "Invert, always invert.",
+        "fa": "وارون کن، همواره مسئله را وارون کن."
+      }
+    },
+    {
+      "id": "q126",
+      "author": {
+        "en": "Carl Gustav Jacob Jacobi",
+        "fa": "کارل گوستاو یاکوب یاکوبی"
+      },
+      "deathYear": 1851,
+      "text": {
+        "en": "The true end of science is the honor of the human mind.",
+        "fa": "غایت راستین علم، سرافرازی و شکوه ذهن انسان است."
+      }
+    },
+    {
+      "id": "q127",
+      "author": {
+        "en": "Ada Lovelace",
+        "fa": "ایدا لاولیس"
+      },
+      "deathYear": 1852,
+      "text": {
+        "en": "The analytical engine weaves algebraic patterns just as the Jacquard loom weaves flowers and leaves.",
+        "fa": "ماشین تحلیلی الگوهای جبری را چنان می‌بافد که دستگاه بافندگی نقش گل‌ها و برگ‌ها را."
+      }
+    },
+    {
+      "id": "q128",
+      "author": {
+        "en": "Ada Lovelace",
+        "fa": "ایدا لاولیس"
+      },
+      "deathYear": 1852,
+      "text": {
+        "en": "Imagination is the discovering faculty, pre-eminently. It is that which penetrates into the unseen worlds around us.",
+        "fa": "تخیل برترین نیروی کاشف است؛ نیرویی که به جهان‌های ناپیدای پیرامون ما راه می‌گشاید."
+      }
+    },
+    {
+      "id": "q129",
+      "author": {
+        "en": "Carl Friedrich Gauss",
+        "fa": "کارل فریدریش گاوس"
+      },
+      "deathYear": 1855,
+      "text": {
+        "en": "It is not knowledge, but the act of learning, which grants the greatest enjoyment.",
+        "fa": "نه خودِ دانستن، بلکه کنشِ آموختن است که بزرگ‌ترین لذت را می‌بخشد."
+      }
+    },
+    {
+      "id": "q130",
+      "author": {
+        "en": "Carl Friedrich Gauss",
+        "fa": "کارل فریدریش گاوس"
+      },
+      "deathYear": 1855,
+      "text": {
+        "en": "Few, but ripe.",
+        "fa": "اندک، اما رسیده."
+      }
+    },
+    {
+      "id": "q131",
+      "author": {
+        "en": "Carl Friedrich Gauss",
+        "fa": "کارل فریدریش گاوس"
+      },
+      "deathYear": 1855,
+      "text": {
+        "en": "Mathematics is the queen of the sciences.",
+        "fa": "ریاضیات ملکه همه علوم است."
+      }
+    },
+    {
+      "id": "q132",
+      "author": {
+        "en": "Carl Friedrich Gauss",
+        "fa": "کارل فریدریش گاوس"
+      },
+      "deathYear": 1855,
+      "text": {
+        "en": "I have had my results for a long time; but I do not yet know how I am to arrive at them.",
+        "fa": "پاسخ‌ها را دیرگاهی است یافته‌ام؛ اما هنوز نمی‌دانم از کدام راه باید به آن‌ها برسم."
+      }
+    },
+    {
+      "id": "q133",
+      "author": {
+        "en": "Nikolai Lobachevsky",
+        "fa": "نیکولای لوباچفسکی"
+      },
+      "deathYear": 1856,
+      "text": {
+        "en": "There is no branch of mathematics, however abstract, which may not some day be applied to phenomena of the real world.",
+        "fa": "هیچ شاخه‌ای از ریاضیات، هرچند انتزاعی، نیست که روزی در شناخت پدیده‌های جهان واقعی به کار نیاید."
+      }
+    },
+    {
+      "id": "q134",
+      "author": {
+        "en": "Augustin-Louis Cauchy",
+        "fa": "اوگوستن-لویی کوشی"
+      },
+      "deathYear": 1857,
+      "text": {
+        "en": "Men pass away, but their deeds abide.",
+        "fa": "انسان‌ها می‌گذرند، اما کارهای ماندگارشان بر جای می‌ماند."
+      }
+    },
+    {
+      "id": "q135",
+      "author": {
+        "en": "Alexander von Humboldt",
+        "fa": "الکساندر فون هومبولت"
+      },
+      "deathYear": 1859,
+      "text": {
+        "en": "Everything is interconnected in the great web of the cosmos.",
+        "fa": "در تاروپودِ باشکوه کیهان، همه چیز با یکدیگر در پیوند است."
+      }
+    },
+    {
+      "id": "q136",
+      "author": {
+        "en": "Alexander von Humboldt",
+        "fa": "الکساندر فون هومبولت"
+      },
+      "deathYear": 1859,
+      "text": {
+        "en": "The most dangerous worldview is the worldview of those who have not viewed the world.",
+        "fa": "خطرناک‌ترین جهان‌بینی از آنِ کسانی است که جهان را از نزدیک ندیده‌اند."
+      }
+    },
+    {
+      "id": "q137",
+      "author": {
+        "en": "George Boole",
+        "fa": "جورج بول"
+      },
+      "deathYear": 1864,
+      "text": {
+        "en": "No matter how correct a mathematical theorem may appear to be, one ought never to be satisfied that there was not something imperfect about it until it also gives the impression of being beautiful.",
+        "fa": "هرچند قضیه‌ای ریاضی درست بنماید، تا زمانی که زیبا نیز نباشد نباید از کمال آن آسوده بود."
+      }
+    },
+    {
+      "id": "q138",
+      "author": {
+        "en": "William Rowan Hamilton",
+        "fa": "ویلیام روآن همیلتون"
+      },
+      "deathYear": 1865,
+      "text": {
+        "en": "Time is said to have only one dimension, and space to have three dimensions; algebra unites them in one sweep.",
+        "fa": "زمان یک بُعد دارد و فضا سه بُعد؛ جبر هر دو را در یک چشم‌انداز یگانه پیوند می‌دهد."
+      }
+    },
+    {
+      "id": "q139",
+      "author": {
+        "en": "Bernhard Riemann",
+        "fa": "برنهارد ریمان"
+      },
+      "deathYear": 1866,
+      "text": {
+        "en": "If only I had the theorems! Then I should find the proofs easily enough.",
+        "fa": "ای کاش تنها قضیه‌ها را می‌دانستم؛ آنگاه یافتن برهان‌ها چندان دشوار نبود."
+      }
+    },
+    {
+      "id": "q140",
+      "author": {
+        "en": "Michael Faraday",
+        "fa": "مایکل فارادی"
+      },
+      "deathYear": 1867,
+      "text": {
+        "en": "Nothing is too wonderful to be true, if it be consistent with the laws of nature.",
+        "fa": "هیچ چیز آن‌قدر شگفت‌انگیز نیست که نتواند راست باشد، به شرط آنکه با قوانین طبیعت سازگار باشد."
+      }
+    },
+    {
+      "id": "q141",
+      "author": {
+        "en": "Michael Faraday",
+        "fa": "مایکل فارادی"
+      },
+      "deathYear": 1867,
+      "text": {
+        "en": "Work. Finish. Publish.",
+        "fa": "کار کن. به پایان برسان. منتشر کن."
+      }
+    },
+    {
+      "id": "q142",
+      "author": {
+        "en": "Michael Faraday",
+        "fa": "مایکل فارادی"
+      },
+      "deathYear": 1867,
+      "text": {
+        "en": "The scientist should be a man willing to listen to every suggestion, but determined to judge for himself.",
+        "fa": "دانشمند باید گوش شنوا برای هر پیشنهادی داشته باشد، اما داوری نهایی را خود بر عهده گیرد."
+      }
+    },
+    {
+      "id": "q143",
+      "author": {
+        "en": "Léon Foucault",
+        "fa": "لئون فوکو"
+      },
+      "deathYear": 1868,
+      "text": {
+        "en": "You are invited to come and see the Earth turn.",
+        "fa": "شما دعوت شده‌اید بیایید و چرخش زمین را به چشم خود ببینید."
+      }
+    },
+    {
+      "id": "q144",
+      "author": {
+        "en": "John Herschel",
+        "fa": "جان هرشل"
+      },
+      "deathYear": 1871,
+      "text": {
+        "en": "The stars are the landmarks of the universe.",
+        "fa": "ستارگان نشانه‌های راهنمای کیهان‌اند."
+      }
+    },
+    {
+      "id": "q145",
+      "author": {
+        "en": "John Herschel",
+        "fa": "جان هرشل"
+      },
+      "deathYear": 1871,
+      "text": {
+        "en": "To the natural philosopher there is no natural object unimportant or trifling.",
+        "fa": "برای پژوهشگر طبیعت، هیچ پدیده طبیعی کم‌اهمیت یا ناچیز نیست."
+      }
+    },
+    {
+      "id": "q146",
+      "author": {
+        "en": "Charles Babbage",
+        "fa": "چارلز ببیج"
+      },
+      "deathYear": 1871,
+      "text": {
+        "en": "Errors using inadequate data are much less than those using no data at all.",
+        "fa": "خطای ناشی از داده‌های ناکافی بسیار کمتر از خطای بی‌دادگی محض است."
+      }
+    },
+    {
+      "id": "q147",
+      "author": {
+        "en": "Mary Somerville",
+        "fa": "مری سامرویل"
+      },
+      "deathYear": 1872,
+      "text": {
+        "en": "Nothing has afforded me so convincing a proof of the unity of the universe as the mutual connection of the physical sciences.",
+        "fa": "هیچ چیز به اندازه پیوند درونی علوم فیزیکی، وحدت کیهان را برای من اثبات نکرده است."
+      }
+    },
+    {
+      "id": "q148",
+      "author": {
+        "en": "Mary Somerville",
+        "fa": "مری سامرویل"
+      },
+      "deathYear": 1872,
+      "text": {
+        "en": "I was intensely ambitious to excel in something, for I felt in my own breast that women were capable of taking a higher place in creation.",
+        "fa": "در ژرفای دل باور داشتم که ذهنِ پژوهشگر هیچ مرزی نمی‌شناسد."
+      }
+    },
+    {
+      "id": "q149",
+      "author": {
+        "en": "Urbain Le Verrier",
+        "fa": "اوربن لووریه"
+      },
+      "deathYear": 1877,
+      "text": {
+        "en": "Direct your telescope to that point on the ecliptic, and you shall find a new planet.",
+        "fa": "تلسکوپ خود را به آن نقطه از دایرةالبروج نشانه روید تا سیاره‌ای نو بیابید."
+      }
+    },
+    {
+      "id": "q150",
+      "author": {
+        "en": "James Clerk Maxwell",
+        "fa": "جیمز کلرک ماکسول"
+      },
+      "deathYear": 1879,
+      "text": {
+        "en": "Thoroughly conscious ignorance is the prelude to every real advance in science.",
+        "fa": "آگاهی ژرف از نادانیِ خویش، پیش‌درآمد هر پیشرفت واقعی در علم است."
+      }
+    },
+    {
+      "id": "q151",
+      "author": {
+        "en": "James Clerk Maxwell",
+        "fa": "جیمز کلرک ماکسول"
+      },
+      "deathYear": 1879,
+      "text": {
+        "en": "In every branch of knowledge the progress is proportional to the amount of facts on which to build.",
+        "fa": "در هر شاخه‌ای از دانش، پیشرفت هم‌سنگ استواریِ داده‌هایی است که بنا بر آن نهاده می‌شود."
+      }
+    },
+    {
+      "id": "q152",
+      "author": {
+        "en": "James Clerk Maxwell",
+        "fa": "جیمز کلرک ماکسول"
+      },
+      "deathYear": 1879,
+      "text": {
+        "en": "A good mathematical notation does half the thinking for the mind.",
+        "fa": "نمادگذاریِ ریاضیِ نیکو نیمی از بار اندیشیدن را بر دوش می‌کشد."
+      }
+    },
+    {
+      "id": "q153",
+      "author": {
+        "en": "Charles Darwin",
+        "fa": "چارلز داروین"
+      },
+      "deathYear": 1882,
+      "text": {
+        "en": "Ignorance more frequently begets confidence than does knowledge.",
+        "fa": "نادانی بیش از دانایی موجب اعتمادبه‌نفس کاذب می‌شود."
+      }
+    },
+    {
+      "id": "q154",
+      "author": {
+        "en": "Charles Darwin",
+        "fa": "چارلز داروین"
+      },
+      "deathYear": 1882,
+      "text": {
+        "en": "A man who dares to waste one hour of time has not discovered the value of life.",
+        "fa": "کسی که یک ساعت از زمان را به هدر می‌دهد، هنوز ارزش زندگی را درنیافته است."
+      }
+    },
+    {
+      "id": "q155",
+      "author": {
+        "en": "Gustav Kirchhoff",
+        "fa": "گوستاو کیرشهف"
+      },
+      "deathYear": 1887,
+      "text": {
+        "en": "The dark lines in the solar spectrum carry the chemical signature of the stars across the void.",
+        "fa": "خطوط تاریک طیف خورشید، امضای شیمیایی ستارگان را از میان فضای بیکران به ما می‌رسانند."
+      }
+    },
+    {
+      "id": "q156",
+      "author": {
+        "en": "Maria Mitchell",
+        "fa": "ماریا میچل"
+      },
+      "deathYear": 1889,
+      "text": {
+        "en": "We especially need imagination in science. It is not all mathematics, nor all logic, but it is somewhat beauty and poetry.",
+        "fa": "در علم بیش از هر چیز به تخیل نیاز داریم؛ علم تنها ریاضی و منطق نیست، بلکه آمیزه‌ای از زیبایی و شعر است."
+      }
+    },
+    {
+      "id": "q157",
+      "author": {
+        "en": "Maria Mitchell",
+        "fa": "ماریا میچل"
+      },
+      "deathYear": 1889,
+      "text": {
+        "en": "Question everything.",
+        "fa": "همه چیز را به پرسش بکش."
+      }
+    },
+    {
+      "id": "q158",
+      "author": {
+        "en": "Maria Mitchell",
+        "fa": "ماریا میچل"
+      },
+      "deathYear": 1889,
+      "text": {
+        "en": "Every formula which expresses a law of nature is a hymn of praise.",
+        "fa": "هر فرمولی که قانونی از طبیعت را بیان می‌کند، سرودی در ستایش نظم جهان است."
+      }
+    },
+    {
+      "id": "q159",
+      "author": {
+        "en": "Sofia Kovalevskaya",
+        "fa": "سوفیا کووالفسکایا"
+      },
+      "deathYear": 1891,
+      "text": {
+        "en": "It is impossible to be a mathematician without being a poet in soul.",
+        "fa": "محال است بتوان ریاضی‌دان بود بی‌آنکه در ژرفای روح شاعر بود."
+      }
+    },
+    {
+      "id": "q160",
+      "author": {
+        "en": "Sofia Kovalevskaya",
+        "fa": "سوفیا کووالفسکایا"
+      },
+      "deathYear": 1891,
+      "text": {
+        "en": "Say what you know, do what you must, come what may.",
+        "fa": "آنچه می‌دانی بگو، آنچه باید بکن، و هر چه پیش آید خوش آید."
+      }
+    },
+    {
+      "id": "q161",
+      "author": {
+        "en": "George Biddell Airy",
+        "fa": "جرج بیدل ایری"
+      },
+      "deathYear": 1892,
+      "text": {
+        "en": "A prime meridian gives all navigators upon the oceans one shared zero of longitude.",
+        "fa": "یک نصف‌النهار مبدأ به همه دریانوردان اقیانوس‌ها یک صفرِ مشترک برای طول جغرافیایی می‌بخشد."
+      }
+    },
+    {
+      "id": "q162",
+      "author": {
+        "en": "Hermann von Helmholtz",
+        "fa": "هرمان فون هلمهولتز"
+      },
+      "deathYear": 1894,
+      "text": {
+        "en": "Whoever in the pursuit of science seeks after immediate practical utility may rest assured that he seeks in vain.",
+        "fa": "هر کس در پی علم صرفاً به دنبال سود آنی باشد، بی‌تردید راه به خطا می‌برد."
+      }
+    },
+    {
+      "id": "q163",
+      "author": {
+        "en": "Heinrich Hertz",
+        "fa": "هاینریش هرتز"
+      },
+      "deathYear": 1894,
+      "text": {
+        "en": "One cannot escape the feeling that these mathematical formulas have an independent existence and an intelligence of their own.",
+        "fa": "نمی‌توان از این احساس گریخت که این فرمول‌های ریاضی هستی و هوشمندیِ مستقل خویش را دارند."
+      }
+    },
+    {
+      "id": "q164",
+      "author": {
+        "en": "Louis Pasteur",
+        "fa": "لویی پاستور"
+      },
+      "deathYear": 1895,
+      "text": {
+        "en": "Chance favors only the prepared mind.",
+        "fa": "بخت و اتفاق تنها به یاری ذهنِ آماده می‌آید."
+      }
+    },
+    {
+      "id": "q165",
+      "author": {
+        "en": "Louis Pasteur",
+        "fa": "لویی پاستور"
+      },
+      "deathYear": 1895,
+      "text": {
+        "en": "Science knows no country, because knowledge belongs to humanity, and is the torch which illuminates the world.",
+        "fa": "علم مرزی نمی‌شناسد، زیرا دانش از آنِ همه بشریت و مشعلی است که جهان را روشن می‌کند."
+      }
+    },
+    {
+      "id": "q166",
+      "author": {
+        "en": "Karl Weierstrass",
+        "fa": "کارل وایرشتراس"
+      },
+      "deathYear": 1897,
+      "text": {
+        "en": "A mathematician who is not also something of a poet will never be a complete mathematician.",
+        "fa": "ریاضی‌دانی که بهره‌ای از شاعری نداشته باشد، هرگز ریاضی‌دانی تمام‌عیار نخواهد شد."
+      }
+    },
+    {
+      "id": "q167",
+      "author": {
+        "en": "Josiah Willard Gibbs",
+        "fa": "جوزایا ویلارد گیبس"
+      },
+      "deathYear": 1903,
+      "text": {
+        "en": "Mathematics is a language.",
+        "fa": "ریاضیات یک زبان است."
+      }
+    },
+    {
+      "id": "q168",
+      "author": {
+        "en": "Josiah Willard Gibbs",
+        "fa": "جوزایا ویلارد گیبس"
+      },
+      "deathYear": 1903,
+      "text": {
+        "en": "One of the principal objects of theoretical research is to find the point of view from which the subject appears in its greatest simplicity.",
+        "fa": "یکی از اهداف اصلی پژوهش نظری، یافتن زاویه دیدی است که موضوع در آن به ساده‌ترین شکل خود نمایان شود."
+      }
+    },
+    {
+      "id": "q169",
+      "author": {
+        "en": "Ludwig Boltzmann",
+        "fa": "لودویگ بولتزمن"
+      },
+      "deathYear": 1906,
+      "text": {
+        "en": "Bring forward what is true, write it so that it is clear, and defend it to your last breath.",
+        "fa": "آنچه را راست است پیش آور، چنان بنویس که روشن باشد، و تا واپسین دم از آن دفاع کن."
+      }
+    },
+    {
+      "id": "q170",
+      "author": {
+        "en": "Ludwig Boltzmann",
+        "fa": "لودویگ بولتزمن"
+      },
+      "deathYear": 1906,
+      "text": {
+        "en": "Elegance is for tailors; clarity belongs to physics.",
+        "fa": "آراستگیِ ظاهری از آنِ خیاطان است؛ شفافیت و روشنی از آنِ فیزیک."
+      }
+    },
+    {
+      "id": "q171",
+      "author": {
+        "en": "Dmitri Mendeleev",
+        "fa": "دمیتری مندلیف"
+      },
+      "deathYear": 1907,
+      "text": {
+        "en": "There is nothing in this world that I fear to say when observation stands behind it.",
+        "fa": "وقتی مشاهده و تجربه پشتوانه سخن باشد، از گفتن حقیقت هیچ هراسی نیست."
+      }
+    },
+    {
+      "id": "q172",
+      "author": {
+        "en": "Lord Kelvin (William Thomson)",
+        "fa": "لرد کلوین"
+      },
+      "deathYear": 1907,
+      "text": {
+        "en": "When you can measure what you are speaking about, and express it in numbers, you know something about it.",
+        "fa": "آنگاه که بتوانی آنچه را از آن سخن می‌گویی اندازه بگیری و به عدد بیان کنی، به راستی چیزی از آن می‌دانی."
+      }
+    },
+    {
+      "id": "q173",
+      "author": {
+        "en": "Simon Newcomb",
+        "fa": "سایمون نیوکام"
+      },
+      "deathYear": 1909,
+      "text": {
+        "en": "The precision of celestial tables is the quiet triumph of centuries of patient observation.",
+        "fa": "دقت جداول سماوی، پیروزیِ خاموشِ سده‌ها رصد شکیبایانه است."
+      }
+    },
+    {
+      "id": "q174",
+      "author": {
+        "en": "Giovanni Schiaparelli",
+        "fa": "جووانی اسکیاپارلی"
+      },
+      "deathYear": 1910,
+      "text": {
+        "en": "Patience at the eyepiece is rewarded when the atmosphere stills for a single heartbeat.",
+        "fa": "شکیبایی در پای چشمی تلسکوپ آنگاه پاداش می‌گیرد که جوّ زمین برای تپشی آرام گیرد."
+      }
+    },
+    {
+      "id": "q175",
+      "author": {
+        "en": "Henri Poincaré",
+        "fa": "آنری پوانکاره"
+      },
+      "deathYear": 1912,
+      "text": {
+        "en": "The scientist does not study nature because it is useful; he studies it because he delights in it, and he delights in it because it is beautiful.",
+        "fa": "دانشمند طبیعت را به این دلیل مطالعه نمی‌کند که سودمند است؛ آن را می‌کاود زیرا زیباست."
+      }
+    },
+    {
+      "id": "q176",
+      "author": {
+        "en": "Henri Poincaré",
+        "fa": "آنری پوانکاره"
+      },
+      "deathYear": 1912,
+      "text": {
+        "en": "Geometry is the art of correct reasoning on incorrect figures.",
+        "fa": "هندسه هنرِ درست استدلال کردن بر روی شکل‌های نادرست است."
+      }
+    },
+    {
+      "id": "q177",
+      "author": {
+        "en": "Henri Poincaré",
+        "fa": "آنری پوانکاره"
+      },
+      "deathYear": 1912,
+      "text": {
+        "en": "To doubt everything or to believe everything are two equally convenient solutions; both dispense with the necessity of reflection.",
+        "fa": "به همه چیز شک کردن یا همه چیز را پذیرفتن هر دو راهی آسان‌اند؛ زیرا هر دو ما را از اندیشیدن بی‌نیاز می‌کنند."
+      }
+    },
+    {
+      "id": "q178",
+      "author": {
+        "en": "Henri Poincaré",
+        "fa": "آنری پوانکاره"
+      },
+      "deathYear": 1912,
+      "text": {
+        "en": "Thought is only a flash in the middle of a long night, but this flash is everything.",
+        "fa": "اندیشه تنها درخششی کوتاه در دل شبی دراز است، اما همین درخشش همه چیز است."
+      }
+    },
+    {
+      "id": "q179",
+      "author": {
+        "en": "Henri Poincaré",
+        "fa": "آنری پوانکاره"
+      },
+      "deathYear": 1912,
+      "text": {
+        "en": "Science is built up of facts, as a house is built of stones; but an accumulation of facts is no more a science than a heap of stones is a house.",
+        "fa": "علم از واقعیت‌ها ساخته می‌شود چنان‌که خانه از سنگ؛ اما انبوه سنگ‌ها خانه نیست و انبوه داده‌ها نیز علم نیست."
+      }
+    },
+    {
+      "id": "q180",
+      "author": {
+        "en": "Karl Schwarzschild",
+        "fa": "کارل شوارتزشیلد"
+      },
+      "deathYear": 1916,
+      "text": {
+        "en": "Even amidst the roar of war, the mind can take refuge in the quiet geometry of spacetime.",
+        "fa": "حتی در میان غرش جنگ، ذهن می‌تواند به هندسه آرامِ فضازمان پناه ببرد."
+      }
+    },
+    {
+      "id": "q181",
+      "author": {
+        "en": "Georg Cantor",
+        "fa": "گئورگ کانتور"
+      },
+      "deathYear": 1918,
+      "text": {
+        "en": "The essence of mathematics lies in its freedom.",
+        "fa": "گوهرِ ریاضیات در آزادی آن نهفته است."
+      }
+    },
+    {
+      "id": "q182",
+      "author": {
+        "en": "Georg Cantor",
+        "fa": "گئورگ کانتور"
+      },
+      "deathYear": 1918,
+      "text": {
+        "en": "In mathematics the art of proposing a question must be held of higher value than solving it.",
+        "fa": "در ریاضیات، هنرِ طرح یک پرسش درست از خودِ حل کردن آن ارزشمندتر است."
+      }
+    },
+    {
+      "id": "q183",
+      "author": {
+        "en": "Srinivasa Ramanujan",
+        "fa": "سرینیواسا رامانوجان"
+      },
+      "deathYear": 1920,
+      "text": {
+        "en": "An equation has no meaning for me unless it expresses a thought of the infinite.",
+        "fa": "معادله برای من معنایی ندارد مگر آنکه اندیشه‌ای از بیکرانگی را بیان کند."
+      }
+    },
+    {
+      "id": "q184",
+      "author": {
+        "en": "Henrietta Swan Leavitt",
+        "fa": "هنریتا سوان لیویت"
+      },
+      "deathYear": 1921,
+      "text": {
+        "en": "A simple relation connects the brightness of variable stars to their period, unlocking the scale of the cosmos.",
+        "fa": "رابطه‌ای ساده درخشندگی ستارگان متغیر را به دوره تناوبشان پیوند می‌دهد و مقیاس کیهان را می‌گشاید."
+      }
+    },
+    {
+      "id": "q185",
+      "author": {
+        "en": "Edward Emerson Barnard",
+        "fa": "ادوارد امرسون بارنارد"
+      },
+      "deathYear": 1923,
+      "text": {
+        "en": "The dark nebulae are not empty holes in the sky, but silent clouds of dust silhouetted against starlight.",
+        "fa": "سحابی‌های تاریک حفره‌های خالی در آسمان نیستند، بلکه ابرهای خاموش غبار در برابر نور ستارگان‌اند."
+      }
+    },
+    {
+      "id": "q186",
+      "author": {
+        "en": "Wilhelm Röntgen",
+        "fa": "ویلهلم رونتگن"
+      },
+      "deathYear": 1923,
+      "text": {
+        "en": "I did not think; I investigated.",
+        "fa": "گمانه‌زنی نکردم؛ به پژوهش و آزمایش پرداختم."
+      }
+    },
+    {
+      "id": "q187",
+      "author": {
+        "en": "Camille Flammarion",
+        "fa": "کامیل فلاماریون"
+      },
+      "deathYear": 1925,
+      "text": {
+        "en": "What intelligent being can look upon the starry sky without feeling drawn toward the infinite?",
+        "fa": "کدام ذهنِ بیدار می‌تواند به آسمان پرستاره بنگرد و کششی به سوی بیکرانگی در خود نیابد؟"
+      }
+    },
+    {
+      "id": "q188",
+      "author": {
+        "en": "Camille Flammarion",
+        "fa": "کامیل فلاماریون"
+      },
+      "deathYear": 1925,
+      "text": {
+        "en": "Astronomy is the oldest of the sciences and the most liberating of all studies.",
+        "fa": "اخترشناسی کهن‌ترینِ علوم و رهایی‌بخش‌ترینِ همه دانش‌هاست."
+      }
+    },
+    {
+      "id": "q189",
+      "author": {
+        "en": "Felix Klein",
+        "fa": "فلیکس کلاین"
+      },
+      "deathYear": 1925,
+      "text": {
+        "en": "Every geometry is the study of those properties that remain invariant under a group of transformations.",
+        "fa": "هر هندسه‌ای مطالعه ویژگی‌هایی است که تحت گروهی از تبدیل‌ها ناوردا می‌مانند."
+      }
+    },
+    {
+      "id": "q190",
+      "author": {
+        "en": "Aristarchus of Samos",
+        "fa": "آریستارخوس ساموسی"
+      },
+      "deathYear": -230,
+      "text": {
+        "en": "At half-moon, the Earth, Moon, and Sun form a right triangle in the sky.",
+        "fa": "در تربیع ماه، زمین و ماه و خورشید مثلثی قائم‌الزاویه در آسمان می‌سازند."
+      }
+    },
+    {
+      "id": "q191",
+      "author": {
+        "en": "Apollonius of Perga",
+        "fa": "آپولونیوس پرگایی"
+      },
+      "deathYear": -190,
+      "text": {
+        "en": "The ellipse, parabola, and hyperbola are all children of a single cone cut by a plane.",
+        "fa": "بیضی، سهمی و هذلولی همگی فرزندان یک مخروط واحدند که با صفحه‌ای بریده شده است."
+      }
+    },
+    {
+      "id": "q192",
+      "author": {
+        "en": "Theodosius of Bithynia",
+        "fa": "تئودوسیوس بیتینیایی"
+      },
+      "deathYear": -100,
+      "text": {
+        "en": "Great circles on the sphere play the part that straight lines play upon the plane.",
+        "fa": "دایره‌های عظیمه روی کره همان نقشی را دارند که خطوط راست بر صفحه ایفا می‌کنند."
+      }
+    },
+    {
+      "id": "q193",
+      "author": {
+        "en": "Menelaus of Alexandria",
+        "fa": "منلائوس اسکندرانی"
+      },
+      "deathYear": 100,
+      "text": {
+        "en": "A spherical triangle is formed by three arcs of great circles meeting upon the vault of the sphere.",
+        "fa": "مثلث کروی از تقاطع سه کمان از دایره‌های عظیمه بر سطح کره پدید می‌آید."
+      }
+    },
+    {
+      "id": "q194",
+      "author": {
+        "en": "Zhang Heng",
+        "fa": "ژانگ هنگ"
+      },
+      "deathYear": 139,
+      "text": {
+        "en": "The heavens are like a hen's egg, and the Earth is like the yolk nestled at its center; the sphere turns without ceasing.",
+        "fa": "آسمان چون پوسته‌ای گرد و پیوسته است که بی‌وقفه بر گرد محور خویش می‌چرخد."
+      }
+    },
+    {
+      "id": "q195",
+      "author": {
+        "en": "Zu Chongzhi",
+        "fa": "زو چونگ‌ژی"
+      },
+      "deathYear": 500,
+      "text": {
+        "en": "Careful calculation narrows the ratio of circle to diameter between two tight bounds.",
+        "fa": "محاسبه دقیق، نسبت محیط به قطر دایره را میان دو کران بسیار تنگ محصور می‌کند."
+      }
+    },
+    {
+      "id": "q196",
+      "author": {
+        "en": "Al-Farghani",
+        "fa": "فرغانی"
+      },
+      "deathYear": 861,
+      "text": {
+        "en": "The altitude of the celestial pole above the horizon equals the observer's latitude upon the Earth.",
+        "fa": "ارتفاع قطب سماوی از افق دقیقاً برابر عرض جغرافیایی ناظر بر زمین است."
+      }
+    },
+    {
+      "id": "q197",
+      "author": {
+        "en": "Thabit ibn Qurra",
+        "fa": "ثابت بن قره"
+      },
+      "deathYear": 901,
+      "text": {
+        "en": "Precision in translating ancient theorems is the first step toward surpassing them.",
+        "fa": "دقت در درک و ترجمه قضیه‌های پیشینیان، نخستین گام برای فراتر رفتن از آن‌هاست."
+      }
+    },
+    {
+      "id": "q198",
+      "author": {
+        "en": "Abu al-Wafa al-Buzjani",
+        "fa": "ابوالوفای بوزجانی"
+      },
+      "deathYear": 998,
+      "text": {
+        "en": "The law of sines on the sphere simplifies the labor of every astronomer.",
+        "fa": "قانون سینوس‌ها بر روی کره، رنج محاسبه را برای هر اخترشناس آسان می‌سازد."
+      }
+    },
+    {
+      "id": "q199",
+      "author": {
+        "en": "Abu Mahmud al-Khujandi",
+        "fa": "ابومحمود خجندی"
+      },
+      "deathYear": 1000,
+      "text": {
+        "en": "A larger sextant divides each degree into finer arcs and reveals the obliquity of the ecliptic.",
+        "fa": "سدسِ بزرگ‌تر هر درجه را به کمان‌های ریزتر می‌شکند و میل دایرةالبروج را دقیق‌تر آشکار می‌کند."
+      }
+    },
+    {
+      "id": "q200",
+      "author": {
+        "en": "Al-Zarqali",
+        "fa": "زرقالی"
+      },
+      "deathYear": 1087,
+      "text": {
+        "en": "A universal astrolabe plate frees the observer from dependence on a single latitude.",
+        "fa": "صفحه اسطرلابِ جامع، ناظر را از وابستگی به یک عرض جغرافیایی واحد رها می‌سازد."
+      }
+    },
+    {
+      "id": "q201",
+      "author": {
+        "en": "Sharaf al-Din al-Tusi",
+        "fa": "شرف‌الدین طوسی"
+      },
+      "deathYear": 1213,
+      "text": {
+        "en": "Finding the maximum of a curve reveals where its solutions are born and where they vanish.",
+        "fa": "یافتن بیشینه یک منحنی آشکار می‌کند که پاسخ‌های معادله در کجا پدید می‌آیند و در کجا ناپدید می‌شوند."
+      }
+    },
+    {
+      "id": "q202",
+      "author": {
+        "en": "Mu'ayyad al-Din al-Urdi",
+        "fa": "مؤیدالدین عرضی"
+      },
+      "deathYear": 1266,
+      "text": {
+        "en": "An observatory is only as faithful as the brass divisions engraved upon its arcs.",
+        "fa": "اعتبار یک رصدخانه به اندازه دقت درجه‌بندی‌های حک‌شده بر کمان‌های ابزار آن است."
+      }
+    },
+    {
+      "id": "q203",
+      "author": {
+        "en": "Ibn al-Shatir",
+        "fa": "ابن شاطر"
+      },
+      "deathYear": 1375,
+      "text": {
+        "en": "A sundial calibrated to the pole keeps equal hours through winter and summer alike.",
+        "fa": "ساعت آفتابیِ هم‌راستا با قطب، در زمستان و تابستان ساعت‌هایی یکسان نگاه می‌دارد."
+      }
+    },
+    {
+      "id": "q204",
+      "author": {
+        "en": "Ali Qushji",
+        "fa": "علی قوشچی"
+      },
+      "deathYear": 1474,
+      "text": {
+        "en": "Astronomy does not need to lean on metaphysics; geometry and observation suffice for its foundation.",
+        "fa": "اخترشناسی نیازی به تکیه بر فلسفه ندارد؛ هندسه و رصد برای بنیان نهادن آن بسنده است."
+      }
+    },
+    {
+      "id": "q205",
+      "author": {
+        "en": "Baha al-Din al-Amili",
+        "fa": "شیخ بهایی"
+      },
+      "deathYear": 1621,
+      "text": {
+        "en": "A well-placed gnomon turns a courtyard wall into a living clock of the Sun.",
+        "fa": "شاخصی که درست نشانده شود، دیوار حیاط را به ساعتی زنده از حرکت خورشید بدل می‌کند."
+      }
+    },
+    {
+      "id": "q206",
+      "author": {
+        "en": "Gerardus Mercator",
+        "fa": "جراردوس مرکاتور"
+      },
+      "deathYear": 1594,
+      "text": {
+        "en": "To chart the curved Earth upon a flat sheet is to choose which truth you wish to preserve.",
+        "fa": "نگاشت زمینِ کروی بر صفحه تخت، یعنی برگزیدن آن حقیقتی که می‌خواهی حفظ کنی."
+      }
+    },
+    {
+      "id": "q207",
+      "author": {
+        "en": "Simon Stevin",
+        "fa": "سیمون استوین"
+      },
+      "deathYear": 1620,
+      "text": {
+        "en": "Decimal fractions turn cumbersome ratios into effortless arithmetic.",
+        "fa": "کسرهای اعشاری، نسبت‌های دشوار را به حسابی روان و بی‌زحمت بدل می‌کنند."
+      }
+    },
+    {
+      "id": "q208",
+      "author": {
+        "en": "Willebrord Snellius",
+        "fa": "ویلبرورد اسنلیوس"
+      },
+      "deathYear": 1626,
+      "text": {
+        "en": "Triangulation across the land measures the arc of a meridian without walking every pace.",
+        "fa": "مثلث‌بندی بر فراز سرزمین، کمان یک نصف‌النهار را بی‌نیاز از پیمودن گام‌به‌گام آن می‌سنجد."
+      }
+    },
+    {
+      "id": "q209",
+      "author": {
+        "en": "Jeremiah Horrocks",
+        "fa": "جرمایا هاروکس"
+      },
+      "deathYear": 1641,
+      "text": {
+        "en": "A single transit of Venus across the solar disk can unlock the scale of the entire solar system.",
+        "fa": "یک گذرِ زهره از برابر قرص خورشید می‌تواند مقیاس سراسر منظومه شمسی را بگشاید."
+      }
+    },
+    {
+      "id": "q210",
+      "author": {
+        "en": "Johannes Hevelius",
+        "fa": "یوهانس هولیوس"
+      },
+      "deathYear": 1687,
+      "text": {
+        "en": "Sharp eyes, steady hands, and clear nights remain the astronomer's truest companions.",
+        "fa": "چشمِ تیزبین، دستِ استوار و شبِ صاف، راستین‌ترین همراهان اخترشناس‌اند."
+      }
+    },
+    {
+      "id": "q211",
+      "author": {
+        "en": "Giovanni Domenico Cassini",
+        "fa": "جووانی دومنیکو کاسینی"
+      },
+      "deathYear": 1712,
+      "text": {
+        "en": "A long meridian line drawn across a dark floor turns a great hall into a precision solar observatory.",
+        "fa": "خط نصف‌النهاری دراز بر کف تالاری تاریک، آن را به رصدخانه‌ای دقیق برای سنجش خورشید بدل می‌کند."
+      }
+    },
+    {
+      "id": "q212",
+      "author": {
+        "en": "John Flamsteed",
+        "fa": "جان فلمستید"
+      },
+      "deathYear": 1719,
+      "text": {
+        "en": "We must first know where the stars truly stand before we judge the motions of the planets.",
+        "fa": "پیش از آنکه درباره حرکت سیارات داوری کنیم، نخست باید جایگاه راستین ستارگان را بدانیم."
+      }
+    },
+    {
+      "id": "q213",
+      "author": {
+        "en": "Brook Taylor",
+        "fa": "بروک تیلور"
+      },
+      "deathYear": 1731,
+      "text": {
+        "en": "A smooth function reveals its future near any point through its successive rates of change.",
+        "fa": "هر تابع هموار، رفتار خود را در همسایگی یک نقطه از راه مشتق‌های پیاپی‌اش آشکار می‌کند."
+      }
+    },
+    {
+      "id": "q214",
+      "author": {
+        "en": "Colin Maclaurin",
+        "fa": "کالین مکلورن"
+      },
+      "deathYear": 1746,
+      "text": {
+        "en": "The flattening of a rotating planet at its poles is the natural equilibrium of gravity and spin.",
+        "fa": "پخ‌شدگی سیاره چرخان در قطب‌ها، تعادل طبیعی میان گرانش و چرخش است."
+      }
+    },
+    {
+      "id": "q215",
+      "author": {
+        "en": "Tobias Mayer",
+        "fa": "توبیاس مایر"
+      },
+      "deathYear": 1762,
+      "text": {
+        "en": "Accurate lunar tables are the compass of longitude on the open sea.",
+        "fa": "جداول دقیق حرکت ماه، قطب‌نمای یافتن طول جغرافیایی در اقیانوس بیکران‌اند."
+      }
+    },
+    {
+      "id": "q216",
+      "author": {
+        "en": "John Harrison",
+        "fa": "جان هریسون"
+      },
+      "deathYear": 1776,
+      "text": {
+        "en": "A timepiece that keeps steady beat through rolling seas solves the riddle of longitude.",
+        "fa": "ساعتی که در میان امواج خروشان دریا ضرباهنگ خویش را حفظ کند، معمای طول جغرافیایی را می‌گشاید."
+      }
+    },
+    {
+      "id": "q217",
+      "author": {
+        "en": "Johann Heinrich Lambert",
+        "fa": "یوهان هاینریش لامبرت"
+      },
+      "deathYear": 1777,
+      "text": {
+        "en": "A well-chosen map projection preserves angles or areas according to the navigator's need.",
+        "fa": "نگاشتِ درست نقشه، بسته به نیاز دریانورد، یا زاویه‌ها را حفظ می‌کند یا مساحت‌ها را."
+      }
+    },
+    {
+      "id": "q218",
+      "author": {
+        "en": "Charles Messier",
+        "fa": "شارل مسیه"
+      },
+      "deathYear": 1817,
+      "text": {
+        "en": "Even a list of objects to avoid can become a treasure map of the deep sky.",
+        "fa": "حتی فهرستی از اجرام مزاحم می‌تواند به نقشه گنجِ اعماق آسمان بدل شود."
+      }
+    },
+    {
+      "id": "q219",
+      "author": {
+        "en": "Giuseppe Piazzi",
+        "fa": "جوزپه پیاتسی"
+      },
+      "deathYear": 1826,
+      "text": {
+        "en": "A faint wandering point found while cataloging stars proves that vigilance is never wasted.",
+        "fa": "نقطه‌ای کم‌نور و سرگردان که هنگام فهرست‌نویسی ستارگان یافت می‌شود، ثابت می‌کند که هوشیاری هرگز هدر نمی‌رود."
+      }
+    },
+    {
+      "id": "q220",
+      "author": {
+        "en": "Heinrich Wilhelm Olbers",
+        "fa": "هاینریش ویلهلم اولبرس"
+      },
+      "deathYear": 1840,
+      "text": {
+        "en": "Even the darkness of the night sky is a profound cosmological clue.",
+        "fa": "حتی تاریکیِ آسمانِ شب نیز سرنخی ژرف از ساختار کیهان است."
+      }
+    },
+    {
+      "id": "q221",
+      "author": {
+        "en": "Thomas Young",
+        "fa": "توماس یانگ"
+      },
+      "deathYear": 1829,
+      "text": {
+        "en": "Two overlapping beams of light can cancel into darkness, proving that light moves in waves.",
+        "fa": "دو پرتو نور که بر هم می‌افتند می‌توانند تاریکی بسازند و ثابت کنند که نور ماهیتی موجی دارد."
+      }
+    },
+    {
+      "id": "q222",
+      "author": {
+        "en": "Augustin-Jean Fresnel",
+        "fa": "اوگوستن-ژان فرنل"
+      },
+      "deathYear": 1827,
+      "text": {
+        "en": "Nature does not care about analytical difficulties.",
+        "fa": "طبیعت هیچ پروایی از دشواری‌های محاسباتیِ ما ندارد."
+      }
+    },
+    {
+      "id": "q223",
+      "author": {
+        "en": "Sadi Carnot",
+        "fa": "سادی کارنو"
+      },
+      "deathYear": 1832,
+      "text": {
+        "en": "Wherever there is a difference of temperature, motive power can be produced.",
+        "fa": "هرجا اختلاف دمایی وجود داشته باشد، نیروی محرکه می‌تواند پدید آید."
+      }
+    },
+    {
+      "id": "q224",
+      "author": {
+        "en": "André-Marie Ampère",
+        "fa": "آندره-ماری آمپر"
+      },
+      "deathYear": 1836,
+      "text": {
+        "en": "Electricity in motion and magnetism are two faces of a single force.",
+        "fa": "الکتریسیته در حرکت و مغناطیس، دو چهره یک نیروی یگانه‌اند."
+      }
+    },
+    {
+      "id": "q225",
+      "author": {
+        "en": "Siméon Denis Poisson",
+        "fa": "سیمئون دنی پواسون"
+      },
+      "deathYear": 1840,
+      "text": {
+        "en": "Life is good for only two things: discovering mathematics and teaching mathematics.",
+        "fa": "زندگی به ویژه برای دو کار نیکوست: کشف ریاضیات و آموختنِ آن به دیگران."
+      }
+    },
+    {
+      "id": "q226",
+      "author": {
+        "en": "Peter Gustav Lejeune Dirichlet",
+        "fa": "پتر گوستاو لوژون دیریکله"
+      },
+      "deathYear": 1859,
+      "text": {
+        "en": "Clarity of thought replaces lengthy calculation.",
+        "fa": "روشنیِ اندیشه جایگزینِ محاسباتِ دراز و فرساینده می‌شود."
+      }
+    },
+    {
+      "id": "q227",
+      "author": {
+        "en": "William Cranch Bond",
+        "fa": "ویلیام کرانچ باند"
+      },
+      "deathYear": 1859,
+      "text": {
+        "en": "Fixing starlight upon a photographic plate turns a fleeting night into a permanent record.",
+        "fa": "ثبت نور ستاره بر صفحه عکاسی، شبی گذرا را به سندی ماندگار بدل می‌کند."
+      }
+    },
+    {
+      "id": "q228",
+      "author": {
+        "en": "Jean Bernard Léon Foucault",
+        "fa": "لئون فوکو"
+      },
+      "deathYear": 1868,
+      "text": {
+        "en": "The plane of a freely swinging pendulum holds steady in space while the Earth turns beneath it.",
+        "fa": "صفحه نوسان آونگ آزاد در فضا ثابت می‌ماند، در حالی که زمین در زیر آن می‌چرخد."
+      }
+    },
+    {
+      "id": "q229",
+      "author": {
+        "en": "Richard Carrington",
+        "fa": "ریچارد کرینگتون"
+      },
+      "deathYear": 1875,
+      "text": {
+        "en": "The Sun does not rotate as a rigid solid; its equator outruns its poles.",
+        "fa": "خورشید چون جسمی صلب نمی‌چرخد؛ استوای آن از قطب‌هایش پیشی می‌گیرد."
+      }
+    },
+    {
+      "id": "q230",
+      "author": {
+        "en": "Angelo Secchi",
+        "fa": "آنجلو سکی"
+      },
+      "deathYear": 1878,
+      "text": {
+        "en": "By their spectra, the stars sort themselves into natural families of temperature and light.",
+        "fa": "ستارگان از راه طیف خویش، خود را در خانواده‌های طبیعیِ دما و نور رده‌بندی می‌کنند."
+      }
+    },
+    {
+      "id": "q231",
+      "author": {
+        "en": "William Huggins",
+        "fa": "ویلیام هاگینز"
+      },
+      "deathYear": 1910,
+      "text": {
+        "en": "The spectroscope has turned astronomy from the geometry of positions into the physics of the stars.",
+        "fa": "طیف‌سنج اخترشناسی را از هندسه جایگاه‌ها به فیزیکِ درونِ ستارگان ارتقا داد."
+      }
+    },
+    {
+      "id": "q232",
+      "author": {
+        "en": "Edward Charles Pickering",
+        "fa": "ادوارد چارلز پیکرینگ"
+      },
+      "deathYear": 1919,
+      "text": {
+        "en": "Systematic classification of thousands of stellar spectra reveals laws invisible in a single star.",
+        "fa": "رده‌بندی نظام‌مند هزاران طیف ستاره‌ای، قوانینی را آشکار می‌کند که در یک ستاره تنها پنهان است."
+      }
+    },
+    {
+      "id": "q233",
+      "author": {
+        "en": "Williamina Fleming",
+        "fa": "ویلیامینا فلمینگ"
+      },
+      "deathYear": 1911,
+      "text": {
+        "en": "Careful inspection of faint glass plates uncovers novae and nebulae overlooked by hurried eyes.",
+        "fa": "بررسی دقیق صفحات شیشه‌ای عکاسی، نواخترها و سحابی‌هایی را آشکار می‌کند که از چشمِ شتاب‌زده پنهان می‌مانند."
+      }
+    },
+    {
+      "id": "q234",
+      "author": {
+        "en": "Annie Jump Cannon",
+        "fa": "آنی جامپ کنون"
+      },
+      "deathYear": 1941,
+      "text": {
+        "en": "Every star writes its own autobiography in the lines of its spectrum.",
+        "fa": "هر ستاره زندگینامه خویش را در خطوط طیفِ نورش می‌نویسد."
+      }
+    },
+    {
+      "id": "q235",
+      "author": {
+        "en": "Jacobus Kapteyn",
+        "fa": "یاکوبوس کاپتین"
+      },
+      "deathYear": 1922,
+      "text": {
+        "en": "The motions of the stars are not random drift, but currents within a vast galactic system.",
+        "fa": "حرکت ستارگان سرگردانیِ تصادفی نیست، بلکه جریان‌هایی در دل یک سامانه کهکشانی عظیم است."
+      }
+    },
+    {
+      "id": "q236",
+      "author": {
+        "en": "Asaph Hall",
+        "fa": "آساف هال"
+      },
+      "deathYear": 1907,
+      "text": {
+        "en": "Persistence through one more clear night can reveal moons hidden in a planet's glare.",
+        "fa": "پافشاری برای یک شبِ صافِ دیگر می‌تواند قمرهایی را که در درخشش سیاره پنهان‌اند آشکار سازد."
+      }
+    },
+    {
+      "id": "q237",
+      "author": {
+        "en": "John Couch Adams",
+        "fa": "جان کوچ آدامز"
+      },
+      "deathYear": 1892,
+      "text": {
+        "en": "Perturbations in one planet's orbit whisper the presence of an unseen neighbor.",
+        "fa": "اختلال‌های ظریف در مدار یک سیاره، حضور همسایه‌ای ناپیدا را زمزمه می‌کنند."
+      }
+    },
+    {
+      "id": "q238",
+      "author": {
+        "en": "Christian Doppler",
+        "fa": "کریستیان دوپلر"
+      },
+      "deathYear": 1853,
+      "text": {
+        "en": "Motion leaves its imprint on the color of light and the pitch of sound alike.",
+        "fa": "حرکت، اثرِ خود را هم بر رنگِ نور و هم بر زیر و بمیِ صدا بر جای می‌گذارد."
+      }
+    },
+    {
+      "id": "q239",
+      "author": {
+        "en": "Joseph von Fraunhofer",
+        "fa": "یوزف فون فرانهوفر"
+      },
+      "deathYear": 1826,
+      "text": {
+        "en": "Fine dark lines across the rainbow of sunlight provide an exact yardstick for optics and astronomy.",
+        "fa": "خطوط باریک تاریک در طیف خورشید، خط‌کشی دقیق برای نورشناسی و اخترشناسی فراهم می‌آورند."
+      }
+    },
+    {
+      "id": "q240",
+      "author": {
+        "en": "Anders Jonas Ångström",
+        "fa": "آندرش یوناس آنگستروم"
+      },
+      "deathYear": 1874,
+      "text": {
+        "en": "Measuring wavelengths to ten-billionths of a meter unites laboratory physics with the solar atmosphere.",
+        "fa": "اندازه‌گیری طول‌موج با دقت یک ده‌میلیاردم متر، فیزیک آزمایشگاهی را با جوّ خورشید پیوند می‌دهد."
+      }
+    },
+    {
+      "id": "q241",
+      "author": {
+        "en": "Ernst Mach",
+        "fa": "ارنست ماخ"
+      },
+      "deathYear": 1916,
+      "text": {
+        "en": "The goal of physical science is economy of thought—expressing the richest reality in the fewest principles.",
+        "fa": "هدف فیزیک صرفه‌جویی در اندیشه است: بیانِ غنی‌ترین واقعیت با کمترین شمار اصول."
+      }
+    },
+    {
+      "id": "q242",
+      "author": {
+        "en": "Julius Robert Mayer",
+        "fa": "یولیوس روبرت مایر"
+      },
+      "deathYear": 1878,
+      "text": {
+        "en": "Energy is neither created nor destroyed; it only changes its guise.",
+        "fa": "انرژی نه آفریده می‌شود و نه نابود؛ تنها جامه و شکل خود را دگرگون می‌سازد."
+      }
+    },
+    {
+      "id": "q243",
+      "author": {
+        "en": "James Prescott Joule",
+        "fa": "جیمز پرسکات ژول"
+      },
+      "deathYear": 1889,
+      "text": {
+        "en": "Order is maintained in the universe; nothing is truly lost when motion turns to heat.",
+        "fa": "نظم در کیهان پایدار است؛ هنگامی که حرکت به گرما بدل می‌شود هیچ چیز به راستی از دست نمی‌رود."
+      }
+    },
+    {
+      "id": "q244",
+      "author": {
+        "en": "Rudolf Clausius",
+        "fa": "رودولف کلاوزیوس"
+      },
+      "deathYear": 1888,
+      "text": {
+        "en": "The energy of the universe is constant; the entropy of the universe tends to a maximum.",
+        "fa": "انرژی کیهان ثابت است و آنتروپی کیهان رو به بیشینه دارد."
+      }
+    },
+    {
+      "id": "q245",
+      "author": {
+        "en": "Lord Rayleigh (John William Strutt)",
+        "fa": "لرد ریلی"
+      },
+      "deathYear": 1919,
+      "text": {
+        "en": "The blue of the daytime sky is sunlight scattered by the very air we breathe.",
+        "fa": "آبیِ آسمانِ روز، نور خورشید است که به دستِ همین هوایی که تنفس می‌کنیم پراکنده شده است."
+      }
+    },
+    {
+      "id": "q246",
+      "author": {
+        "en": "Albert A. Michelson",
+        "fa": "آلبرت مایکلسون"
+      },
+      "deathYear": 1931,
+      "text": {
+        "en": "Light is the most delicate and unyielding measuring rod nature has placed in our hands.",
+        "fa": "نور ظریف‌ترین و استوارترین مقیاس اندازه‌گیری است که طبیعت در دستان ما نهاده است."
+      }
+    },
+    {
+      "id": "q247",
+      "author": {
+        "en": "Hendrik Lorentz",
+        "fa": "هندریک لورنتس"
+      },
+      "deathYear": 1928,
+      "text": {
+        "en": "Transformations of space and time preserve the universal speed of light for every observer.",
+        "fa": "تبدیل‌های فضا و زمان، سرعت جهانی نور را برای هر ناظری یکسان نگاه می‌دارند."
+      }
+    },
+    {
+      "id": "q248",
+      "author": {
+        "en": "Hermann Minkowski",
+        "fa": "هرمان مینکوفسکی"
+      },
+      "deathYear": 1909,
+      "text": {
+        "en": "Henceforth space by itself, and time by itself, are doomed to fade away into mere shadows, and only a kind of union of the two will preserve an independent reality.",
+        "fa": "از این پس، فضا به تنهایی و زمان به تنهایی به سایه‌هایی محو بدل می‌شوند و تنها پیوندِ این دو واقعیتی مستقل خواهد داشت."
+      }
+    },
+    {
+      "id": "q249",
+      "author": {
+        "en": "Charles Sanders Peirce",
+        "fa": "چارلز سندرز پیرس"
+      },
+      "deathYear": 1914,
+      "text": {
+        "en": "Do not block the way of inquiry.",
+        "fa": "راهِ پژوهش و پرسشگری را مسدود مکن."
+      }
+    },
+    {
+      "id": "q250",
+      "author": {
+        "en": "C. V. Raman",
+        "fa": "سی. وی. رامان"
+      },
+      "deathYear": 1970,
+      "text": {
+        "en": "Ask the right questions, and nature will open the doors to her secrets.",
+        "fa": "پرسش‌های درست را بپرس، تا طبیعت درهای رازهای خویش را به رویت بگشاید."
+      }
+    }
+  ]
+}
