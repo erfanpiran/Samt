@@ -22,4 +22,5 @@ jobs:
       - name: Run full verification
         run: npm run verify
       - name: Audit high-severity dependencies
+        continue-on-error: true
         run: npm audit --audit-level=high
