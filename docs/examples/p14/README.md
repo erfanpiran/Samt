@@ -1,0 +1,5 @@
+# P14 live publication example
+
+The project/report were produced by the real isolated Windows Electron P11 export test on 2026-10-05, octant triangle (270° and π/2 sr), then a non-scientific P14 acceptance annotation was appended to the report for the same-ID update check. These two inputs reproduce the prepared `Astronomy__32264ae7-0f4e-4d73-9c9a-52f20e99bc94.md` byte-for-byte. The original four-file native export (including checked white PNG and CSV) remains in the local ignored test export directory, recorded in the validation report. This folder is a semantic publishing example, not a complete PNG/CSV bundle.
+
+`publication-receipt.json` is a real HTTPS-readback-verified retry receipt. Its timestamp is the recorded verification, not a promised sync/index time. No credentials are included. The single live note remains in Personal-AI-Hub's flat `04-Engineering` folder. `n8n` and `graphRag` are explicitly unverified. Running `prepare` on this folder requires no service and produces the same stable target/digest; do not invent another UUID to retry a publication.

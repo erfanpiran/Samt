@@ -1,0 +1,492 @@
+{
+  "format": "sal.project",
+  "version": 1,
+  "experimentId": "59d77824-4a37-4b6f-8c30-3b806334ec40",
+  "softwareVersion": "0.1.3",
+  "timestampUtc": "2026-10-04T16:59:14.329Z",
+  "conventions": {
+    "frame": "EQJ",
+    "equinox": "mean-J2000",
+    "horizon": "ENU",
+    "time": "UTC-ms",
+    "angle": "radian",
+    "height": "ellipsoidal-H-plus-N",
+    "corrections": "geometric-no-refraction-no-aberration"
+  },
+  "scene": {
+    "observer": {
+      "location": {
+        "latitudeDeg": 35.6892,
+        "longitudeDeg": 51.389,
+        "elevationM": 1190,
+        "heightDatum": "ellipsoid",
+        "geoidUndulationM": 0
+      },
+      "utcMs": 1774008196560,
+      "timeZone": "Asia/Tehran"
+    },
+    "construction": {
+      "objects": {
+        "p1": {
+          "kind": "point",
+          "id": "p1",
+          "label": "A",
+          "binding": "inertial",
+          "vector": [
+            1,
+            0,
+            0
+          ]
+        },
+        "p2": {
+          "kind": "point",
+          "id": "p2",
+          "label": "B",
+          "binding": "inertial",
+          "vector": [
+            0,
+            1,
+            0
+          ]
+        },
+        "p3": {
+          "kind": "point",
+          "id": "p3",
+          "label": "C",
+          "binding": "inertial",
+          "vector": [
+            0,
+            0,
+            1
+          ]
+        },
+        "a1": {
+          "kind": "arc",
+          "id": "a1",
+          "label": null,
+          "from": "p1",
+          "to": "p2",
+          "guide": null
+        },
+        "a2": {
+          "kind": "arc",
+          "id": "a2",
+          "label": null,
+          "from": "p2",
+          "to": "p3",
+          "guide": null
+        },
+        "a3": {
+          "kind": "arc",
+          "id": "a3",
+          "label": null,
+          "from": "p3",
+          "to": "p1",
+          "guide": null
+        },
+        "t1": {
+          "kind": "triangle",
+          "id": "t1",
+          "label": null,
+          "vertices": [
+            "p1",
+            "p2",
+            "p3"
+          ]
+        },
+        "p4": {
+          "kind": "point",
+          "id": "p4",
+          "label": "D",
+          "binding": "inertial",
+          "vector": [
+            0.46679021324860104,
+            0.8085043658224876,
+            0.3583679495453003
+          ]
+        }
+      },
+      "order": [
+        "p1",
+        "p2",
+        "p3",
+        "a1",
+        "a2",
+        "a3",
+        "t1",
+        "p4"
+      ],
+      "counters": {
+        "point": 4,
+        "arc": 3,
+        "triangle": 1,
+        "great-circle": 0,
+        "small-circle": 0
+      }
+    },
+    "selection": [
+      "t1"
+    ],
+    "constructionSettings": {
+      "farSide": false,
+      "newBinding": "inertial",
+      "radius": {
+        "enabled": false,
+        "value": 1,
+        "unit": "km"
+      }
+    },
+    "lab": {
+      "display": {
+        "showGrid": true,
+        "showEquator": true,
+        "showAxes": true,
+        "showLabels": true,
+        "showBackSide": true,
+        "showEcliptic": false,
+        "showEclipticGrid": false,
+        "showGalactic": false,
+        "showGalacticGrid": false,
+        "showHorizon": true,
+        "showHorizonGrid": false,
+        "showMeridian": false,
+        "showSun": true,
+        "showMoon": true,
+        "showBodyTraces": false,
+        "showTrueDisks": true
+      },
+      "panels": {
+        "tools": true,
+        "inspector": true,
+        "timeBar": true
+      },
+      "stageView": "sphere"
+    },
+    "camera": {
+      "yawDeg": 135,
+      "pitchDeg": 35.26438968275467,
+      "zoom": 1
+    },
+    "sky": {
+      "pointing": {
+        "azimuthDeg": 180,
+        "altitudeDeg": 30
+      },
+      "fovAxis": "horizontal",
+      "fovDeg": 100,
+      "aspect": 1.6,
+      "coneEnabled": false,
+      "coneDeg": 60,
+      "showFrustumOnSphere": true,
+      "primary": "observer"
+    },
+    "gnomon": {
+      "heightM": 1,
+      "unit": "m",
+      "radiusM": 5,
+      "demo": null,
+      "date": "2026-03-20"
+    },
+    "ephemeris": {
+      "origin": "topocentric",
+      "refraction": false,
+      "traceSpan": "off",
+      "traceMode": "horizon"
+    },
+    "playback": {
+      "speed": 3600,
+      "stepSize": "hour",
+      "windowDuration": "day",
+      "window": {
+        "startMs": 1773964800000,
+        "endMs": 1774051200000
+      }
+    },
+    "preset": {
+      "active": {
+        "format": "sal.preset",
+        "version": 1,
+        "id": "octant",
+        "title": {
+          "en": "Octant triangle",
+          "fa": "مثلث اکتانت"
+        },
+        "description": {
+          "en": "Measure curvature on a unit sphere.",
+          "fa": "انحنای کرهٔ واحد را اندازه بگیرید."
+        },
+        "objective": {
+          "en": "Measure curvature on a unit sphere.",
+          "fa": "انحنای کرهٔ واحد را اندازه بگیرید."
+        },
+        "change": {
+          "en": "Move a vertex in an editable copy.",
+          "fa": "در نسخهٔ قابل ویرایش یک رأس را جابه‌جا کنید."
+        },
+        "observe": {
+          "en": "Compare angle sum with a flat triangle.",
+          "fa": "مجموع زاویه‌ها را با مثلث مسطح مقایسه کنید."
+        },
+        "assumptions": {
+          "en": "Three orthogonal EQJ directions; minor geodesic edges.",
+          "fa": "سه جهت متعامد EQJ؛ ضلع‌ها کمان کوتاه دایرهٔ عظیمه‌اند."
+        },
+        "expectation": {
+          "en": "All sides/angles 90°; sum 270°; excess π/2 sr.",
+          "fa": "همهٔ ضلع‌ها و زاویه‌ها ۹۰°؛ مجموع ۲۷۰°؛ اضافهٔ کروی π/2 استرادیان."
+        },
+        "references": [
+          {
+            "title": "Rob Johnson: Spherical Trigonometry (UCLA-hosted)",
+            "url": "https://math.ucla.edu/~robjohn/math/spheretrig.pdf"
+          },
+          {
+            "title": "Astronomy Engine: model and API",
+            "url": "https://github.com/cosinekitty/astronomy"
+          }
+        ],
+        "observer": {
+          "latitudeDeg": 35.6892,
+          "longitudeDeg": 51.389,
+          "heightM": 1190
+        },
+        "timeZone": "Asia/Tehran",
+        "time": {
+          "kind": "utc",
+          "utcMs": 1791018000000
+        },
+        "frames": [
+          "equatorial",
+          "horizontal"
+        ],
+        "objects": [
+          {
+            "kind": "point",
+            "id": "A",
+            "label": "A",
+            "source": {
+              "kind": "vector",
+              "frame": "EQJ",
+              "vector": [
+                1,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "kind": "point",
+            "id": "B",
+            "label": "B",
+            "source": {
+              "kind": "vector",
+              "frame": "EQJ",
+              "vector": [
+                0,
+                1,
+                0
+              ]
+            }
+          },
+          {
+            "kind": "point",
+            "id": "C",
+            "label": "C",
+            "source": {
+              "kind": "vector",
+              "frame": "EQJ",
+              "vector": [
+                0,
+                0,
+                1
+              ]
+            }
+          },
+          {
+            "kind": "arc",
+            "id": "AB",
+            "points": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "kind": "arc",
+            "id": "BC",
+            "points": [
+              "B",
+              "C"
+            ]
+          },
+          {
+            "kind": "arc",
+            "id": "CA",
+            "points": [
+              "C",
+              "A"
+            ]
+          },
+          {
+            "kind": "triangle",
+            "id": "ABC",
+            "points": [
+              "A",
+              "B",
+              "C"
+            ]
+          }
+        ],
+        "select": "ABC",
+        "camera": {
+          "focusEqj": [
+            1,
+            1,
+            1
+          ],
+          "azimuthDeg": 180,
+          "altitudeDeg": 30,
+          "fovDeg": 100
+        },
+        "view": "sphere",
+        "panels": {
+          "tools": true,
+          "inspector": true,
+          "timeBar": true
+        },
+        "playback": {
+          "playing": false,
+          "speed": 3600
+        },
+        "experiment": "geometry",
+        "analemma": null
+      },
+      "copies": [],
+      "ids": {
+        "A": "p1",
+        "B": "p2",
+        "C": "p3",
+        "AB": "a1",
+        "BC": "a2",
+        "CA": "a3",
+        "ABC": "t1"
+      }
+    },
+    "experiment": null,
+    "eclipse": {
+      "selected": null,
+      "request": null,
+      "zoom": 1
+    }
+  },
+  "recovery": {
+    "observer": {
+      "location": {
+        "latitudeDeg": 35.6892,
+        "longitudeDeg": 51.389,
+        "elevationM": 1190,
+        "heightDatum": "msl",
+        "geoidUndulationM": 0
+      },
+      "utcMs": 1791133151000,
+      "timeZone": "Asia/Tehran"
+    },
+    "construction": {
+      "objects": {},
+      "order": [],
+      "counters": {
+        "point": 0,
+        "arc": 0,
+        "triangle": 0,
+        "great-circle": 0,
+        "small-circle": 0
+      }
+    },
+    "selection": [],
+    "constructionSettings": {
+      "farSide": false,
+      "newBinding": "inertial",
+      "radius": {
+        "enabled": false,
+        "value": 1,
+        "unit": "km"
+      }
+    },
+    "lab": {
+      "display": {
+        "showGrid": true,
+        "showEquator": true,
+        "showAxes": true,
+        "showLabels": true,
+        "showBackSide": true,
+        "showEcliptic": false,
+        "showEclipticGrid": false,
+        "showGalactic": false,
+        "showGalacticGrid": false,
+        "showHorizon": true,
+        "showHorizonGrid": false,
+        "showMeridian": false,
+        "showSun": true,
+        "showMoon": true,
+        "showBodyTraces": true,
+        "showTrueDisks": true
+      },
+      "panels": {
+        "tools": true,
+        "inspector": true,
+        "timeBar": true
+      },
+      "stageView": "sphere"
+    },
+    "camera": {
+      "yawDeg": 28,
+      "pitchDeg": 20,
+      "zoom": 1
+    },
+    "sky": {
+      "pointing": {
+        "azimuthDeg": 180,
+        "altitudeDeg": 20
+      },
+      "fovAxis": "horizontal",
+      "fovDeg": 90,
+      "aspect": 1.6,
+      "coneEnabled": false,
+      "coneDeg": 60,
+      "showFrustumOnSphere": true,
+      "primary": "observer"
+    },
+    "gnomon": {
+      "heightM": 1,
+      "unit": "m",
+      "radiusM": 5,
+      "demo": null,
+      "date": null
+    },
+    "ephemeris": {
+      "origin": "topocentric",
+      "refraction": false,
+      "traceSpan": "day",
+      "traceMode": "horizon"
+    },
+    "playback": {
+      "speed": 3600,
+      "stepSize": "hour",
+      "windowDuration": "day",
+      "window": {
+        "startMs": 1791089951000,
+        "endMs": 1791176351000
+      }
+    },
+    "preset": {
+      "active": null,
+      "ids": {},
+      "copies": []
+    },
+    "experiment": null,
+    "eclipse": {
+      "selected": null,
+      "request": null,
+      "zoom": 1
+    }
+  }
+}
