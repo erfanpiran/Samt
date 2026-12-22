@@ -47,6 +47,10 @@
 
 SAMT is **100% offline-first**. It makes zero external network requests, ships zero telemetry, and bundles all fonts, ephemeris math, and assets locally under a strict Content Security Policy (`default-src 'none'; connect-src 'none'`). See [`SECURITY.md`](SECURITY.md) for the full threat model and SHA-256 verification steps for release binaries.
 
+### Code Signing Policy
+Free code signing provided by [SignPath.io](https://signpath.io/), certificate by [SignPath Foundation](https://signpath.org/).
+Builds are produced deterministically via GitHub Actions from public source and approved solely by project maintainer Erfan Piran (`@erfanpiran`).
+
 ## Development & Verification
 
 ```bash
