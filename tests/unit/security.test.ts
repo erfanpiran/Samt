@@ -55,8 +55,8 @@ describe('log sanitizing', () => {
   });
 
   it('hides the home directory and credentials', () => {
-    const home = ['C:', 'Users', 'example'].join('\\\\');
-    const text = sanitizeLogMessage(`${home}\\Documents\\x.ts and ${home.replaceAll("\\\\", "/")}/y token=abc123 Authorization: Bearer sk-abcdefghijklmnopqrstuv ghp_abcdefghijklmnopqrstuvwxyz`, home);
+    const home = ['C:', 'Users', 'example'].join('\\');
+    const text = sanitizeLogMessage(`${home}\\Documents\\x.ts and ${home.replaceAll('\\', '/')}/y token=abc123 Authorization: Bearer sk-abcdefghijklmnopqrstuv ghp_abcdefghijklmnopqrstuvwxyz`, home);
     expect(text).not.toContain('Users');
     expect(text).not.toContain('abc123');
     expect(text).not.toContain('sk-abcdef');
