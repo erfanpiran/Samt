@@ -84,14 +84,26 @@ export function EdgeSectionRail({
     (id: string) => {
       const root = containerRef.current;
       if (!root) return;
-      const target = root.querySelector<HTMLElement>(`[data-rail-section="${id}"]`);
-      if (!target) return;
-      const rootRect = root.getBoundingClientRect();
-      const targetRect = target.getBoundingClientRect();
-      const nextTop = Math.max(0, root.scrollTop + (targetRect.top - rootRect.top) - 10);
-      setActiveId(id);
-      const reduced = isReducedMotionActive(reduceMotion);
-      root.scrollTo({ top: nextTop, behavior: reduced ? 'auto' : 'smooth' });
+      const isMobile = typeof window !== 'undefined' && window.innerWidth <= 768;
+      if (isMobile) {
+        const sheet = root.classList.contains('panel--inspector') ? 'inspector' : 'tools';
+        window.dispatchEvent(new CustomEvent('sal:open-mobile-sheet', { detail: { sheet } }));
+      }
+      const scrollNow = () => {
+        const target = root.querySelector<HTMLElement>(`[data-rail-section="${id}"]`);
+        if (!target) return;
+        const rootRect = root.getBoundingClientRect();
+        const targetRect = target.getBoundingClientRect();
+        const nextTop = Math.max(0, root.scrollTop + (targetRect.top - rootRect.top) - (isMobile ? 48 : 10));
+        setActiveId(id);
+        const reduced = isReducedMotionActive(reduceMotion);
+        root.scrollTo({ top: nextTop, behavior: reduced ? 'auto' : 'smooth' });
+      };
+      if (isMobile) {
+        window.requestAnimationFrame(scrollNow);
+      } else {
+        scrollNow();
+      }
     },
     [containerRef, reduceMotion],
   );
@@ -112,6 +124,7 @@ export function EdgeSectionRail({
 
   const onPointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
     if (e.button !== 0) return;
+    if (typeof window !== 'undefined' && window.innerWidth <= 768) return;
     setScrubbing(true);
     e.currentTarget.setPointerCapture(e.pointerId);
     scrubAt(e.clientY);
