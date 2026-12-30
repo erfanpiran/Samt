@@ -110,6 +110,9 @@ export function evaluateObject(construction: Construction, object: SceneObject, 
     case 'point': {
       const direction = resolvePoint(context, object);
       if (!direction) {
+        if (object.binding === 'satellite') {
+          return invalid(object, { code: 'missing-reference', message: 'the linked satellite is no longer present' });
+        }
         return object.binding === 'body'
           ? invalid(object, { code: 'no-ephemeris', message: 'a body-linked point needs the body positions for the current instant' })
           : invalid(object, { code: 'no-observer', message: 'a horizon-bound point needs an observer and an instant' });

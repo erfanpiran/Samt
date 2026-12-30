@@ -35,11 +35,14 @@ test('Stage P22: sphereStyle switches monochrome -> classic -> wireframe cleanly
   const errors = collectConsoleProblems(page);
   await open(page, 'en', 'light');
 
+  await page.getByTestId('control-center-open').click();
+  await page.getByTestId('cc-tab-display').click();
   for (const style of ['classic', 'wireframe', 'monochrome'] as const) {
-    await page.getByTestId(`sphere-style-${style}`).click();
+    await page.getByTestId('cc-sphere-style').locator(`[data-option-value="${style}"]`).click();
     await expect(page.locator('html')).toHaveAttribute('data-sphere-style', style);
-    await expect(page.getByTestId(`sphere-style-${style}`)).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.getByTestId('cc-sphere-style').locator(`[data-option-value="${style}"]`)).toHaveAttribute('aria-pressed', 'true');
   }
+  await page.getByTestId('control-center-close').click();
   await expect.poll(() => page.evaluate(() => window.__SAL_DEBUG__!.getInfo()!.activeScenes)).toBe(1);
   expect(errors).toEqual([]);
 });

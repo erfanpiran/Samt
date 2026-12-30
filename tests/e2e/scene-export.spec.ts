@@ -30,7 +30,8 @@ test('Three.js PNG has real alpha, independent dimensions, labels and themes wit
   const camera=await page.getByTestId('camera-readout').innerText();
   // Removing HTML overlays must not remove exported points or labels: they come from model data.
   await page.evaluate(()=>document.querySelectorAll('.sphere-labels,.construction-overlay,.body-overlay').forEach(el=>el.remove()));
-  await page.getByTestId('scene-export-open').click();
+  await page.getByTestId('control-center-open').click();
+  await page.getByTestId('cc-tab-export').click();
   await pickOption(page, 'export-theme', 'transparent');
   await page.getByTestId('export-preview-button').click(); await expect(page.getByTestId('export-preview')).toBeVisible();
   if (process.env['SAL_SCREENSHOT_DIR']) await page.screenshot({path:join(process.env['SAL_SCREENSHOT_DIR'],'export-panel-fa-1000.png')});
@@ -43,7 +44,7 @@ test('Three.js PNG has real alpha, independent dimensions, labels and themes wit
   await pickOption(page, 'export-theme', 'color'); await page.getByTestId('export-color').fill('#ff8800');
   await page.getByTestId('export-preview-button').click(); await expect(page.getByTestId('export-preview')).toBeVisible();
   expect((await pngInfo(page,await save(page,'sphere-color-1920.png'))).corner).toEqual([255,136,0,255]);
-  await page.getByTestId('scene-export-close').click();
+  await page.getByTestId('control-center-close').click();
   expect(await page.getByTestId('camera-readout').innerText()).toBe(camera);
   const after=await page.evaluate(id=>({point:window.__SAL_DEBUG__!.point(id),observer:window.__SAL_DEBUG__!.observer(),info:window.__SAL_DEBUG__!.getInfo()}),id);
   expect(after.point).toEqual(before.point); expect(after.observer).toEqual(before.observer);
@@ -54,7 +55,8 @@ test('Three.js PNG has real alpha, independent dimensions, labels and themes wit
 
 test('custom size errors recover, ratios and reset work, labels are rendered independently of DOM', async ({page})=>{
   await page.goto('/index.html?debug=1&skipLaunch=1'); await expect(page.locator('canvas.sphere-canvas')).toBeVisible();
-  await page.getByTestId('scene-export-open').click();
+  await page.getByTestId('control-center-open').click();
+  await page.getByTestId('cc-tab-export').click();
   await pickOption(page, 'export-ratio', 'custom'); await page.getByTestId('export-width').fill('99999');
   await page.getByTestId('export-preview-button').click(); await expect(page.getByTestId('export-status')).toHaveAttribute('role','alert');
   await expect(page.getByTestId('export-save')).toBeDisabled();
@@ -63,8 +65,10 @@ test('custom size errors recover, ratios and reset work, labels are rendered ind
   await expect(page.getByTestId('export-scale')).toHaveValue('1');
   await page.getByTestId('export-preview-button').click(); await expect(page.getByTestId('export-preview')).toBeVisible();
   const withLabels=await page.getByTestId('export-preview').getAttribute('src');
-  await page.getByTestId('scene-export-close').click();
-  await page.locator('[data-display="showLabels"]').uncheck(); await page.getByTestId('scene-export-open').click();
+  await page.getByTestId('control-center-close').click();
+  await page.locator('[data-display="showLabels"]').uncheck(); await page.getByTestId('control-center-open').click(); await page.getByTestId('cc-tab-export').click();
+  await pickOption(page, 'export-ratio', 'custom');
+  await page.getByTestId('export-width').fill('1024'); await page.getByTestId('export-height').fill('1024');
   await page.getByTestId('export-preview-button').click(); await expect(page.getByTestId('export-preview')).toBeVisible();
   expect(await page.getByTestId('export-preview').getAttribute('src')).not.toBe(withLabels);
   for (const [ratio,w,h] of [['4:3','1024','768'],['1:1','1024','1024'],['4:5','819','1024'],['9:16','576','1024']]) {
@@ -78,7 +82,8 @@ test('4K resolution and portrait alpha work on a HiDPI browser without stretchin
   try {
     await page.goto('/index.html?debug=1&skipLaunch=1'); await expect(page.locator('canvas.sphere-canvas')).toBeVisible();
     await page.getByRole('button',{name:'English',exact:true}).click();
-    await page.getByTestId('scene-export-open').click();
+    await page.getByTestId('control-center-open').click();
+    await page.getByTestId('cc-tab-export').click();
     await pickOption(page, 'export-theme', 'transparent');
     await pickOption(page, 'export-resolution', '3840');
     await page.getByTestId('export-preview-button').click(); await expect(page.getByTestId('export-preview')).toBeVisible();

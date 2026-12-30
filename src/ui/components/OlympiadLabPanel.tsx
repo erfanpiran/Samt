@@ -1,18 +1,68 @@
 import { useMemo, useRef } from 'react';
-import { CheckCircle2, ChevronLeft, ChevronRight, FileText, Filter, HelpCircle, ListChecks } from 'lucide-react';
+import {
+  CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
+  Clock,
+  Compass,
+  FileText,
+  Filter,
+  HelpCircle,
+  Layers,
+  ListChecks,
+  Map,
+  Orbit,
+  Play,
+  Sun,
+  Triangle,
+} from 'lucide-react';
 import { EdgeSectionRail, type EdgeRailSection } from '../EdgeSectionRail';
 import { PanelResize } from './PanelResize';
 import { OLYMPIAD_PROBLEMS, useLearningStore } from '../../state/learningStore';
-import type { Difficulty } from '../../core/problems/schema';
+import type { Difficulty, OlympiadProblem } from '../../core/problems/schema';
 import type { MessageKey } from '../i18n/messages';
 import { useI18n } from '../i18n/useI18n';
 import { SegmentedControl } from './SegmentedControl';
 import { SelectField } from './SelectField';
 
+type CategoryId = 'all' | 'geometry' | 'coordinates' | 'sundials' | 'time-dip' | 'projections' | 'satellites';
+
+const CATEGORIES: readonly {
+  readonly id: CategoryId;
+  readonly en: string;
+  readonly fa: string;
+  readonly Icon: typeof Layers;
+  readonly topics?: readonly string[];
+}[] = [
+  { id: 'all', en: 'All', fa: 'همه', Icon: Layers },
+  { id: 'geometry', en: 'Geometry & Area', fa: 'هندسه و مساحت', Icon: Triangle, topics: ['spherical-trig', 'spherical-area', 'precession'] },
+  { id: 'coordinates', en: 'Coords & PZX', fa: 'مختصات و PZX', Icon: Compass, topics: ['pzx-triangle', 'diurnal-arc', 'circumpolar', 'ecliptic'] },
+  { id: 'sundials', en: 'Gnomon & Sundials', fa: 'شاخص و ساعت آفتابی', Icon: Sun, topics: ['gnomon', 'sundials'] },
+  { id: 'time-dip', en: 'Time & Dip', fa: 'زمان و افت افق', Icon: Clock, topics: ['time-zones', 'horizon-dip'] },
+  { id: 'projections', en: 'Projections', fa: 'تسطیح و اسطرلاب', Icon: Map, topics: ['projections', 'astrolabe'] },
+  { id: 'satellites', en: 'Satellites', fa: 'ماهواره و مدار', Icon: Orbit, topics: ['satellites'] },
+];
+
+function matchesCategory(p: OlympiadProblem, category: CategoryId): boolean {
+  if (category === 'all') return true;
+  const cat = CATEGORIES.find((c) => c.id === category);
+  return Boolean(cat?.topics?.includes(p.topic));
+}
+
+function categoryFromTopicFilter(topicFilter: string): CategoryId {
+  if (topicFilter === 'all') return 'all';
+  if (CATEGORIES.some((c) => c.id === topicFilter)) return topicFilter as CategoryId;
+  const hit = CATEGORIES.find((c) => c.topics?.includes(topicFilter));
+  return hit?.id ?? 'all';
+}
+
 /**
- * Reworked Olympiad Problem Lab (Stage P25 Part 4):
- * - Exam / Test sub-mode completely removed; clean interactive Practice / Solve workflow.
- * - Deterministic Previous / Next navigation across the filtered 24-problem bank (olympiad-problems-v2.json).
+ * SAMT v1.1 Stage 8 — Publication-Grade Olympiad Questions Training Studio:
+ * - Icon-led Category Filter Pills across 31 problems (49 questions)
+ * - Difficulty badges + Live persisted Solved Progress Bar (Solved X / 31)
+ * - Airy problem workspace, Persian/Latin digit input via `parseUserNumber`, Hint & Solution drawers,
+ *   and one-click "Simulate in SAMT" live launch.
+ * - Preserves all Stage P19–P28 `data-testid` selectors.
  */
 export function OlympiadLabPanel() {
   const { t, language } = useI18n();
@@ -29,13 +79,15 @@ export function OlympiadLabPanel() {
   const hasCheckpoint = useLearningStore((s) => s.checkpoint !== null);
   const actions = useLearningStore.getState;
 
-  const topics = useMemo(() => [...new Set(OLYMPIAD_PROBLEMS.map((p) => p.topic))].sort(), []);
+  const activeCategory = categoryFromTopicFilter(topicFilter);
   const filtered = useMemo(
     () =>
       OLYMPIAD_PROBLEMS.filter(
-        (p) => (difficultyFilter === 'all' || p.difficulty === difficultyFilter) && (topicFilter === 'all' || p.topic === topicFilter),
+        (p) =>
+          (difficultyFilter === 'all' || p.difficulty === difficultyFilter) &&
+          (activeCategory === 'all' ? true : matchesCategory(p, activeCategory)),
       ),
-    [difficultyFilter, topicFilter],
+    [difficultyFilter, activeCategory],
   );
   const currentIdx = Math.max(0, filtered.findIndex((p) => p.id === activeProblemId));
   const problem = filtered[currentIdx] ?? filtered[0] ?? OLYMPIAD_PROBLEMS.find((p) => p.id === activeProblemId) ?? OLYMPIAD_PROBLEMS[0]!;
@@ -43,6 +95,12 @@ export function OlympiadLabPanel() {
   const shownHints = revealedHints[problem.id] ?? 0;
   const hasLockedFields = problem.initialScene.lockedFields.length > 0;
   const fieldsAreLocked = hasLockedFields && !revealedLockedFields[problem.id];
+
+  const solvedCount = useMemo(
+    () => OLYMPIAD_PROBLEMS.filter((p) => submissions[p.id]?.allCorrect).length,
+    [submissions],
+  );
+  const solvedPct = Math.round((solvedCount / OLYMPIAD_PROBLEMS.length) * 100);
 
   const stepProblem = (delta: -1 | 1) => {
     if (filtered.length === 0) return;
@@ -63,8 +121,19 @@ export function OlympiadLabPanel() {
     [fa],
   );
 
+  const diffBadgeLabel = (diff: Difficulty) =>
+    diff === 'intro'
+      ? fa ? 'پایه' : 'Foundation'
+      : diff === 'intermediate'
+        ? fa ? 'میانی' : 'Intermediate'
+        : diff === 'advanced'
+          ? fa ? 'پیشرفته' : 'National'
+          : diff === 'national'
+            ? fa ? 'ملی' : 'National'
+            : 'IOAA';
+
   return (
-    <aside ref={panelRef} className="panel panel--tools learning-panel" aria-labelledby="olympiad-lab-title" data-testid="olympiad-lab-panel">
+    <aside ref={panelRef} className="panel panel--tools learning-panel olympiad-studio" aria-labelledby="olympiad-lab-title" data-testid="olympiad-lab-panel">
       <EdgeSectionRail containerRef={panelRef} sections={railSections} ariaLabel={fa ? 'پرش سریع به بخش‌های مسئله' : 'Jump to problem section'} testId="olympiad-section-rail" />
       <div className="learning-panel__head" data-rail-section="filters">
         <h2 id="olympiad-lab-title">{t('olympiadLab.title')}</h2>
@@ -73,6 +142,38 @@ export function OlympiadLabPanel() {
             {t('learning.restoreScene')}
           </button>
         )}
+      </div>
+
+      {/* Live persisted Solved Progress Bar */}
+      <div className="studio-progress" data-testid="olympiad-progress">
+        <div className="studio-progress__head">
+          <span>{fa ? 'پیشرفت حل مسائل' : 'Solved progress'}</span>
+          <span className="num" dir="ltr" data-testid="olympiad-progress-count">{`${solvedCount} / ${OLYMPIAD_PROBLEMS.length} (${solvedPct}%)`}</span>
+        </div>
+        <div className="studio-progress__track" aria-hidden="true">
+          <div className="studio-progress__fill studio-progress__fill--ok" style={{ width: `${solvedPct}%` }} />
+        </div>
+      </div>
+
+      {/* Icon-led Category Filter Pills */}
+      <div className="oly-cat-pills" role="tablist" aria-label={t('olympiadLab.filterTopic')} data-testid="olympiad-category-pills">
+        {CATEGORIES.map(({ id, en, fa: faLabel, Icon }) => {
+          const active = activeCategory === id;
+          return (
+            <button
+              key={id}
+              type="button"
+              role="tab"
+              aria-selected={active}
+              className={`oly-cat-pill${active ? ' is-active' : ''}`}
+              data-testid={`oly-cat-${id}`}
+              onClick={() => actions().setTopicFilter(id)}
+            >
+              <Icon size={12} aria-hidden="true" />
+              <span>{fa ? faLabel : en}</span>
+            </button>
+          );
+        })}
       </div>
 
       <div className="learning-filters">
@@ -84,25 +185,12 @@ export function OlympiadLabPanel() {
             ariaLabel={t('olympiadLab.filterDifficulty')}
             options={[
               { value: 'all', label: fa ? 'همه' : 'All' },
-              { value: 'intro', label: t('learning.difficulty.intro') },
-              { value: 'intermediate', label: t('learning.difficulty.intermediate') },
-              { value: 'advanced', label: t('learning.difficulty.advanced') },
-              { value: 'ioaa', label: t('learning.difficulty.ioaa') },
+              { value: 'intro', label: fa ? 'پایه' : 'Base' },
+              { value: 'intermediate', label: fa ? 'میانی' : 'Mid' },
+              { value: 'advanced', label: fa ? 'پیشرفته' : 'Adv' },
+              { value: 'ioaa', label: 'IOAA' },
             ]}
             onChange={(val) => actions().setDifficultyFilter(val as 'all' | Difficulty)}
-          />
-        </div>
-        <div className="field-inline">
-          <span>{t('olympiadLab.filterTopic')}</span>
-          <SelectField
-            testId="olympiad-filter-topic"
-            value={topicFilter}
-            ariaLabel={t('olympiadLab.filterTopic')}
-            options={[
-              { value: 'all', label: t('learning.topic.all') },
-              ...topics.map((topic) => ({ value: topic, label: topic })),
-            ]}
-            onChange={(val) => actions().setTopicFilter(val)}
           />
         </div>
       </div>
@@ -110,14 +198,13 @@ export function OlympiadLabPanel() {
       {filtered.length > 0 && (
         <>
           <div className="field-inline">
-            <span>{t('olympiadLab.problemList')}</span>
             <SelectField
               testId="olympiad-problem-select"
               value={problem.id}
               ariaLabel={t('olympiadLab.problemList')}
               options={filtered.map((item, idx) => {
                 const sub = submissions[item.id];
-                const badge = sub ? (sub.allCorrect ? ` [${t('olympiadLab.solved')}]` : ` [${t('olympiadLab.attempted')}]`) : '';
+                const badge = sub ? (sub.allCorrect ? ' ✓' : ' •') : '';
                 return {
                   value: item.id,
                   label: `${idx + 1}. ${item.title[language]}${badge}`,
@@ -159,10 +246,10 @@ export function OlympiadLabPanel() {
       {filtered.length === 0 ? (
         <p className="note">{t('olympiadLab.noMatch')}</p>
       ) : (
-        <section className="learning-card" data-testid="olympiad-problem-card" data-rail-section="problem">
+        <section className="learning-card olympiad-studio__card" data-testid="olympiad-problem-card" data-rail-section="problem">
           <div className="learning-meta">
-            <span className="learning-badge">{t(`learning.difficulty.${problem.difficulty}` as MessageKey)}</span>
-            <span className="num" dir="ltr">{problem.topic}</span>
+            <span className={`oly-diff-badge oly-diff-badge--${problem.difficulty}`}>{diffBadgeLabel(problem.difficulty)}</span>
+            <span className="learning-badge num" dir="ltr">{problem.topic}</span>
             {problem.source && <span className="learning-badge" dir="ltr">{problem.source}</span>}
             {fieldsAreLocked && <span className="learning-badge learning-badge--warn" data-testid="mystery-lock-badge">{t('olympiadLab.lockedBadge')}</span>}
             {submission?.allCorrect && <span className="learning-badge learning-badge--ok">{t('olympiadLab.solved')}</span>}
@@ -269,7 +356,8 @@ export function OlympiadLabPanel() {
                 data-testid="olympiad-show-hint"
                 onClick={() => actions().revealNextHint(problem.id)}
               >
-                {t('olympiadLab.showHint', { shown: shownHints, total: problem.hints.length })}
+                <HelpCircle size={12} aria-hidden="true" />
+                <span>{t('olympiadLab.showHint', { shown: shownHints, total: problem.hints.length })}</span>
               </button>
               {shownHints > 0 && (
                 <ol className="learning-hints__list" data-testid="olympiad-hints-list">
@@ -283,11 +371,12 @@ export function OlympiadLabPanel() {
 
           <button
             type="button"
-            className="button button--small"
+            className="button button--small lesson-try-live"
             data-testid="olympiad-visual-verify"
             onClick={() => actions().triggerVisualVerify(problem.id)}
           >
-            {t(problem.visualVerifyAction.revealLockedFields ? 'olympiadLab.visualVerify' : 'olympiadLab.visualVerifyNoReveal')}
+            <Play size={12} aria-hidden="true" />
+            <span>{fa ? 'شبیه‌سازی در سمت' : 'Simulate in SAMT'}</span>
           </button>
 
           {overlayNote && (

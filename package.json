@@ -1,6 +1,6 @@
 {
   "name": "spherical-astronomy-lab",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "productName": "SAMT",
   "description": "SAMT — Spherical Astronomy Modeling Toolkit: an offline desktop laboratory for spherical geometry, celestial coordinates, and observational astronomy.",

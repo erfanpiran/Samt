@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { parseProject } from '../../core/projects/schema';
 import { applyProject, blankProject, captureScene, captureRecovery, makeProject, projectSources } from '../../state/projectScene';
 import { exportExperiment } from '../../state/projectExport';
@@ -9,6 +10,7 @@ import { useEphemerisStore } from '../../state/ephemerisStore';
 import type { ProjectResult } from '../../shared/projectTransport';
 import { getBridge } from '../bridge';
 import { useI18n } from '../i18n/useI18n';
+import { clampPopoverRect } from '../viewportPosition';
 const fingerprint = () => JSON.stringify({ scene: captureScene(), recovery: captureRecovery() });
 const newId = (): string => crypto.randomUUID();
 const paint = () => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
@@ -30,8 +32,10 @@ const ERROR_TEXT: Record<string, [string, string]> = {
   'credential-text': ['متن دارای الگوی اطلاعات محرمانه است؛ آن را حذف کنید.', 'Remove credential-like text before saving.'],
 };
 export function ProjectMenu() {
-  const { language } = useI18n(), fa = language === 'fa', bridge = getBridge();
+  const { language, dir } = useI18n(), fa = language === 'fa', bridge = getBridge();
   const [dirty, setDirty] = useState(false), [busy, setBusy] = useState(false), [status, setStatus] = useState<readonly [string, string]>(['', '']), [fileName, setFileName] = useState(''), [open, setOpen] = useState(false);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const popupRef = useRef<HTMLDivElement>(null);
   const state = useRef({ baseline: fingerprint(), id: newId(), version: __APP_VERSION__, working: false, reportedDirty: false });
   const languageRef = useRef(language); languageRef.current = language;
   const baseline = () => { state.current.baseline = fingerprint(); updateDirty(); };
@@ -119,12 +123,58 @@ export function ProjectMenu() {
     // The bridge is frozen and callbacks read live stores/refs; locale is read from languageRef.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [bridge]);
+  useLayoutEffect(() => {
+    if (!open) return;
+    const place = () => {
+      const btn = triggerRef.current;
+      const pop = popupRef.current;
+      if (!btn || !pop) return;
+      const btnRect = btn.getBoundingClientRect();
+      const popWidth = Math.min(285, Math.max(220, window.innerWidth - 16));
+      pop.style.width = `${Math.round(popWidth)}px`;
+      const popHeight = pop.scrollHeight || 280;
+      const pos = clampPopoverRect(btnRect, popWidth, popHeight, dir, 8, 6);
+      pop.style.left = `${pos.left}px`;
+      pop.style.top = `${pos.top}px`;
+      pop.style.maxHeight = `${pos.maxHeight}px`;
+    };
+    place();
+    window.addEventListener('resize', place);
+    window.addEventListener('scroll', place, true);
+    return () => {
+      window.removeEventListener('resize', place);
+      window.removeEventListener('scroll', place, true);
+    };
+  }, [open, dir]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (event: MouseEvent) => {
+      const target = event.target as Node;
+      if (triggerRef.current?.contains(target) || popupRef.current?.contains(target)) return;
+      setOpen(false);
+    };
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.stopPropagation();
+        setOpen(false);
+        triggerRef.current?.focus();
+      }
+    };
+    document.addEventListener('mousedown', onDown);
+    window.addEventListener('keydown', onKey, true);
+    return () => {
+      document.removeEventListener('mousedown', onDown);
+      window.removeEventListener('keydown', onKey, true);
+    };
+  }, [open]);
+
   return <div className="project-menu">
-    <button className="button button--small" data-testid="project-menu" aria-expanded={open} onClick={() => setOpen(!open)} disabled={!bridge || busy} title={fileName || (fa ? 'پروژهٔ جدید' : 'New project')}>{fa ? 'پروژه' : 'Project'}{dirty ? ' *' : ''}</button>
-    {open && <div className="project-menu__popup" role="group" aria-label={fa ? 'فایل پروژه' : 'Project file'}>
+    <button ref={triggerRef} className="button button--small" data-testid="project-menu" aria-expanded={open} onClick={() => setOpen(!open)} disabled={!bridge || busy} title={fileName || (fa ? 'پروژهٔ جدید' : 'New project')}>{fa ? 'پروژه' : 'Project'}{dirty ? ' *' : ''}</button>
+    {open && createPortal(<div ref={popupRef} className="project-menu__popup project-menu__popup--fixed" data-sal-overlay="menu" data-testid="project-menu-popup" dir={dir} role="group" aria-label={fa ? 'فایل پروژه' : 'Project file'}>
       {(['new', 'open', 'save', 'save-as', 'export', 'recovery-save', 'recovery-open'] as const).map((action, i) => <button key={action} className="button button--small" data-testid={`project-${action}`} onClick={() => void run(action)}>{(fa ? ['جدید', 'بازکردن…', 'ذخیره', 'ذخیره با نام…', 'گزارش + CSV + تصویر نمای علمی…', 'ثبت بازیابی محلی', 'بازکردن بازیابی محلی'] : ['New', 'Open…', 'Save', 'Save as…', 'Report + CSV + scientific-view PNG…', 'Checkpoint local recovery', 'Open local recovery'])[i]}</button>)}
       <small>{fa ? 'فایل پروژه بازشدنی است؛ خروجی آزمایش در یک پوشهٔ جدید ذخیره می‌شود.' : 'Project files reopen. An export creates a new folder containing all companions.'}</small>
-    </div>}
+    </div>, document.body)}
     <span role="status" data-testid="project-status" className="project-menu__status">{busy ? (fa ? 'در حال انجام…' : 'Working…') : status[fa ? 0 : 1]}</span>
   </div>;
 }

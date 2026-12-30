@@ -29,6 +29,11 @@ export const STEP_SIZES_MS = {
 } as const;
 export type StepSize = keyof typeof STEP_SIZES_MS;
 
+/** One mean sidereal month (27.321661 d): the Moon returns to the same inertial longitude. */
+export const SIDEREAL_MONTH_MS = 27.321661 * 86_400_000;
+/** One mean tropical year (365.2422 d): the Sun returns to the equinox. */
+export const TROPICAL_YEAR_MS = 365.2422 * 86_400_000;
+
 export const WINDOW_DURATIONS_MS = {
   day: 86_400_000,
   week: 7 * 86_400_000,

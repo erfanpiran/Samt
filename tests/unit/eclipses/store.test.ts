@@ -39,7 +39,7 @@ it('preset recovery includes selected eclipse/request/zoom and recalculates loca
   useEclipseStore.getState().select(event,false); useEclipseStore.getState().setZoom(3);
   expect(usePresetStore.getState().load(PRESETS.find(p=>p.id==='octant'))).toBe(true); expect(useEclipseStore.getState().selected).toBeNull();
   usePresetStore.getState().restore(); expect(useEclipseStore.getState().selected).toEqual(event); expect(useEclipseStore.getState().zoom).toBe(3);
-  expect(useObserverStore.getState().utcMs).toBe(originalUtc); expect(useLabStore.getState().stageView).toBe('eclipses'); expect(useEclipseStore.getState().localStatus).toBe('running');
+  expect(useObserverStore.getState().utcMs).toBe(originalUtc); expect(useLabStore.getState().stageView).toBe('experiments'); expect(useLabStore.getState().pendingExperimentLab).toBe('eclipses'); expect(useEclipseStore.getState().localStatus).toBe('running');
 });
 it('simultaneous sphere uses same topocentric geometric product even if ordinary-view origin/refraction preferences differ',()=>{
   useLabStore.setState({stageView:'eclipses',display:{...useLabStore.getState().display,showSun:true,showMoon:true}}); useEphemerisStore.setState({origin:'geocentric',refraction:true});

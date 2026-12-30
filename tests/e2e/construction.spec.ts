@@ -86,11 +86,11 @@ test.describe('P03 construction tools', () => {
   test('numeric equatorial input: RA in hours and in degrees give the same point; RA wraps, Dec does not', async ({ page }) => {
     await open(page);
     await addPointNumeric(page, '6', '0', 'hours');
-    await expect(page.getByTestId('point-position')).toContainText('6.000000 h (90.00000°)');
+    await expect(page.getByTestId('point-position')).toContainText('6.00 h (90.00°)');
     await addPointNumeric(page, '90', '0', 'degrees');
-    await expect(page.getByTestId('point-position')).toContainText('6.000000 h (90.00000°)');
+    await expect(page.getByTestId('point-position')).toContainText('6.00 h (90.00°)');
     await addPointNumeric(page, '25', '0', 'hours'); // P04: longitudes are wrapped, 25 h → 1 h
-    await expect(page.getByTestId('coord-equatorial')).toContainText('1.000000 h (15.00000°)');
+    await expect(page.getByTestId('coord-equatorial')).toContainText('1.00 h (15.00°)');
     await addPointNumeric(page, '1', '91', 'hours'); // latitudes are never wrapped: rejected
     await expect(page.locator('.numeric [role="alert"]')).toBeVisible();
     expect(await objects(page)).toBe(3);
@@ -122,6 +122,7 @@ test.describe('P03 construction tools', () => {
 
   test('octant example: angle sum 270°; dragging a vertex updates live; one undo restores 270°; redo reapplies', async ({ page }) => {
     await open(page);
+    await page.getByTestId('view-experiments').click();
     await page.locator('[data-example="octant"]').click();
     await expect(page.getByTestId('angle-sum')).toHaveText('270.000000°');
     await expect(page.getByTestId('excess')).toContainText('90.000000°');
@@ -157,6 +158,7 @@ test.describe('P03 construction tools', () => {
 
   test('deleting a point removes its dependents (listed beforehand); undo/redo and keyboard shortcuts work', async ({ page }) => {
     await open(page);
+    await page.getByTestId('view-experiments').click();
     await page.locator('[data-example="octant"]').click();
     expect(await objects(page)).toBe(7);
     await expect(page.getByTestId('readout-yaw')).toHaveText('135.0°');
@@ -183,6 +185,7 @@ test.describe('P03 construction tools', () => {
 
   test('undo/Delete shortcuts are ignored while typing in a field', async ({ page }) => {
     await open(page);
+    await page.getByTestId('view-experiments').click();
     await page.locator('[data-example="octant"]').click();
     await clickEqj(page, [1, 0, 0]);
     await page.getByTestId('numeric-lon').click();
@@ -229,6 +232,7 @@ test.describe('P03 construction tools', () => {
 
   test('an edit that makes a triangle collinear shows it as invalid with an explanation (no stale numbers); undo fixes it', async ({ page }) => {
     await open(page);
+    await page.getByTestId('view-experiments').click();
     await page.locator('[data-example="octant"]').click();
     await page.locator('[data-object="p3"]').click(); // C
     await page.getByTestId('edit-lon').fill('3');
@@ -244,6 +248,7 @@ test.describe('P03 construction tools', () => {
 
   test('great vs small circle demo; small circle by pole + click; great circle from a numeric pole', async ({ page }) => {
     await open(page);
+    await page.getByTestId('view-experiments').click();
     await page.locator('[data-example="great-vs-small"]').click();
     await expect(page.getByTestId('sc-class')).toContainText('not a geodesic');
     await expect(page.getByTestId('sc-rho')).toContainText('45.000000°');
@@ -262,11 +267,12 @@ test.describe('P03 construction tools', () => {
     await page.getByTestId('numeric-lon').fill('0');
     await page.getByTestId('numeric-lat').fill('90');
     await page.getByTestId('numeric-add-gc').click();
-    await expect(page.getByTestId('gc-pole')).toContainText('+90.00000°');
+    await expect(page.getByTestId('gc-pole')).toContainText('+90.00°');
   });
 
   test('points have front/back styling and stay readable at maximum zoom', async ({ page }) => {
     await open(page);
+    await page.getByTestId('view-experiments').click();
     await page.locator('[data-example="octant"]').click();
     await expect(page.getByTestId('readout-yaw')).toHaveText('135.0°');
     await expect(page.locator('.cpoint.is-back')).toHaveCount(0);
@@ -279,6 +285,7 @@ test.describe('P03 construction tools', () => {
     expect((await project(page, [1, 0, 0])).front).toBe(false);
     await page.getByTestId('far-side').check(); // labels of far points remain visible but faint
     await page.keyboard.press('0');
+    await page.getByTestId('view-experiments').click();
     await page.locator('[data-example="octant"]').click();
     const box = (await canvas.boundingBox())!;
     await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);

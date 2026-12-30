@@ -94,6 +94,68 @@ export type HitResult = { readonly kind: 'point'; readonly id: string; readonly 
 export const POINT_HIT_RADIUS_PX = 10;
 export const LINE_HIT_RADIUS_PX = 6;
 
+export interface InspectablePoint extends PickablePoint {
+  readonly kind: 'body' | 'reference' | 'construction';
+  readonly radiusPx?: number;
+}
+
+export interface InspectablePolyline extends PickablePolyline {
+  readonly kind: 'construction' | 'polar-triangle';
+}
+
+export type InspectHitResult =
+  | { readonly kind: 'body' | 'reference' | 'construction'; readonly id: string; readonly position: Vec3; readonly side: SphereSide }
+  | { readonly kind: 'polar-triangle'; readonly id: 'polar-triangle' }
+  | null;
+
+/**
+ * Screen-space hit test for click-to-inspect selection.
+ * Priority: construction points > Sun/Moon bodies > fundamental reference points > construction lines > polar triangle.
+ */
+export function hitTestInspectables(
+  basis: ViewBasis,
+  x: number,
+  y: number,
+  points: readonly InspectablePoint[],
+  polylines: readonly InspectablePolyline[],
+  farSide: boolean,
+): InspectHitResult {
+  const rank = (kind: InspectablePoint['kind']): number => (kind === 'construction' ? 0 : kind === 'body' ? 1 : 2);
+  let bestPoint: { point: InspectablePoint; score: number; side: SphereSide; rank: number } | null = null;
+  for (const point of points) {
+    const s = projectToScreen(basis, point.position);
+    const side: SphereSide = s.depth >= 0 ? 'front' : 'back';
+    if (side === 'back' && !farSide) continue;
+    const distance = Math.hypot(s.x - x, s.y - y);
+    const maxR = point.radiusPx ?? POINT_HIT_RADIUS_PX;
+    if (distance > maxR) continue;
+    const score = distance + (side === 'back' ? 0.5 : 0);
+    const r = rank(point.kind);
+    if (!bestPoint || r < bestPoint.rank || (r === bestPoint.rank && score < bestPoint.score)) {
+      bestPoint = { point, score, side, rank: r };
+    }
+  }
+  if (bestPoint) {
+    return { kind: bestPoint.point.kind, id: bestPoint.point.id, position: bestPoint.point.position, side: bestPoint.side };
+  }
+  let bestLine: { polyline: InspectablePolyline; distance: number } | null = null;
+  for (const polyline of polylines) {
+    for (let i = 1; i < polyline.points.length; i += 1) {
+      const a = projectToScreen(basis, polyline.points[i - 1]!);
+      const b = projectToScreen(basis, polyline.points[i]!);
+      const front = a.depth >= 0 && b.depth >= 0;
+      if (!front && !farSide) continue;
+      const distance = distanceToSegment(x, y, a.x, a.y, b.x, b.y) + (front ? 0 : 0.5);
+      if (distance <= LINE_HIT_RADIUS_PX + 1 && (!bestLine || distance < bestLine.distance)) {
+        bestLine = { polyline, distance };
+      }
+    }
+  }
+  if (!bestLine) return null;
+  if (bestLine.polyline.kind === 'polar-triangle') return { kind: 'polar-triangle', id: 'polar-triangle' };
+  return { kind: 'construction', id: bestLine.polyline.id, position: bestLine.polyline.points[0] ?? [0, 0, 1], side: 'front' };
+}
+
 /**
  * Screen-space hit test with constant pixel tolerances (independent of zoom). Points win over shapes; the visible
  * (front) hemisphere is the default target, and far-side objects are only considered when `farSide` is explicitly on.

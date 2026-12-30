@@ -11,6 +11,7 @@ import { GuidedLessonsPanel } from './components/GuidedLessonsPanel';
 import { ImmersiveTeachingOverlay } from './components/ImmersiveTeachingOverlay';
 import { OlympiadLabPanel } from './components/OlympiadLabPanel';
 import { LaunchScreen } from './LaunchScreen';
+import { ControlCenterDrawer } from './components/ControlCenterDrawer';
 import { useLearningStore } from '../state/learningStore';
 import { useI18n } from './i18n/useI18n';
 import { useConstructionShortcuts } from './useConstructionShortcuts';
@@ -31,7 +32,6 @@ export function App() {
   const fa = language === 'fa';
   const panels = useLabStore((state) => state.panels);
   const layout = useLabStore(s=>s.workspaceLayout);
-  const ratio = useLabStore(s=>s.workspaceRatio);
   const appMode = useLearningStore((s) => s.appMode);
   const [mobileSheet, setMobileSheet] = useState<'closed' | 'tools' | 'inspector'>('closed');
   const toolsVisible=panels.tools && layout!=='focus', inspectorVisible=panels.inspector && layout!=='focus';
@@ -64,7 +64,6 @@ export function App() {
         className="app"
         data-layout={layout}
         data-mode={appMode}
-        data-ratio={ratio}
         data-tools={toolsVisible ? 'on' : 'off'}
         data-inspector={inspectorVisible ? 'on' : 'off'}
         data-timebar={panels.timeBar ? 'on' : 'off'}
@@ -120,6 +119,7 @@ export function App() {
           </>
         )}
         <ImmersiveTeachingOverlay />
+        <ControlCenterDrawer />
         <LaunchScreen onOpenAbout={() => window.dispatchEvent(new CustomEvent('sal:open-about'))} />
       </div>
     </ErrorBoundary>

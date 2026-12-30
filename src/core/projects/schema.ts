@@ -34,8 +34,9 @@ const sceneObject: Check = x => {
   if (!rec(x)) return false;
   const base = { id, label: nullable(text) };
   switch (x.kind) {
-    case 'point': return object({ ...base, label: text, kind: choice('point'), binding: choice('inertial', 'horizon', 'body', 'pole-of-date'), vector: unit, link: optional(link), snapshot: optional(snapshot) })(x)
-      && (x.binding === 'body' ? link(x.link) && x.snapshot === undefined : x.link === undefined)
+    case 'point': return object({ ...base, label: text, kind: choice('point'), binding: choice('inertial', 'horizon', 'body', 'pole-of-date', 'satellite'), vector: unit, link: optional(link), snapshot: optional(snapshot), satelliteId: optional(id) })(x)
+      && (x.binding === 'body' ? link(x.link) && x.snapshot === undefined && x.satelliteId === undefined : x.link === undefined)
+      && (x.binding === 'satellite' ? typeof x.satelliteId === 'string' && x.snapshot === undefined : x.satelliteId === undefined)
       && (x.snapshot === undefined || x.binding === 'inertial' && rec(x.snapshot) && (x.snapshot.origin === 'topocentric' ? validSite(x.snapshot.site) : x.snapshot.site === null));
     case 'arc': return object({ ...base, kind: choice('arc'), from: id, to: id, guide: nullable(guide) })(x);
     case 'triangle': return object({ ...base, kind: choice('triangle'), vertices: v => array(id, 3)(v) && (v as unknown[]).length === 3 })(x);
@@ -63,6 +64,23 @@ const eventRequest: Check = x => object({ event: choice(...EVENT_IDS), startUtcM
 const analemma = object({ year: x => integer(x) && number(1900, 2100)(x), hour: x => integer(x) && number(0, 23)(x), minute: x => integer(x) && number(0, 59)(x), timeZone: zone, site: validSite });
 const eclipseRequest: Check = x => object({ type: choice('solar', 'lunar'), startUtcMs: utc, endUtcMs: utc })(x) && validEclipseSearch(x as EclipseSearchRequest);
 const preset: Check = x => validatePreset(x).ok;
+const keplerSat = object({
+  id,
+  name: text,
+  color: x => typeof x === 'string' && /^#[0-9a-fA-F]{6}$/.test(x),
+  presetId: optional(choice('iss', 'geo', 'molniya', 'sso', 'custom')),
+  visible: bool,
+  showMarkers: bool,
+  showSightline: bool,
+  semiMajorAxisKm: number(6498, 200000),
+  eccentricity: number(0, 0.90),
+  inclinationDeg: number(0, 180),
+  raanDeg: number(0, 360),
+  argPeriapsisDeg: number(0, 360),
+  meanAnomalyAtEpochDeg: number(0, 360),
+  epochMs: utc,
+  j2Precession: bool,
+});
 const scene = object({
   observer: object({ location, utcMs: utc, timeZone: zone }), construction, selection: array(id),
   constructionSettings: object({ farSide: bool, newBinding: binding, radius: object({ enabled: bool, value: number(1e-12, 1e15), unit: choice('m', 'km', 'AU') }) }),
@@ -75,6 +93,7 @@ const scene = object({
   preset: object({ active: nullable(preset), copies: array(preset, 100), ids: dict(id, id) }),
   experiment: nullable(x => object({ kind: choice('events'), request: eventRequest })(x) || object({ kind: choice('analemma'), request: analemma })(x)),
   eclipse: object({ selected: nullable(object({ type: choice('solar', 'lunar'), peakUtcMs: number(Date.UTC(1900, 0), Date.UTC(2101, 0) - 1) })), request: nullable(eclipseRequest), zoom: number(.25, 8) }),
+  keplerianSatellites: optional(object({ items: array(keplerSat, 32), activeId: nullable(id) })),
 });
 function checkedScene(x: unknown): boolean {
   if (!scene(x)) return false;

@@ -287,6 +287,8 @@ export class ConstructionLayer {
       (marker.lastChild as HTMLSpanElement).textContent = point.label;
       marker.classList.toggle('is-selected', point.selected);
       marker.classList.toggle('is-picked', point.picked);
+      if (point.color && point.color !== 'default') marker.dataset['color'] = point.color;
+      else delete marker.dataset['color'];
       next.set(point.id, marker);
     }
     for (const [id, marker] of this.markers) if (!next.has(id)) marker.remove();

@@ -41,7 +41,13 @@ test.describe('P06 Earth map and observer location', () => {
     await open(page);
     await page.getByTestId('view-map').click();
     await expect(page.getByTestId('earth-map')).toBeVisible();
-    await expect(page.locator('.earthmap__land')).toHaveAttribute('d', /^M/);
+    const engine = await page.getByTestId('proj-viewport').getAttribute('data-proj-engine');
+    if (engine === 'webgl') {
+      const url = await page.evaluate(() => document.querySelector<HTMLCanvasElement>('[data-testid="projection-gl-canvas"]')!.toDataURL('image/png'));
+      expect(url).toMatch(/^data:image\/png;base64,.+/);
+    } else {
+      await expect(page.getByTestId('builtin-map-image')).toHaveAttribute('href', /^data:image\/png;base64,.+/);
+    }
     const inset = await page.getByTestId('sphere-viewport').boundingBox();
     expect(inset!.width).toBeGreaterThan(100);
     expect(inset!.height).toBeGreaterThan(100);
@@ -103,8 +109,8 @@ test.describe('P06 Earth map and observer location', () => {
     await expect(marker).toHaveCount(1);
     expect(Number(await marker.getAttribute('data-x'))).toBeCloseTo(51.389, 6);
     expect(Number(await marker.getAttribute('data-y'))).toBeCloseTo(-35.6892, 6);
-    await expect(page.getByTestId('location-geodetic')).toContainText('35°41′21.1″ N');
-    await expect(page.getByTestId('location-geocentric')).toContainText('φ − φ′ = 655.6″');
+    await expect(page.getByTestId('location-geodetic')).toContainText('35°41′21.12″ N');
+    await expect(page.getByTestId('location-geocentric')).toContainText('φ − φ′ = 655.63″');
   });
 
   test('the ±180° seam and the poles behave sensibly', async ({ page }) => {

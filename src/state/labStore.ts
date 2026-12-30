@@ -17,6 +17,8 @@ export type StageView = 'sphere' | 'map' | 'observer' | 'gnomon' | 'experiments'
 export type CoordinatePrecision = number | null;
 export type WorkspaceLayout = 'standard' | 'focus' | 'stacked';
 export type WorkspaceRatio = 'auto' | '16:9' | '4:3' | '1:1' | '9:16';
+export type ControlCenterTab = 'workspace' | 'display' | 'overlays' | 'camera' | 'export' | 'appearance';
+export const DEFAULT_COORDINATE_PRECISION: CoordinatePrecision = 2;
 export function validCoordinatePrecision(value: unknown): value is CoordinatePrecision {
   return value === null || (typeof value === 'number' && Number.isInteger(value) && value >= 0 && value <= 8);
 }
@@ -37,8 +39,11 @@ export interface LabState {
   viewCommand: ViewCommand | null;
   alwaysOnTop: AlwaysOnTopState;
   stageView: StageView;
+  pendingExperimentLab: string | null;
   coordinatePrecision: CoordinatePrecision;
   observerInfoVisible: boolean;
+  observerGlobeVisible: boolean;
+  showCapitals: boolean;
   lookDetailsVisible: boolean;
   appTheme: AppTheme;
   redIntensity: number;
@@ -48,12 +53,22 @@ export interface LabState {
   reduceMotion: boolean;
   showLaunchScreen: boolean;
   snapToReferences: boolean;
+  overThePoleMode: boolean;
+  showObjectInfoCards: boolean;
+  controlCenterOpen: boolean;
+  controlCenterTab: ControlCenterTab;
   angleFormat: 'decimal' | 'dms';
   labelDensity: 'minimal' | 'standard';
   immersiveTeaching: ImmersiveTeachingPref;
   density: 'comfortable' | 'compact';
   uiScale: number;
   panelWidths: { tools: number; inspector: number };
+  setOverThePoleMode(enabled: boolean): void;
+  toggleOverThePoleMode(): void;
+  setShowObjectInfoCards(show: boolean): void;
+  toggleShowObjectInfoCards(): void;
+  setControlCenterOpen(open: boolean, tab?: ControlCenterTab): void;
+  setControlCenterTab(tab: ControlCenterTab): void;
   setUiVerbosity(verbosity: UiVerbosity): void;
   toggleMinimalMode(): void;
   setSphereStyle(style: SphereVisualStyle): void;
@@ -75,7 +90,7 @@ export interface LabState {
   setUiScale(value: number): void;
   setPanelWidth(panel: 'tools' | 'inspector', width: number): void;
   resetLayout(): void;
-  applyWorkspacePreset(preset: 'construction' | 'observation' | 'teaching'): void;
+  applyWorkspacePreset(preset: 'construction' | 'observation' | 'teaching' | 'reading'): void;
   workspaceLayout: WorkspaceLayout;
   workspaceRatio: WorkspaceRatio;
   setAppTheme(theme: AppTheme): void;
@@ -85,7 +100,13 @@ export interface LabState {
   toggleLookDetails(): void;
   setCoordinatePrecision(digits: CoordinatePrecision): void;
   toggleObserverInfo(): void;
+  setObserverGlobeVisible(visible: boolean): void;
+  toggleObserverGlobe(): void;
+  setShowCapitals(show: boolean): void;
+  toggleShowCapitals(): void;
   setStageView(view: StageView): void;
+  openExperimentLab(labId: string): void;
+  clearPendingExperimentLab(): void;
   setLanguage(language: Language): void;
   toggleDisplay(key: keyof DisplayOptions): void;
   togglePanel(key: PanelKey): void;
@@ -132,7 +153,7 @@ export const safeStorage: StateStorage = {
 
 interface PersistedState {
   redIntensity?: unknown; density?: unknown; uiScale?: unknown; panelWidths?: {tools?: unknown; inspector?: unknown};
-  uiVerbosity?: unknown; sphereStyle?: unknown; hideAllLabels?: unknown; reduceMotion?: unknown; showLaunchScreen?: unknown; snapToReferences?: unknown; angleFormat?: unknown; labelDensity?: unknown; immersiveTeaching?: unknown;
+  uiVerbosity?: unknown; sphereStyle?: unknown; hideAllLabels?: unknown; reduceMotion?: unknown; showLaunchScreen?: unknown; snapToReferences?: unknown; overThePoleMode?: unknown; showObjectInfoCards?: unknown; angleFormat?: unknown; labelDensity?: unknown; immersiveTeaching?: unknown;
   appTheme?: unknown;
   workspaceLayout?: unknown;
   workspaceRatio?: unknown;
@@ -166,19 +187,23 @@ export function mergePersisted(persisted: unknown, current: LabState): LabState 
     reduceMotion: typeof stored.reduceMotion === 'boolean' ? stored.reduceMotion : false,
     showLaunchScreen: typeof stored.showLaunchScreen === 'boolean' ? stored.showLaunchScreen : true,
     snapToReferences: typeof stored.snapToReferences === 'boolean' ? stored.snapToReferences : true,
+    overThePoleMode: typeof stored.overThePoleMode === 'boolean' ? stored.overThePoleMode : false,
+    showObjectInfoCards: typeof stored.showObjectInfoCards === 'boolean' ? stored.showObjectInfoCards : true,
     angleFormat: stored.angleFormat === 'dms' ? 'dms' : 'decimal',
     labelDensity: stored.labelDensity === 'minimal' ? 'minimal' : 'standard',
     immersiveTeaching: validImmersivePref(stored.immersiveTeaching) ? stored.immersiveTeaching : 'ask',
     redIntensity: bounded(stored.redIntensity,0.6,1,0.85), density: stored.density === 'compact' ? 'compact' : 'comfortable', uiScale: bounded(stored.uiScale,0.9,1.25,1),
     panelWidths: {tools:bounded(stored.panelWidths?.tools,210,420,236),inspector:bounded(stored.panelWidths?.inspector,250,460,312)},
     workspaceLayout: stored.workspaceLayout === 'focus' || stored.workspaceLayout === 'stacked' ? stored.workspaceLayout : 'standard',
-    workspaceRatio: stored.workspaceRatio === '16:9' || stored.workspaceRatio === '4:3' || stored.workspaceRatio === '1:1' || stored.workspaceRatio === '9:16' ? stored.workspaceRatio : 'auto',
-    lookDetailsVisible: typeof stored.lookDetailsVisible === 'boolean' ? stored.lookDetailsVisible : true,
+    workspaceRatio: 'auto',
+    lookDetailsVisible: typeof stored.lookDetailsVisible === 'boolean' ? stored.lookDetailsVisible : false,
     language,
     display: pickBooleans(DEFAULT_DISPLAY_OPTIONS, stored.display),
     panels: pickBooleans(DEFAULT_PANELS, stored.panels),
-    coordinatePrecision: validCoordinatePrecision(stored.coordinatePrecision) ? stored.coordinatePrecision : null,
+    coordinatePrecision: validCoordinatePrecision(stored.coordinatePrecision) ? stored.coordinatePrecision : DEFAULT_COORDINATE_PRECISION,
     observerInfoVisible: typeof stored.observerInfoVisible === 'boolean' ? stored.observerInfoVisible : true,
+    observerGlobeVisible: typeof (stored as { observerGlobeVisible?: unknown }).observerGlobeVisible === 'boolean' ? (stored as { observerGlobeVisible: boolean }).observerGlobeVisible : true,
+    showCapitals: typeof (stored as { showCapitals?: unknown }).showCapitals === 'boolean' ? (stored as { showCapitals: boolean }).showCapitals : false,
   };
 }
 
@@ -188,8 +213,14 @@ export const useLabStore = create<LabState>()(
   persist(
     (set) => ({
       language: 'fa',
-      appTheme: 'light', uiVerbosity: 'guided', sphereStyle: 'monochrome', hideAllLabels: false, reduceMotion: false, showLaunchScreen: true, snapToReferences: true, angleFormat: 'decimal', labelDensity: 'standard', immersiveTeaching: 'ask', workspaceLayout: 'standard', workspaceRatio: 'auto', lookDetailsVisible: true,
+      appTheme: 'light', uiVerbosity: 'guided', sphereStyle: 'monochrome', hideAllLabels: false, reduceMotion: false, showLaunchScreen: true, snapToReferences: true, overThePoleMode: false, showObjectInfoCards: true, controlCenterOpen: false, controlCenterTab: 'workspace', angleFormat: 'decimal', labelDensity: 'standard', immersiveTeaching: 'ask', workspaceLayout: 'standard', workspaceRatio: 'auto', lookDetailsVisible: false,
       redIntensity:0.85, density:'comfortable', uiScale:1, panelWidths:{tools:236,inspector:312},
+      setOverThePoleMode: overThePoleMode => set({ overThePoleMode }),
+      toggleOverThePoleMode: () => set(s => ({ overThePoleMode: !s.overThePoleMode })),
+      setShowObjectInfoCards: showObjectInfoCards => set({ showObjectInfoCards }),
+      toggleShowObjectInfoCards: () => set(s => ({ showObjectInfoCards: !s.showObjectInfoCards })),
+      setControlCenterOpen: (controlCenterOpen, tab) => set(s => ({ controlCenterOpen, controlCenterTab: tab ?? s.controlCenterTab })),
+      setControlCenterTab: controlCenterTab => set({ controlCenterTab }),
       setUiVerbosity: uiVerbosity => { if (validVerbosity(uiVerbosity)) set({ uiVerbosity }); },
       toggleMinimalMode: () => set(s => ({ uiVerbosity: s.uiVerbosity === 'guided' ? 'minimal' : 'guided' })),
       setSphereStyle: sphereStyle => { if (validSphereStyle(sphereStyle)) set({ sphereStyle }); },
@@ -210,11 +241,11 @@ export const useLabStore = create<LabState>()(
       setDensity:density=>set({density}), setUiScale:value=>set({uiScale:bounded(value,0.9,1.25,1)}),
       setPanelWidth:(panel,width)=>set(s=>({panelWidths:{...s.panelWidths,[panel]:bounded(width,panel==='tools'?210:250,panel==='tools'?420:460,panel==='tools'?236:312)}})),
       resetLayout:()=>set({workspaceLayout:'standard',workspaceRatio:'auto',panels:DEFAULT_PANELS,panelWidths:{tools:236,inspector:312}}),
-      applyWorkspacePreset:preset=>set({workspaceLayout:preset==='teaching'?'focus':'standard',stageView:preset==='observation'?'observer':'sphere',panels:DEFAULT_PANELS,panelWidths:{tools:236,inspector:312}}),
+      applyWorkspacePreset:preset=>set({workspaceLayout:preset==='teaching'?'focus':preset==='reading'?'stacked':'standard',stageView:preset==='observation'?'observer':'sphere',panels:DEFAULT_PANELS,panelWidths:{tools:236,inspector:312}}),
       setAppTheme: appTheme => {if(validTheme(appTheme)) set({ appTheme });},
       setWorkspaceLayout: workspaceLayout => set({ workspaceLayout }),
-      setWorkspaceRatio: workspaceRatio => set({ workspaceRatio }),
-      resetWorkspacePreferences: () => set({ redIntensity:0.85, density:'comfortable', uiScale:1, panelWidths:{tools:236,inspector:312}, appTheme: 'light', workspaceLayout: 'standard', workspaceRatio: 'auto', panels: DEFAULT_PANELS, coordinatePrecision: null, observerInfoVisible: true, lookDetailsVisible: true }),
+      setWorkspaceRatio: () => set({ workspaceRatio: 'auto' }),
+      resetWorkspacePreferences: () => set({ redIntensity:0.85, density:'comfortable', uiScale:1, panelWidths:{tools:236,inspector:312}, appTheme: 'light', workspaceLayout: 'standard', workspaceRatio: 'auto', panels: DEFAULT_PANELS, coordinatePrecision: DEFAULT_COORDINATE_PRECISION, observerInfoVisible: true, lookDetailsVisible: false, overThePoleMode: false, showObjectInfoCards: true }),
       toggleLookDetails: () => set(s => ({ lookDetailsVisible: !s.lookDetailsVisible })),
       display: DEFAULT_DISPLAY_OPTIONS,
       panels: DEFAULT_PANELS,
@@ -222,11 +253,23 @@ export const useLabStore = create<LabState>()(
       viewCommand: null,
       alwaysOnTop: 'unknown',
       stageView: 'sphere',
-      coordinatePrecision: null,
+      pendingExperimentLab: null,
+      coordinatePrecision: DEFAULT_COORDINATE_PRECISION,
       observerInfoVisible: true,
+      observerGlobeVisible: true,
+      showCapitals: false,
       setCoordinatePrecision: (coordinatePrecision) => { if (validCoordinatePrecision(coordinatePrecision)) set({ coordinatePrecision }); },
       toggleObserverInfo: () => set((state) => ({ observerInfoVisible: !state.observerInfoVisible })),
-      setStageView: (stageView) => set({ stageView }),
+      setObserverGlobeVisible: (observerGlobeVisible) => set({ observerGlobeVisible }),
+      toggleObserverGlobe: () => set((state) => ({ observerGlobeVisible: !state.observerGlobeVisible })),
+      setShowCapitals: (showCapitals) => set({ showCapitals }),
+      toggleShowCapitals: () => set((state) => ({ showCapitals: !state.showCapitals })),
+      setStageView: (stageView) =>
+        stageView === 'eclipses'
+          ? set({ stageView: 'experiments', pendingExperimentLab: 'eclipses' })
+          : set({ stageView }),
+      openExperimentLab: (labId) => set({ stageView: 'experiments', pendingExperimentLab: labId }),
+      clearPendingExperimentLab: () => set({ pendingExperimentLab: null }),
       setLanguage: (language) => set({ language }),
       toggleDisplay: (key) => set((state) => ({ display: { ...state.display, [key]: !state.display[key] } })),
       togglePanel: (key) => set((state) => ({ panels: { ...state.panels, [key]: !state.panels[key] } })),
@@ -242,7 +285,7 @@ export const useLabStore = create<LabState>()(
       name: 'sal.ui.v1',
       version: 1,
       storage: createJSONStorage(() => safeStorage),
-      partialize: (state) => ({redIntensity:state.redIntensity,density:state.density,uiScale:state.uiScale,panelWidths:state.panelWidths, language: state.language, display: state.display, panels: state.panels, coordinatePrecision: state.coordinatePrecision, observerInfoVisible: state.observerInfoVisible, lookDetailsVisible: state.lookDetailsVisible, appTheme: state.appTheme, uiVerbosity: state.uiVerbosity, sphereStyle: state.sphereStyle, hideAllLabels: state.hideAllLabels, reduceMotion: state.reduceMotion, showLaunchScreen: state.showLaunchScreen, snapToReferences: state.snapToReferences, angleFormat: state.angleFormat, labelDensity: state.labelDensity, immersiveTeaching: state.immersiveTeaching, workspaceLayout: state.workspaceLayout, workspaceRatio: state.workspaceRatio }),
+      partialize: (state) => ({redIntensity:state.redIntensity,density:state.density,uiScale:state.uiScale,panelWidths:state.panelWidths, language: state.language, display: state.display, panels: state.panels, coordinatePrecision: state.coordinatePrecision, observerInfoVisible: state.observerInfoVisible, observerGlobeVisible: state.observerGlobeVisible, showCapitals: state.showCapitals, lookDetailsVisible: state.lookDetailsVisible, appTheme: state.appTheme, uiVerbosity: state.uiVerbosity, sphereStyle: state.sphereStyle, hideAllLabels: state.hideAllLabels, reduceMotion: state.reduceMotion, showLaunchScreen: state.showLaunchScreen, snapToReferences: state.snapToReferences, overThePoleMode: state.overThePoleMode, showObjectInfoCards: state.showObjectInfoCards, angleFormat: state.angleFormat, labelDensity: state.labelDensity, immersiveTeaching: state.immersiveTeaching, workspaceLayout: state.workspaceLayout, workspaceRatio: 'auto' }),
       merge: (persisted, current) => mergePersisted(persisted, current),
     },
   ),

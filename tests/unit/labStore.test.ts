@@ -36,7 +36,7 @@ describe('lab store', () => {
     useLabStore.getState().issueViewCommand('zoomIn');
     const before=useLabStore.getState();before.resetWorkspacePreferences();
     const after=useLabStore.getState();
-    expect(after).toMatchObject({language:'en',appTheme:'light',workspaceLayout:'standard',workspaceRatio:'auto',coordinatePrecision:null,observerInfoVisible:true,lookDetailsVisible:true,panels:DEFAULT_PANELS});
+    expect(after).toMatchObject({language:'en',appTheme:'light',workspaceLayout:'standard',workspaceRatio:'auto',coordinatePrecision:2,observerInfoVisible:true,lookDetailsVisible:false,panels:DEFAULT_PANELS});
     expect(after.display).toBe(before.display);expect(after.camera).toBe(before.camera);expect(after.viewCommand).toBe(before.viewCommand);
   });
 });
@@ -44,10 +44,10 @@ describe('lab store', () => {
 describe('persisted settings are validated', () => {
   const current = useLabStore.getState();
   it('isolates validated workspace preferences from camera and scientific display options',()=>{
-    const merged=mergePersisted({appTheme:'dark',workspaceLayout:'focus',workspaceRatio:'9:16',lookDetailsVisible:false},current);
-    expect(merged.appTheme).toBe('dark');expect(merged.workspaceRatio).toBe('9:16');expect(merged.camera).toEqual(current.camera);expect(merged.display).toEqual(DEFAULT_DISPLAY_OPTIONS);
-    const corrupt=mergePersisted({appTheme:'black',workspaceRatio:'0:0',workspaceLayout:123,lookDetailsVisible:'false'},current);
-    expect(corrupt.appTheme).toBe('light');expect(corrupt.workspaceRatio).toBe('auto');expect(corrupt.lookDetailsVisible).toBe(true);
+    const merged=mergePersisted({appTheme:'dark',workspaceLayout:'focus',workspaceRatio:'9:16',lookDetailsVisible:false,overThePoleMode:true},current);
+    expect(merged.appTheme).toBe('dark');expect(merged.workspaceRatio).toBe('auto');expect(merged.overThePoleMode).toBe(true);expect(merged.camera).toEqual(current.camera);expect(merged.display).toEqual(DEFAULT_DISPLAY_OPTIONS);
+    const corrupt=mergePersisted({appTheme:'black',workspaceRatio:'0:0',workspaceLayout:123,lookDetailsVisible:'false',overThePoleMode:'yes'},current);
+    expect(corrupt.appTheme).toBe('light');expect(corrupt.workspaceRatio).toBe('auto');expect(corrupt.lookDetailsVisible).toBe(false);expect(corrupt.overThePoleMode).toBe(false);
   });
 
   it('accepts valid stored values', () => {

@@ -9,12 +9,15 @@ import type { Vec3 } from '../core/geometry/vector';
  * Display-only description of the construction, built from the EVALUATED (P02) geometry and mapped to scene axes with
  * the single EQJ → scene function. Nothing here is used for measurements.
  */
+import type { PointColorId } from '../core/construction/model';
+
 export interface RenderPoint {
   readonly id: ObjectId;
   readonly label: string;
   readonly position: Vec3;
   readonly selected: boolean;
   readonly picked: boolean;
+  readonly color?: PointColorId;
 }
 
 export interface RenderPolyline {
@@ -60,7 +63,14 @@ export function buildConstructionRenderModel(
     const isSelected = selected.has(id);
     switch (evaluated.kind) {
       case 'point':
-        points.push({ id, label: displayName(construction, object), position: eqjToScene(evaluated.direction), selected: isSelected, picked: picked.has(id) });
+        points.push({
+          id,
+          label: displayName(construction, object),
+          position: eqjToScene(evaluated.direction),
+          selected: isSelected,
+          picked: picked.has(id),
+          ...(object.kind === 'point' && object.color && object.color !== 'default' ? { color: object.color } : {}),
+        });
         break;
       case 'arc': {
         const samples = sampleArc(evaluated.arc, { maxStep: STEP, minSegments: 2 });

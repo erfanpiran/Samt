@@ -111,9 +111,9 @@ test.describe('laboratory UI (built renderer in Chromium)', () => {
     expect(afterYaw).toBeLessThan(initial.yaw); // dragging right moves the camera to the left
 
     await dragCanvas(page, 0, 4000);
-    await expect.poll(() => readout(page, 'pitch')).toBeCloseTo(88, 0);
+    await expect.poll(() => readout(page, 'pitch')).toBeCloseTo(89.5, 0);
     await dragCanvas(page, 0, -9000);
-    await expect.poll(() => readout(page, 'pitch')).toBeCloseTo(-88, 0);
+    await expect.poll(() => readout(page, 'pitch')).toBeCloseTo(-89.5, 0);
 
     await page.getByTestId('reset-view').click();
     await expect.poll(() => readout(page, 'yaw')).toBeCloseTo(28, 1);
@@ -186,28 +186,29 @@ test.describe('laboratory UI (built renderer in Chromium)', () => {
   test('construction tools and the time/observer controls are active (P04)', async ({ page }) => {
     await openLab(page, 'en');
     const tools = page.locator('button[data-tool]');
-    await expect(tools).toHaveCount(6);
+    await expect(tools).toHaveCount(7);
     for (const tool of await tools.all()) await expect(tool).toBeEnabled();
     await expect(page.locator('button[data-tool="select"]')).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('.timebar input').first()).toBeEnabled();
     await expect(page.locator('.timebar .badge--planned')).toHaveCount(0);
     await expect(page.locator('.timebar .badge--active')).toHaveCount(3); // time, simulation (P05), observer
-    await page.getByTestId('workspace-open').click();
-    await expect(page.getByRole('switch')).toBeDisabled();
-    await page.getByTestId('workspace-close').click(); // always-on-top needs the desktop app
+    await page.getByTestId('control-center-open').click();
+    await expect(page.getByRole('switch', { name: 'Always on top' })).toBeDisabled();
     // saving an image needs the desktop bridge too; in a plain browser it is disabled and says why
+    await page.getByTestId('cc-tab-export').click();
     const save = page.getByTestId('save-image');
     await expect(save).toBeDisabled();
     await expect(save).toHaveAttribute('title', 'Available only in the desktop application');
+    await page.getByTestId('control-center-close').click();
   });
 
   test('display toggles and panel toggles work and persist', async ({ page }) => {
     await openLab(page, 'en');
     await page.locator('input[data-display="showLabels"]').uncheck();
     await expect(page.locator('.sphere-labels')).toBeHidden();
-    await page.getByTestId('workspace-open').click();
-    await page.getByRole('dialog').getByRole('button', { name: 'Tools', exact: true }).click();
-    await page.getByTestId('workspace-close').click();
+    await page.getByTestId('control-center-open').click();
+    await page.getByTestId('control-center-drawer').getByRole('button', { name: 'Tools', exact: true }).click();
+    await page.getByTestId('control-center-close').click();
     await expect(page.locator('.panel--tools')).toBeHidden();
     await page.reload();
     await expect(page.locator('canvas.sphere-canvas')).toBeVisible();

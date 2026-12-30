@@ -29,6 +29,14 @@ export function EdgeSectionRail({
   const [hovered, setHovered] = useState(false);
   const [scrubbing, setScrubbing] = useState(false);
   const trackRef = useRef<HTMLDivElement>(null);
+  const manualLockUntilRef = useRef(0);
+  const pulseTimerRef = useRef<number | null>(null);
+  const pulsedElRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => () => {
+    if (pulseTimerRef.current !== null) window.clearTimeout(pulseTimerRef.current);
+    pulsedElRef.current?.classList.remove('is-rail-pulse');
+  }, []);
 
   useEffect(() => {
     const root = containerRef.current;
@@ -40,15 +48,22 @@ export function EdgeSectionRail({
         .filter((el): el is HTMLElement => el !== null);
 
     const updateFromScroll = (): void => {
+      if (performance.now() < manualLockUntilRef.current) return;
       const targets = findTargets();
       if (targets.length === 0) return;
+      const atBottom = root.scrollHeight > root.clientHeight + 4 && root.scrollTop + root.clientHeight >= root.scrollHeight - 4;
+      if (atBottom) {
+        const lastId = targets[targets.length - 1]!.dataset['railSection'];
+        if (lastId) setActiveId(lastId);
+        return;
+      }
       const rootRect = root.getBoundingClientRect();
       const pivotY = rootRect.top + Math.min(140, rootRect.height * 0.28);
       let bestId = targets[0]!.dataset['railSection'] ?? '';
       let bestScore = Infinity;
       for (const el of targets) {
         const rect = el.getBoundingClientRect();
-        const dist = rect.top <= pivotY ? pivotY - rect.top : rect.top - pivotY + 400;
+        const dist = rect.top <= pivotY ? (pivotY - rect.top) : (rect.top - pivotY) * 1.25;
         if (dist < bestScore) {
           bestScore = dist;
           bestId = el.dataset['railSection'] ?? bestId;
@@ -92,12 +107,34 @@ export function EdgeSectionRail({
       const scrollNow = () => {
         const target = root.querySelector<HTMLElement>(`[data-rail-section="${id}"]`);
         if (!target) return;
+        // Auto-expand collapsed disclosure targets (e.g. Reference, Program, Formulas, Satellites).
+        if (target instanceof HTMLDetailsElement && !target.open) target.open = true;
+        else {
+          const innerDetails = target.querySelector<HTMLDetailsElement>(':scope > details');
+          if (innerDetails && !innerDetails.open) innerDetails.open = true;
+        }
         const rootRect = root.getBoundingClientRect();
         const targetRect = target.getBoundingClientRect();
-        const nextTop = Math.max(0, root.scrollTop + (targetRect.top - rootRect.top) - (isMobile ? 48 : 10));
+        const nextTop = Math.max(0, root.scrollTop + (targetRect.top - rootRect.top) - (isMobile ? 48 : 12));
         setActiveId(id);
+        manualLockUntilRef.current = performance.now() + 750;
         const reduced = isReducedMotionActive(reduceMotion);
         root.scrollTo({ top: nextTop, behavior: reduced ? 'auto' : 'smooth' });
+
+        // Highlight pulse (~650ms) gives crisp feedback even when the target is already in view.
+        if (pulseTimerRef.current !== null) window.clearTimeout(pulseTimerRef.current);
+        if (pulsedElRef.current && pulsedElRef.current !== target) {
+          pulsedElRef.current.classList.remove('is-rail-pulse');
+        }
+        target.classList.remove('is-rail-pulse');
+        void target.offsetWidth;
+        target.classList.add('is-rail-pulse');
+        pulsedElRef.current = target;
+        pulseTimerRef.current = window.setTimeout(() => {
+          target.classList.remove('is-rail-pulse');
+          if (pulsedElRef.current === target) pulsedElRef.current = null;
+          pulseTimerRef.current = null;
+        }, 650);
       };
       if (isMobile) {
         window.requestAnimationFrame(scrollNow);

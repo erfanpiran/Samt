@@ -29,10 +29,12 @@ import { FovLayer, type FovRenderModel } from './FovLayer';
 import { OlympiadLayer, type OlympiadRenderModel } from './OlympiadLayer';
 import type { ConstructionRenderModel } from './constructionRenderModel';
 import { LabelLayer, type LabelDefinition } from './LabelLayer';
-import { hitTest, limbPoint, projectToScreen, screenToSphere, viewBasis, type HitResult, type SphereSide, type ViewBasis } from './picking';
+import { hitTest, hitTestInspectables, limbPoint, projectToScreen, screenToSphere, viewBasis, type HitResult, type InspectablePoint, type InspectablePolyline, type SphereSide, type ViewBasis } from './picking';
 import {
   DEFAULT_PITCH_DEG,
   DEFAULT_YAW_DEG,
+  MAX_PITCH_DEG,
+  anglesToQuaternion,
   applyDrag,
   applyWheel,
   cameraDirection,
@@ -40,7 +42,10 @@ import {
   clampPitchDeg,
   clampZoom,
   frustumHalfExtents,
+  quaternionToCameraState,
+  rotateQuaternionTrackball,
   wrapDegrees,
+  type Quaternion,
 } from './cameraMath';
 import { PALETTE, SCENE_BACKGROUND } from './palette';
 import { ReferenceLayer, type ReferenceGroupId } from './ReferenceLayer';
@@ -65,12 +70,27 @@ export interface SceneClick {
 }
 
 export type InteractionMode = 'idle' | 'orbit' | 'drag-point';
+export type ModifierHint = 'trackball' | 'ctrl' | 'shift' | null;
 
 export interface SceneInteraction {
   /** 'select' allows dragging points; 'create' shows a crosshair and never drags points. */
   readonly mode: 'select' | 'create';
   /** Explicit far-side picking: when off, only the visible hemisphere is pickable. */
   readonly farSide: boolean;
+}
+
+export type InspectTarget =
+  | { readonly kind: 'body'; readonly id: 'sun' | 'moon' }
+  | { readonly kind: 'reference'; readonly id: string }
+  | { readonly kind: 'construction'; readonly id: string }
+  | { readonly kind: 'polar-triangle'; readonly id: 'polar-triangle' }
+  | { readonly kind: 'kepler-sat'; readonly id: string; readonly satId: string; readonly marker: 'body' | 'asc' | 'desc' | 'perigee' | 'apogee' };
+
+export interface InspectCandidate {
+  readonly id: string;
+  readonly kind: 'body' | 'reference';
+  readonly eqj: Vec3;
+  readonly radiusPx?: number;
 }
 
 export interface SphereSceneOptions {
@@ -82,6 +102,7 @@ export interface SphereSceneOptions {
   readonly onContextLost?: () => void;
   readonly onContextRestored?: () => void;
   readonly onCanvasClick?: (click: SceneClick) => void;
+  readonly onInspectObject?: (target: InspectTarget | null) => void;
   readonly onPointDragStart?: (id: string) => void;
   /** Direction in EQJ (converted with the single scene → EQJ mapping). */
   readonly onPointDrag?: (id: string, eqjDirection: Vec3) => void;
@@ -89,6 +110,8 @@ export interface SphereSceneOptions {
   readonly onZenithDrag?: (eqjDirection: Vec3) => void;
   readonly onSnapChange?: (snap: SnapResult | null) => void;
   readonly onInteractionModeChange?: (mode: InteractionMode) => void;
+  readonly onModifierHintChange?: (hint: ModifierHint) => void;
+  readonly onHoverCoords?: (eqj: Vec3 | null) => void;
 }
 
 export interface SceneDebugInfo {
@@ -109,6 +132,11 @@ export interface SceneDebugInfo {
   readonly fov: FovLayer['debug'];
   readonly olympiad: OlympiadLayer['debug'];
   readonly activeTransitions: number;
+  readonly overThePoleMode: boolean;
+  readonly maxPitchDeg: number;
+  readonly pitchDeg: number;
+  readonly yawDeg: number;
+  readonly up: readonly [number, number, number];
 }
 
 interface GuideStyle {
@@ -171,6 +199,10 @@ export class SphereScene {
   private zenithEqj: Vec3 | null = null;
   private snapRing: Line2 | null = null;
   private snapTag: HTMLDivElement | null = null;
+  private inspectCandidates: readonly InspectCandidate[] = [];
+  private inspectHighlight: { eqj: Vec3; radius: number } | null = null;
+  private inspectRing: Line2 | null = null;
+  private inspectRingMat: LineMaterial | null = null;
   private referenceLabels: readonly ReferenceLabel[] = [];
   private interaction: SceneInteraction = { mode: 'select', farSide: false };
   private readonly cleanups: (() => void)[] = [];
@@ -184,6 +216,10 @@ export class SphereScene {
 
   private yawDeg = DEFAULT_YAW_DEG;
   private pitchDeg = DEFAULT_PITCH_DEG;
+  private cameraQuat: Quaternion = anglesToQuaternion(DEFAULT_YAW_DEG, DEFAULT_PITCH_DEG);
+  private overThePoleMode = false;
+  private trackballActive = false;
+  private currentModHint: ModifierHint = null;
   private zoom = 1;
   private width = 1;
   private height = 1;
@@ -341,6 +377,28 @@ export class SphereScene {
     if (!enabled) this.updateActiveSnap(null);
   }
 
+  setOverThePoleMode(enabled: boolean): void {
+    if (this.overThePoleMode === enabled) return;
+    this.overThePoleMode = enabled;
+    if (enabled) {
+      this.cameraQuat = anglesToQuaternion(this.yawDeg, this.pitchDeg);
+      this.trackballActive = true;
+    } else {
+      const state = quaternionToCameraState(this.cameraQuat);
+      this.yawDeg = state.yawDeg;
+      this.pitchDeg = clampPitchDeg(state.pitchDeg);
+      this.cameraQuat = anglesToQuaternion(this.yawDeg, this.pitchDeg);
+      this.trackballActive = false;
+      this.updateCamera();
+    }
+  }
+
+  private setModifierHint(hint: ModifierHint): void {
+    if (this.currentModHint === hint) return;
+    this.currentModHint = hint;
+    this.options.onModifierHintChange?.(hint);
+  }
+
   setSnapTargets(points: readonly SnapTargetPoint[], circles: readonly SnapTargetCircle[]): void {
     this.snapPoints = points;
     this.snapCircles = circles;
@@ -348,6 +406,57 @@ export class SphereScene {
 
   setZenithEqj(eqj: Vec3 | null): void {
     this.zenithEqj = eqj;
+  }
+
+  setInspectTargets(candidates: readonly InspectCandidate[]): void {
+    this.inspectCandidates = candidates;
+  }
+
+  setInspectHighlight(target: { eqj: Vec3; radius?: number } | null): void {
+    this.inspectHighlight = target ? { eqj: target.eqj, radius: target.radius ?? 0.052 } : null;
+    if (!target) {
+      if (this.inspectRing && this.inspectRing.visible) {
+        this.inspectRing.visible = false;
+        this.requestRender();
+      }
+      return;
+    }
+    if (!this.inspectRing) {
+      const segs = 40;
+      const pos = new Float32Array((segs + 1) * 3);
+      for (let i = 0; i <= segs; i += 1) {
+        const a = (i / segs) * Math.PI * 2;
+        pos[i * 3] = Math.cos(a);
+        pos[i * 3 + 1] = Math.sin(a);
+        pos[i * 3 + 2] = 0;
+      }
+      const geo = new LineGeometry();
+      geo.setPositions(pos);
+      const mat = new LineMaterial({ color: 0x111111, linewidth: 2.2, transparent: true, opacity: 0.95, depthWrite: false });
+      mat.depthTest = false;
+      mat.resolution.set(this.width, this.height);
+      this.inspectRingMat = mat;
+      this.inspectRing = new Line2(geo, mat);
+      this.inspectRing.name = 'sal-inspect-ring';
+      this.inspectRing.renderOrder = 22;
+      this.scene.add(this.inspectRing);
+    }
+    this.syncInspectRing();
+    this.requestRender();
+  }
+
+  private syncInspectRing(): void {
+    if (!this.inspectRing || !this.inspectHighlight) return;
+    const s = eqjToScene(this.inspectHighlight.eqj);
+    const r = this.inspectHighlight.radius;
+    this.inspectRing.position.set(s[0] * 1.013, s[1] * 1.013, s[2] * 1.013);
+    this.inspectRing.scale.set(r, r, 1);
+    this.inspectRing.quaternion.copy(this.camera.quaternion);
+    this.inspectRing.visible = true;
+    if (this.inspectRingMat) {
+      this.inspectRingMat.color.set(this.appearance.colors.accent);
+      this.inspectRingMat.resolution.set(this.width, this.height);
+    }
   }
 
   private updateActiveSnap(snap: SnapResult | null): void {
@@ -454,6 +563,8 @@ export class SphereScene {
     if (!(length > 0)) return;
     this.yawDeg = wrapDegrees((Math.atan2(x, z) * 180) / Math.PI);
     this.pitchDeg = clampPitchDeg((Math.asin(Math.max(-1, Math.min(1, y / length))) * 180) / Math.PI);
+    this.cameraQuat = anglesToQuaternion(this.yawDeg, this.pitchDeg);
+    this.trackballActive = this.overThePoleMode;
     this.updateCamera();
   }
 
@@ -471,6 +582,8 @@ export class SphereScene {
     this.transitions.cancel('camera');
     this.yawDeg = DEFAULT_YAW_DEG;
     this.pitchDeg = DEFAULT_PITCH_DEG;
+    this.cameraQuat = anglesToQuaternion(DEFAULT_YAW_DEG, DEFAULT_PITCH_DEG);
+    this.trackballActive = this.overThePoleMode;
     this.zoom = 1;
     this.updateCamera();
   }
@@ -491,6 +604,8 @@ export class SphereScene {
     this.transitions.cancel('camera');
     this.yawDeg = wrapDegrees(snapshot.yawDeg);
     this.pitchDeg = clampPitchDeg(snapshot.pitchDeg);
+    this.cameraQuat = anglesToQuaternion(this.yawDeg, this.pitchDeg);
+    this.trackballActive = this.overThePoleMode;
     this.zoom = clampZoom(snapshot.zoom);
     this.updateCamera();
   }
@@ -515,6 +630,11 @@ export class SphereScene {
       fov: this.fovLayer.debug,
       olympiad: this.olympiadLayer.debug,
       activeTransitions: this.transitions.activeCount,
+      overThePoleMode: this.overThePoleMode,
+      maxPitchDeg: MAX_PITCH_DEG,
+      pitchDeg: this.pitchDeg,
+      yawDeg: this.yawDeg,
+      up: [this.camera.up.x, this.camera.up.y, this.camera.up.z],
     };
   }
 
@@ -753,6 +873,7 @@ export class SphereScene {
     this.bodyLayer.setResolution(width, height);
     this.fovLayer.setResolution(width, height);
     this.olympiadLayer.setResolution(width, height);
+    this.inspectRingMat?.resolution.set(width, height);
     this.updateCamera();
   }
 
@@ -763,10 +884,24 @@ export class SphereScene {
     this.camera.top = halfHeight;
     this.camera.bottom = -halfHeight;
     this.camera.zoom = this.zoom;
-    const [dx, dy, dz] = cameraDirection(this.yawDeg, this.pitchDeg);
-    this.cameraDir.set(dx, dy, dz);
-    this.camera.position.set(dx * CAMERA_DISTANCE, dy * CAMERA_DISTANCE, dz * CAMERA_DISTANCE);
-    this.camera.up.set(0, 1, 0);
+    if (this.trackballActive) {
+      const state = quaternionToCameraState(this.cameraQuat);
+      this.yawDeg = state.yawDeg;
+      this.pitchDeg = state.pitchDeg;
+      this.cameraDir.set(state.direction[0], state.direction[1], state.direction[2]);
+      this.camera.position.set(
+        state.direction[0] * CAMERA_DISTANCE,
+        state.direction[1] * CAMERA_DISTANCE,
+        state.direction[2] * CAMERA_DISTANCE,
+      );
+      this.camera.up.set(state.up[0], state.up[1], state.up[2]);
+    } else {
+      const [dx, dy, dz] = cameraDirection(this.yawDeg, this.pitchDeg);
+      this.cameraDir.set(dx, dy, dz);
+      this.camera.position.set(dx * CAMERA_DISTANCE, dy * CAMERA_DISTANCE, dz * CAMERA_DISTANCE);
+      this.camera.up.set(0, 1, 0);
+      this.cameraQuat = anglesToQuaternion(this.yawDeg, this.pitchDeg);
+    }
     this.camera.lookAt(0, 0, 0);
     this.camera.updateProjectionMatrix();
     this.camera.updateMatrixWorld();
@@ -776,6 +911,21 @@ export class SphereScene {
   }
 
   private basis(): ViewBasis {
+    if (this.trackballActive) {
+      const forward = new Vector3().copy(this.cameraDir).normalize();
+      const right = new Vector3().crossVectors(this.camera.up, forward).normalize();
+      const up = new Vector3().crossVectors(forward, right).normalize();
+      const { halfWidth, halfHeight } = frustumHalfExtents(this.width, this.height);
+      const scale = (Math.max(1, Math.min(this.width, this.height)) / (2 * Math.min(halfWidth, halfHeight))) * this.zoom;
+      return {
+        right: [right.x, right.y, right.z],
+        up: [up.x, up.y, up.z],
+        forward: [forward.x, forward.y, forward.z],
+        pixelsPerUnit: scale,
+        centerX: this.width / 2,
+        centerY: this.height / 2,
+      };
+    }
     return viewBasis(this.yawDeg, this.pitchDeg, this.zoom, this.width, this.height);
   }
 
@@ -800,10 +950,13 @@ export class SphereScene {
   private attachInteraction(canvas: HTMLCanvasElement): void {
     type Gesture =
       | { kind: 'pending'; pointerId: number; startX: number; startY: number; lastX: number; lastY: number; hit: HitResult; zenithHit?: boolean }
-      | { kind: 'orbit'; pointerId: number; lastX: number; lastY: number }
+      | { kind: 'orbit'; pointerId: number; startX: number; startY: number; startYaw: number; startPitch: number; lastX: number; lastY: number; forceTrackball?: boolean }
       | { kind: 'drag-point'; pointerId: number; id: string; side: SphereSide }
       | { kind: 'drag-zenith'; pointerId: number; side: SphereSide };
     let gesture: Gesture | null = null;
+
+    const hintFromEvent = (event: { ctrlKey: boolean; shiftKey: boolean }, forceTrackball = false): ModifierHint =>
+      forceTrackball ? 'trackball' : event.ctrlKey ? 'ctrl' : event.shiftKey ? 'shift' : null;
 
     const local = (event: PointerEvent): { x: number; y: number } => {
       const rect = canvas.getBoundingClientRect();
@@ -811,15 +964,78 @@ export class SphereScene {
     };
     const hitAt = (x: number, y: number): HitResult =>
       hitTest(this.basis(), x, y, this.constructionLayer.pickablePoints(), this.constructionLayer.pickablePolylines(), this.interaction.farSide);
+    const inspectAt = (x: number, y: number) => {
+      const pts: InspectablePoint[] = [
+        ...this.constructionLayer.pickablePoints().map((p) => ({ ...p, kind: 'construction' as const })),
+        ...this.inspectCandidates.map((c) => ({
+          id: c.id,
+          kind: c.kind,
+          position: eqjToScene(c.eqj),
+          radiusPx: c.radiusPx ?? (c.kind === 'body' ? 14 : 12),
+        })),
+      ];
+      const polys: InspectablePolyline[] = [
+        ...this.constructionLayer.pickablePolylines().map((p) => ({ ...p, kind: 'construction' as const })),
+        ...this.olympiadLayer.pickablePolylines(),
+      ];
+      return hitTestInspectables(this.basis(), x, y, pts, polys, this.interaction.farSide);
+    };
     const setMode = (mode: InteractionMode): void => {
       canvas.classList.toggle('is-dragging', mode === 'orbit');
       canvas.classList.toggle('is-dragging-point', mode === 'drag-point');
       this.options.onInteractionModeChange?.(mode);
     };
-    const rotate = (dx: number, dy: number): void => {
-      const next = applyDrag({ yawDeg: this.yawDeg, pitchDeg: this.pitchDeg }, dx, dy, this.width, this.height, this.zoom);
-      this.yawDeg = next.yawDeg;
-      this.pitchDeg = next.pitchDeg;
+    const rotate = (
+      dx: number,
+      dy: number,
+      event: PointerEvent,
+      origin?: { startX: number; startY: number; startYaw: number; startPitch: number; x: number; y: number },
+      forceTrackball = false,
+    ): void => {
+      const hint = hintFromEvent(event, forceTrackball);
+      this.setModifierHint(hint);
+      const useTrackball = this.overThePoleMode || forceTrackball;
+      const fine = event.ctrlKey && !event.shiftKey;
+      if (useTrackball) {
+        if (!this.trackballActive) {
+          this.cameraQuat = anglesToQuaternion(this.yawDeg, this.pitchDeg);
+          this.trackballActive = true;
+        }
+        this.cameraQuat = rotateQuaternionTrackball(this.cameraQuat, dx, dy, this.width, this.height, this.zoom, fine);
+        this.updateCamera();
+        return;
+      }
+      if (this.trackballActive) {
+        const st = quaternionToCameraState(this.cameraQuat);
+        this.yawDeg = st.yawDeg;
+        this.pitchDeg = clampPitchDeg(st.pitchDeg);
+        this.trackballActive = false;
+      }
+      if (event.shiftKey && origin) {
+        const total = applyDrag(
+          { yawDeg: origin.startYaw, pitchDeg: origin.startPitch },
+          origin.x - origin.startX,
+          origin.y - origin.startY,
+          this.width,
+          this.height,
+          this.zoom,
+          { snap: true },
+        );
+        this.yawDeg = total.yawDeg;
+        this.pitchDeg = total.pitchDeg;
+      } else {
+        const next = applyDrag(
+          { yawDeg: this.yawDeg, pitchDeg: this.pitchDeg },
+          dx,
+          dy,
+          this.width,
+          this.height,
+          this.zoom,
+          { fine },
+        );
+        this.yawDeg = next.yawDeg;
+        this.pitchDeg = next.pitchDeg;
+      }
       this.updateCamera();
     };
     const sideForClicks = (): SphereSide => (this.interaction.farSide ? 'back' : 'front');
@@ -830,8 +1046,36 @@ export class SphereScene {
       if (p.depth < 0 && !this.interaction.farSide) return false;
       return Math.hypot(x - p.x, y - p.y) <= 15;
     };
+    this.listen(canvas, 'contextmenu', (event) => {
+      event.preventDefault();
+    });
     this.listen(canvas, 'pointerdown', (event) => {
-      if (event.button !== 0 || gesture !== null) return;
+      if (gesture !== null) return;
+      if (event.button === 1 || event.button === 2) {
+        event.preventDefault();
+        this.transitions.cancel('camera');
+        const { x, y } = local(event);
+        gesture = {
+          kind: 'orbit',
+          pointerId: event.pointerId,
+          startX: x,
+          startY: y,
+          startYaw: this.yawDeg,
+          startPitch: this.pitchDeg,
+          lastX: x,
+          lastY: y,
+          forceTrackball: true,
+        };
+        try {
+          canvas.setPointerCapture(event.pointerId);
+        } catch {
+          // ignore synthetic pointer events
+        }
+        setMode('orbit');
+        this.setModifierHint('trackball');
+        return;
+      }
+      if (event.button !== 0) return;
       this.transitions.cancel('camera');
       const { x, y } = local(event);
       const hit = hitAt(x, y);
@@ -845,17 +1089,25 @@ export class SphereScene {
       if (!gesture) {
         // hover feedback only
         const hit = hitAt(x, y);
+        const inspectHit = !hit && this.interaction.mode === 'select' ? inspectAt(x, y) : null;
         const overPoint = hit?.kind === 'point';
         const overZenith = !hit && this.interaction.mode === 'select' && hitZenith(x, y);
         canvas.classList.toggle('is-over-point', (overPoint || overZenith) && this.interaction.mode === 'select');
-        canvas.classList.toggle('is-over-object', !!hit || overZenith);
+        canvas.classList.toggle('is-over-object', !!hit || !!inspectHit || overZenith);
         const hoverId = hit ? hit.id : null;
         this.constructionLayer.setHover(hoverId);
         if (this.interaction.mode === 'create' && this.snapEnabled) {
           const onSphere = screenToSphere(this.basis(), x, y, sideForClicks());
-          this.updateActiveSnap(onSphere ? this.resolveSnap(sceneToEqj(onSphere)).snap : null);
+          const rawEqj = onSphere ? sceneToEqj(onSphere) : null;
+          const snapped = rawEqj ? this.resolveSnap(rawEqj) : null;
+          this.updateActiveSnap(snapped?.snap ?? null);
+          this.options.onHoverCoords?.(snapped ? snapped.eqj : null);
         } else {
           this.updateActiveSnap(null);
+          if (this.options.onHoverCoords) {
+            const onSphere = screenToSphere(this.basis(), x, y, sideForClicks());
+            this.options.onHoverCoords(onSphere ? sceneToEqj(onSphere) : null);
+          }
         }
         this.requestRender();
         return;
@@ -873,14 +1125,25 @@ export class SphereScene {
         } else {
           const dx = x - gesture.lastX;
           const dy = y - gesture.lastY;
-          gesture = { kind: 'orbit', pointerId: gesture.pointerId, lastX: x, lastY: y };
+          const startYaw = this.yawDeg;
+          const startPitch = this.pitchDeg;
+          const startX = gesture.startX;
+          const startY = gesture.startY;
+          gesture = { kind: 'orbit', pointerId: gesture.pointerId, startX, startY, startYaw, startPitch, lastX: x, lastY: y };
           setMode('orbit');
-          rotate(dx, dy);
+          rotate(dx, dy, event, { startX, startY, startYaw, startPitch, x, y });
           return;
         }
       }
       if (gesture.kind === 'orbit') {
-        rotate(x - gesture.lastX, y - gesture.lastY);
+        rotate(x - gesture.lastX, y - gesture.lastY, event, {
+          startX: gesture.startX,
+          startY: gesture.startY,
+          startYaw: gesture.startYaw,
+          startPitch: gesture.startPitch,
+          x,
+          y,
+        }, Boolean(gesture.forceTrackball));
         gesture.lastX = x;
         gesture.lastY = y;
       } else if (gesture.kind === 'drag-point') {
@@ -914,16 +1177,67 @@ export class SphereScene {
           const hit = snapped.snap && finished.hit?.kind === 'object' ? null : finished.hit;
           this.options.onCanvasClick?.({ direction: snapped.eqj, side, hit });
         } else {
-          this.options.onCanvasClick?.({ direction: rawDir, side, hit: finished.hit });
+          const inspected = inspectAt(x, y);
+          if (finished.hit) {
+            this.options.onCanvasClick?.({ direction: rawDir, side, hit: finished.hit });
+            this.options.onInspectObject?.({ kind: 'construction', id: finished.hit.id });
+          } else if (inspected && inspected.kind === 'body') {
+            this.options.onCanvasClick?.({ direction: rawDir, side, hit: null });
+            this.options.onInspectObject?.({ kind: 'body', id: inspected.id as 'sun' | 'moon' });
+          } else if (inspected && inspected.kind === 'reference') {
+            this.options.onCanvasClick?.({ direction: rawDir, side, hit: null });
+            if (inspected.id.startsWith('kepler:')) {
+              const parts = inspected.id.split(':');
+              const satId = parts[1] ?? '';
+              const marker = (parts[2] ?? 'body') as 'body' | 'asc' | 'desc' | 'perigee' | 'apogee';
+              this.options.onInspectObject?.({ kind: 'kepler-sat', id: inspected.id, satId, marker });
+            } else {
+              this.options.onInspectObject?.({ kind: 'reference', id: inspected.id });
+            }
+          } else if (inspected && inspected.kind === 'polar-triangle') {
+            this.options.onCanvasClick?.({ direction: rawDir, side, hit: null });
+            this.options.onInspectObject?.({ kind: 'polar-triangle', id: 'polar-triangle' });
+          } else {
+            this.options.onCanvasClick?.({ direction: rawDir, side, hit: null });
+            this.options.onInspectObject?.(null);
+          }
         }
       }
+      this.setModifierHint(null);
       setMode('idle');
     };
     this.listen(canvas, 'pointerup', (event) => end(event, false));
     this.listen(canvas, 'pointercancel', (event) => end(event, true));
     this.listen(canvas, 'pointerleave', () => {
       this.constructionLayer.setHover(null);
+      this.options.onHoverCoords?.(null);
       this.requestRender();
+    });
+    const isInputTarget = (t: EventTarget | null): boolean =>
+      Boolean((t as HTMLElement | null)?.closest?.('input, textarea, select, [contenteditable="true"]'));
+    const onGlobalKeyDown = (event: KeyboardEvent) => {
+      // Prevent bare Alt from flashing or toggling the browser/Electron menu bar or toolbars.
+      if (event.key === 'Alt' && !isInputTarget(event.target)) {
+        event.preventDefault();
+        return;
+      }
+      const hint = hintFromEvent(event);
+      if (hint) this.setModifierHint(hint);
+    };
+    const onGlobalKeyUp = (event: KeyboardEvent) => {
+      if (event.key === 'Alt' && !isInputTarget(event.target)) {
+        event.preventDefault();
+      }
+      this.setModifierHint(hintFromEvent(event));
+    };
+    const onBlur = () => this.setModifierHint(null);
+    window.addEventListener('keydown', onGlobalKeyDown);
+    window.addEventListener('keyup', onGlobalKeyUp);
+    window.addEventListener('blur', onBlur);
+    this.cleanups.push(() => {
+      window.removeEventListener('keydown', onGlobalKeyDown);
+      window.removeEventListener('keyup', onGlobalKeyUp);
+      window.removeEventListener('blur', onBlur);
     });
     this.listen(
       canvas,
@@ -937,24 +1251,34 @@ export class SphereScene {
       { passive: false },
     );
     this.listen(canvas, 'keydown', (event) => {
+      if (event.key === 'Alt') {
+        event.preventDefault();
+        return;
+      }
       const step = event.shiftKey ? KEY_ROTATE_DEG * 3 : KEY_ROTATE_DEG;
       switch (event.key) {
         case 'ArrowLeft':
-          this.transitions.cancel('camera');
-          this.yawDeg = wrapDegrees(this.yawDeg - step);
-          break;
         case 'ArrowRight':
-          this.transitions.cancel('camera');
-          this.yawDeg = wrapDegrees(this.yawDeg + step);
-          break;
         case 'ArrowUp':
+        case 'ArrowDown': {
           this.transitions.cancel('camera');
-          this.pitchDeg = clampPitchDeg(this.pitchDeg + step);
+          if (this.overThePoleMode) {
+            if (!this.trackballActive) {
+              this.cameraQuat = anglesToQuaternion(this.yawDeg, this.pitchDeg);
+              this.trackballActive = true;
+            }
+            const px = (step * Math.PI) / 180 * (this.width * 0.42);
+            const dx = event.key === 'ArrowLeft' ? px : event.key === 'ArrowRight' ? -px : 0;
+            const dy = event.key === 'ArrowUp' ? px : event.key === 'ArrowDown' ? -px : 0;
+            this.cameraQuat = rotateQuaternionTrackball(this.cameraQuat, dx, dy, this.width, this.height, this.zoom, false);
+          } else {
+            if (event.key === 'ArrowLeft') this.yawDeg = wrapDegrees(this.yawDeg - step);
+            if (event.key === 'ArrowRight') this.yawDeg = wrapDegrees(this.yawDeg + step);
+            if (event.key === 'ArrowUp') this.pitchDeg = clampPitchDeg(this.pitchDeg + step);
+            if (event.key === 'ArrowDown') this.pitchDeg = clampPitchDeg(this.pitchDeg - step);
+          }
           break;
-        case 'ArrowDown':
-          this.transitions.cancel('camera');
-          this.pitchDeg = clampPitchDeg(this.pitchDeg - step);
-          break;
+        }
         case '+':
         case '=':
           this.transitions.cancel('camera');
@@ -1079,6 +1403,9 @@ export class SphereScene {
     if (this.snapRing?.visible) {
       this.snapRing.quaternion.copy(this.camera.quaternion);
       this.positionSnapTag();
+    }
+    if (this.inspectRing?.visible && this.inspectHighlight) {
+      this.syncInspectRing();
     }
     this.labelLayer.update(this.camera, this.cameraDir, this.width, this.height, LABEL_RADIUS);
     this.constructionLayer.updateOverlay(this.basis());

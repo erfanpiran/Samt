@@ -140,7 +140,7 @@ test('production CSP is strict and the scene renders on a white canvas area', as
 
 test('log file is written, sanitized, and renderer messages arrive', async () => {
   await page.evaluate(() =>
-    (window as unknown as { labBridge: { log(l: string, m: string): void } }).labBridge.log('info', 'e2e-log-check token=supersecret123 path ' + ['C:', 'Users', 'example', 'x'].join('\\\\')),
+    (window as unknown as { labBridge: { log(l: string, m: string): void } }).labBridge.log('info', 'e2e-log-check token=supersecret123 path C:\\Users\\11\\x'),
   );
   const userData = await app.evaluate(({ app: electronApp }) => electronApp.getPath('userData'));
   const logFile = join(userData, 'logs', 'app.log');

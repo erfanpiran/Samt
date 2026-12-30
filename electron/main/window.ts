@@ -28,6 +28,8 @@ export function createMainWindow(): BrowserWindow {
     webPreferences: createSecureWebPreferences(join(__dirname, '../preload/index.js')),
   });
 
+  // Never reveal an OS menu bar on bare Alt press (keeps free trackball navigation uninterrupted).
+  window.setMenuBarVisibility(false);
   // Keep the window title constant; the renderer must not be able to change it.
   window.on('page-title-updated', (event) => event.preventDefault());
   window.once('ready-to-show', () => window.show());

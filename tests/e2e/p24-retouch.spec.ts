@@ -17,10 +17,10 @@ test('Stage P24.5: super-minimal mode hides tool labels/prose and InfoPopover op
   const errors = collectConsoleProblems(page);
   await open(page, 'en');
 
-  // Switch to super-minimal via Workspace dialog SegmentedControl
-  await page.getByTestId('workspace-open').click();
+  // Switch to super-minimal via Control Center SegmentedControl
+  await page.getByTestId('control-center-open').click();
   await pickOption(page, 'verbosity-mode', 'super-minimal');
-  await page.getByTestId('workspace-close').click();
+  await page.getByTestId('control-center-close').click();
 
   await expect(page.locator('html')).toHaveAttribute('data-verbosity', 'super-minimal');
   await expect(page.locator('.tool__label').first()).toBeHidden();
@@ -37,9 +37,9 @@ test('Stage P24.5: super-minimal mode hides tool labels/prose and InfoPopover op
   await expect(pop).toHaveCount(0);
 
   // Switch back to guided and confirm labels return
-  await page.getByTestId('workspace-open').click();
+  await page.getByTestId('control-center-open').click();
   await pickOption(page, 'verbosity-mode', 'guided');
-  await page.getByTestId('workspace-close').click();
+  await page.getByTestId('control-center-close').click();
   await expect(page.locator('.tool__label').first()).toBeVisible();
   expect(errors).toEqual([]);
 });

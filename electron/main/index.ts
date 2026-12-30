@@ -61,7 +61,7 @@ if (!app.requestSingleInstanceLock()) {
     // Deny every permission request (camera, notifications, ...): the lab needs none.
     session.defaultSession.setPermissionRequestHandler((_webContents, _permission, callback) => callback(false));
     session.defaultSession.setPermissionCheckHandler(() => false);
-    if (app.isPackaged) Menu.setApplicationMenu(null);
+    Menu.setApplicationMenu(null);
     registerIpcHandlers(logger);
     logger.log('info', 'main', `started v${app.getVersion()} packaged=${String(app.isPackaged)}`);
     openMainWindow();

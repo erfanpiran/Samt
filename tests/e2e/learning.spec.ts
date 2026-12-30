@@ -17,7 +17,7 @@ test('Stage P25: Teaching topics step navigation, proof reader, and scene restor
 
   await page.getByTestId('mode-lessons').click();
   await expect(page.getByTestId('guided-lessons-panel')).toBeVisible();
-  await expect(page.getByTestId('topic-counter')).toHaveText('1 / 8');
+  await expect(page.getByTestId('topic-counter')).toHaveText('1 / 14');
   await expect(page.getByTestId('lesson-formula')).toBeVisible();
   await expect(page.getByTestId('lesson-formula')).toHaveAttribute('dir', 'ltr');
   await expect(page.getByTestId('proof-reader')).toBeVisible();

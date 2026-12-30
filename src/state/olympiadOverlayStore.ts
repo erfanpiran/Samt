@@ -3,9 +3,12 @@ import type { PzxElement } from '../core/coordinates/olympiadOverlays';
 import { DEFAULT_ROUTE_FROM, DEFAULT_ROUTE_TO, type GeoLatLon } from '../core/geodesy/greatCirclePath';
 import { PRECESSION_MAX_EPOCH, PRECESSION_MIN_EPOCH } from '../core/coordinates/precession';
 
+import type { Vec3 } from '../core/geometry/vector';
+
 export interface OlympiadOverlayState {
   showPzxTriangle: boolean;
   showPolarTriangle: boolean;
+  polarSourceVertices: readonly [Vec3, Vec3, Vec3] | null;
   pzxTarget: 'sun' | 'moon';
   highlightedElement: PzxElement | null;
   pinnedElement: PzxElement | null;
@@ -31,6 +34,7 @@ export interface OlympiadOverlayState {
   clearAllOverlays(): void;
   setShowPzxTriangle(show: boolean): void;
   setShowPolarTriangle(show: boolean): void;
+  setPolarSourceVertices(vertices: readonly [Vec3, Vec3, Vec3] | null): void;
   setPzxTarget(target: 'sun' | 'moon'): void;
   setHighlightedElement(element: PzxElement | null): void;
   togglePinnedElement(element: PzxElement): void;
@@ -56,6 +60,7 @@ export interface OlympiadOverlayState {
 export const useOlympiadOverlayStore = create<OlympiadOverlayState>((set) => ({
   showPzxTriangle: false,
   showPolarTriangle: false,
+  polarSourceVertices: null,
   pzxTarget: 'sun',
   highlightedElement: null,
   pinnedElement: null,
@@ -83,6 +88,7 @@ export const useOlympiadOverlayStore = create<OlympiadOverlayState>((set) => ({
     set({
       showPzxTriangle: false,
       showPolarTriangle: false,
+      polarSourceVertices: null,
       highlightedElement: null,
       pinnedElement: null,
       showTripleSunPaths: false,
@@ -99,6 +105,7 @@ export const useOlympiadOverlayStore = create<OlympiadOverlayState>((set) => ({
     }),
   setShowPzxTriangle: (showPzxTriangle) => set({ showPzxTriangle }),
   setShowPolarTriangle: (showPolarTriangle) => set({ showPolarTriangle }),
+  setPolarSourceVertices: (polarSourceVertices) => set({ polarSourceVertices }),
   setPzxTarget: (pzxTarget) => set({ pzxTarget }),
   setHighlightedElement: (highlightedElement) => set({ highlightedElement }),
   togglePinnedElement: (element) => set((state) => ({

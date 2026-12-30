@@ -18,6 +18,7 @@ import {
   type Construction,
   type GreatCircleDefinition,
   type ObjectId,
+  type PointColorId,
   type PoleRef,
   type SceneObject,
 } from './model';
@@ -44,6 +45,8 @@ export interface PointOptions {
   readonly binding?: Binding;
   /** Observer context used to store a horizon-bound point; default NO_OBSERVER. */
   readonly context?: BindingContext;
+  /** Optional display swatch id (CSP-safe class token). */
+  readonly color?: PointColorId;
 }
 
 /** Adds a point at an EQJ direction, stored in the frame of its binding. */
@@ -53,7 +56,9 @@ export function addPoint(construction: Construction, direction: UnitVec3, label?
   if (!vector) return noObserver();
   const { id, counters } = nextId(construction, 'point');
   const name = label?.trim() || nextPointLabel(construction);
-  return { ok: true, id, construction: insert(construction, { kind: 'point', id, label: name, binding, vector }, counters) };
+  const color = options.color && options.color !== 'default' ? options.color : undefined;
+  const obj = { kind: 'point' as const, id, label: name, binding, vector, ...(color ? { color } : {}) };
+  return { ok: true, id, construction: insert(construction, obj, counters) };
 }
 
 /**
@@ -82,13 +87,24 @@ export function addPoleOfDatePoint(construction: Construction, context: BindingC
   return { ok: true, id, construction: insert(construction, { kind: 'point', id, label, binding: 'pole-of-date', vector: direction }, counters) };
 }
 
+/** Adds a point dynamically anchored to a Keplerian satellite: it moves live every frame as simulation time advances. */
+export function addSatelliteLinkedPoint(construction: Construction, satelliteId: string, direction: UnitVec3, label?: string): CommandResult {
+  const { id, counters } = nextId(construction, 'point');
+  const name = label?.trim() || nextPointLabel(construction);
+  return {
+    ok: true,
+    id,
+    construction: insert(construction, { kind: 'point', id, label: name, binding: 'satellite', vector: direction, satelliteId }, counters),
+  };
+}
+
 /**
  * Moves a point to an EQJ direction; it keeps its binding (a horizon point stores the new local direction). A
- * body-linked point cannot be moved (its direction belongs to the body): the construction is returned unchanged.
+ * body-linked, pole-of-date, or satellite-linked point cannot be moved: the construction is returned unchanged.
  */
 export function movePoint(construction: Construction, id: ObjectId, direction: UnitVec3, context: BindingContext = NO_OBSERVER): Construction {
   const point = getPoint(construction, id);
-  if (!point || point.binding === 'body' || point.binding === 'pole-of-date') return construction;
+  if (!point || point.binding === 'body' || point.binding === 'pole-of-date' || point.binding === 'satellite') return construction;
   const { snapshot: _moved, ...rest } = point; // a moved snapshot no longer is the body's direction: drop provenance
   void _moved;
   const vector = storeVector(context, point.binding, direction);
@@ -106,10 +122,11 @@ export function rebindPoint(construction: Construction, id: ObjectId, binding: B
   if (point.binding === binding) return { ok: true, id, construction };
   const direction = resolvePoint(context, point);
   const vector = direction ? storeVector(context, binding, direction) : null;
-  if (!vector) return point.binding === 'body' ? { ok: false, error: { code: 'no-ephemeris', message: 'body positions are not available' } } : noObserver();
-  const { link: _link, snapshot: _old, ...rest } = point;
+  if (!vector) return point.binding === 'body' || point.binding === 'satellite' ? { ok: false, error: { code: 'no-ephemeris', message: 'body positions are not available' } } : noObserver();
+  const { link: _link, snapshot: _old, satelliteId: _sat, ...rest } = point;
   void _link;
   void _old;
+  void _sat;
   return { ok: true, id, construction: { ...construction, objects: { ...construction.objects, [id]: { ...rest, binding, vector } } } };
 }
 

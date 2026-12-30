@@ -6,6 +6,7 @@ import {
   addBodySnapshotPoint,
   addGreatCircle,
   addPoint,
+  addSatelliteLinkedPoint,
   addSmallCircle,
   addTriangle,
   applyToolEvent,
@@ -37,12 +38,15 @@ import {
   type ExampleId,
   type History,
   type ObjectId,
+  type PointColorId,
   type ToolEvent,
   type ToolId,
   type ToolMessage,
   type ToolState,
 } from '../core/construction';
-import type { Radians, UnitVec3 } from '../core/geometry/vector';
+import { normalizeKnownNonZero, type Radians, type UnitVec3 } from '../core/geometry/vector';
+import { propagateKepler } from '../core/orbital/kepler';
+import { useAnalyticalSatelliteStore } from './analyticalSatelliteStore';
 import { useObserverStore } from './observerStore';
 
 export type LengthUnit = 'km' | 'm' | 'AU';
@@ -67,6 +71,8 @@ export interface ConstructionState {
   radius: RadiusOption;
   /** Binding of new points and numerically entered poles/normals (default inertial). */
   newBinding: Binding;
+  /** Selected display color swatch for newly placed points (both Exact & Click-on-sphere). */
+  newPointColor: PointColorId;
   /** Session-only single interactively added arc/circle ID (for progressive reveal animation). */
   lastAddedArcId: ObjectId | null;
   addedArcSeq: number;
@@ -80,7 +86,7 @@ export interface ConstructionState {
   endPointDrag(): void;
   /** Directions are EQJ; each object keeps (or, for new objects, gets `newBinding` as) its binding. */
   movePointTo(id: ObjectId, direction: UnitVec3): void;
-  addPointAt(direction: UnitVec3): void;
+  addPointAt(direction: UnitVec3, options?: { readonly label?: string; readonly color?: PointColorId }): void;
   addSolvedTriangle(vertices: readonly [UnitVec3, UnitVec3, UnitVec3]): boolean;
   addGreatCircleFromNormal(normal: UnitVec3): void;
   addArcWithNormalGuide(normal: UnitVec3): void;
@@ -88,11 +94,14 @@ export interface ConstructionState {
   rebind(id: ObjectId, binding: Binding): void;
   /** P05: a point that follows the Sun/Moon (explicit origin). */
   addBodyLinkedPoint(link: BodyLink): void;
+  /** Stage 3: a point dynamically anchored to a Keplerian satellite (moves live every frame). */
+  addSatelliteLinkedPoint(satelliteId: string, label?: string): void;
   /** P05: an inertial point at the body's current direction, with time/origin/site/distance provenance. */
   addBodySnapshot(link: BodyLink): void;
   /** P05: turns a body-linked point into a snapshot at the current instant (does not move it now). */
   freezeBodyPoint(id: ObjectId): void;
   setNewBinding(binding: Binding): void;
+  setNewPointColor(color: PointColorId): void;
   /** Re-evaluates after the observer or instant changed (inertial objects stay fixed in EQJ, horizon ones in ENU). */
   reevaluate(): void;
   rename(id: ObjectId, label: string): void;
@@ -112,8 +121,18 @@ function filterSelection(construction: Construction, selection: readonly ObjectI
   return selection.filter((id) => construction.objects[id]);
 }
 
-/** Observer context of the current site and instant (resolves horizon-bound vectors). */
-const observerContext = (): BindingContext => useObserverStore.getState().context;
+/** Observer context of the current site and instant (resolves horizon-bound & live satellite vectors). */
+const observerContext = (): BindingContext => {
+  const obs = useObserverStore.getState();
+  const sats = useAnalyticalSatelliteStore.getState().satellites;
+  if (sats.length === 0) return obs.context;
+  const satelliteDirections: Record<string, UnitVec3> = {};
+  for (const sat of sats) {
+    const st = propagateKepler(sat, obs.utcMs);
+    satelliteDirections[sat.id] = normalizeKnownNonZero([st.unitEqj[0], st.unitEqj[1], st.unitEqj[2]]);
+  }
+  return { ...obs.context, satelliteDirections };
+};
 
 export const useConstructionStore = create<ConstructionState>()((set, get) => {
   /** Records a committed change, re-evaluates, and keeps selection/picks free of deleted ids. */
@@ -162,6 +181,7 @@ export const useConstructionStore = create<ConstructionState>()((set, get) => {
     farSide: false,
     radius: { enabled: false, value: 1, unit: 'km' },
     newBinding: 'inertial',
+    newPointColor: 'default',
     lastAddedArcId: null,
     addedArcSeq: 0,
 
@@ -174,7 +194,11 @@ export const useConstructionStore = create<ConstructionState>()((set, get) => {
 
     handleToolEvent: (event) => {
       const state = get();
-      const outcome = applyToolEvent(currentConstruction(state), state.toolState, event, { binding: state.newBinding, context: observerContext() });
+      const outcome = applyToolEvent(currentConstruction(state), state.toolState, event, {
+        binding: state.newBinding,
+        context: observerContext(),
+        ...(state.newPointColor !== 'default' ? { color: state.newPointColor } : {}),
+      });
       if (outcome.construction) {
         commit(outcome.construction, outcome.historyLabel ?? 'change', {
           toolState: outcome.toolState,
@@ -198,6 +222,10 @@ export const useConstructionStore = create<ConstructionState>()((set, get) => {
       if (!point) return;
       if (point.binding === 'body') {
         set({ selection: [id], message: { kind: 'info', key: 'msg.bodyLinkedNoDrag', params: { name: point.label } } });
+        return;
+      }
+      if (point.binding === 'satellite') {
+        set({ selection: [id], message: { kind: 'info', key: 'msg.satelliteLinkedNoDrag', params: { name: point.label } } });
         return;
       }
       if (point.binding === 'pole-of-date') { set({ selection: [id], message: { kind: 'info', key: 'msg.poleNoDrag' } }); return; }
@@ -225,8 +253,13 @@ export const useConstructionStore = create<ConstructionState>()((set, get) => {
       commit(movePoint(present, id, direction, observerContext()), 'move point', { message: { kind: 'success', key: 'msg.moved', params: { name: getPoint(present, id)?.label ?? id } } });
     },
 
-    addPointAt: (direction) => {
-      const result = addPoint(get().history.present, direction, undefined, { binding: get().newBinding, context: observerContext() });
+    addPointAt: (direction, options) => {
+      const color = options?.color ?? get().newPointColor;
+      const result = addPoint(get().history.present, direction, options?.label, {
+        binding: get().newBinding,
+        context: observerContext(),
+        ...(color && color !== 'default' ? { color } : {}),
+      });
       if (!result.ok) return fail(result.error.code);
       commit(result.construction, 'point', {
         selection: [result.id],
@@ -306,6 +339,7 @@ export const useConstructionStore = create<ConstructionState>()((set, get) => {
     },
 
     setNewBinding: (binding) => set({ newBinding: binding }),
+    setNewPointColor: (newPointColor) => set({ newPointColor }),
 
     addBodyLinkedPoint: (link) => {
       const result = addBodyLinkedPoint(get().history.present, link, observerContext());
@@ -313,6 +347,18 @@ export const useConstructionStore = create<ConstructionState>()((set, get) => {
       commit(result.construction, 'body-linked point', {
         selection: [result.id],
         message: { kind: 'success', key: 'msg.bodyLinkedAdded', params: { name: getPoint(result.construction, result.id)?.label ?? '' } },
+      });
+    },
+
+    addSatelliteLinkedPoint: (satelliteId, label) => {
+      const ctx = observerContext();
+      const dir = ctx.satelliteDirections?.[satelliteId];
+      if (!dir) return fail('missing-reference');
+      const result = addSatelliteLinkedPoint(get().history.present, satelliteId, dir, label);
+      if (!result.ok) return fail(result.error.code);
+      commit(result.construction, 'satellite-linked point', {
+        selection: [result.id],
+        message: { kind: 'success', key: 'msg.satelliteLinkedAdded', params: { name: getPoint(result.construction, result.id)?.label ?? '' } },
       });
     },
 

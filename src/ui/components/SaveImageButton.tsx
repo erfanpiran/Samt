@@ -1,7 +1,9 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import type { SaveImageResult } from '../../shared/bridge';
 import { getBridge, logToApp } from '../bridge';
 import { useI18n } from '../i18n/useI18n';
+import { clampPopoverRect } from '../viewportPosition';
 import { SegmentedControl } from './SegmentedControl';
 import type { MessageKey } from '../i18n/messages';
 import { usePlaybackStore } from '../../state/playbackStore';
@@ -12,13 +14,57 @@ const FEEDBACK_MS = 9000;
 
 /** "Save app image": only on a user click; the native dialog and the PNG writing happen in the main process. */
 export function SaveImageButton() {
-  const { t, language } = useI18n();
+  const { t, language, dir } = useI18n();
   const [busy, setBusy] = useState(false);
   const [scope, setScope] = useState<'application' | 'scientific'>('application');
   const [optionsOpen, setOptionsOpen] = useState(false);
   const [feedback, setFeedback] = useState<Feedback>(null);
+  const optionsBtnRef = useRef<HTMLButtonElement>(null);
+  const popupWrapRef = useRef<HTMLDivElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const available = getBridge() !== undefined;
+
+  useLayoutEffect(() => {
+    if (!optionsOpen) return;
+    const place = () => {
+      const btn = optionsBtnRef.current;
+      const pop = popupWrapRef.current;
+      if (!btn || !pop) return;
+      const rect = btn.getBoundingClientRect();
+      const pos = clampPopoverRect(rect, 210, pop.scrollHeight || 48, dir, 8, 6);
+      pop.style.left = `${pos.left}px`;
+      pop.style.top = `${pos.top}px`;
+    };
+    place();
+    window.addEventListener('resize', place);
+    window.addEventListener('scroll', place, true);
+    return () => {
+      window.removeEventListener('resize', place);
+      window.removeEventListener('scroll', place, true);
+    };
+  }, [optionsOpen, dir]);
+
+  useEffect(() => {
+    if (!optionsOpen) return;
+    const onDown = (e: MouseEvent) => {
+      const target = e.target as Node;
+      if (optionsBtnRef.current?.contains(target) || popupWrapRef.current?.contains(target)) return;
+      setOptionsOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.stopPropagation();
+        setOptionsOpen(false);
+        optionsBtnRef.current?.focus();
+      }
+    };
+    document.addEventListener('mousedown', onDown);
+    window.addEventListener('keydown', onKey, true);
+    return () => {
+      document.removeEventListener('mousedown', onDown);
+      window.removeEventListener('keydown', onKey, true);
+    };
+  }, [optionsOpen]);
 
   useEffect(
     () => () => {
@@ -77,8 +123,13 @@ export function SaveImageButton() {
   const help = !available ? t('save.desktopOnly') : scope === 'application' ? t('save.help') : language === 'fa' ? 'ذخیرهٔ PNG از فضای مرکزی و کره؛ زمان متوقف می‌شود. فایل پروژه جداگانه ذخیره می‌شود.' : 'PNG of the centre workspace and sphere; pauses time. Save a project separately to reopen it.';
   return (
     <div className="save-image">
-      <button type="button" className="chip image-options" data-testid="image-options" aria-label={language === 'fa' ? 'محدودهٔ تصویر' : 'Image scope'} aria-expanded={optionsOpen} disabled={busy} onClick={() => setOptionsOpen(!optionsOpen)}>▾</button>
-      {optionsOpen && <SegmentedControl className="image-scope-popup" testId="image-scope" ariaLabel={language === 'fa' ? 'محدودهٔ تصویر' : 'Image scope'} value={scope} disabled={busy} options={[{ value: 'application', label: language === 'fa' ? 'کل برنامه' : 'Full app' }, { value: 'scientific', label: language === 'fa' ? 'اسکرین‌شات فضای مرکزی' : 'Centre workspace screenshot' }]} onChange={val => { setScope(val as 'application' | 'scientific'); setOptionsOpen(false); }} />}
+      <button ref={optionsBtnRef} type="button" className="chip image-options" data-testid="image-options" aria-label={language === 'fa' ? 'محدودهٔ تصویر' : 'Image scope'} aria-expanded={optionsOpen} disabled={busy} onClick={() => setOptionsOpen(!optionsOpen)}>▾</button>
+      {optionsOpen && createPortal(
+        <div ref={popupWrapRef} className="image-scope-popup image-scope-popup--fixed" data-sal-overlay="menu" dir={dir}>
+          <SegmentedControl testId="image-scope" ariaLabel={language === 'fa' ? 'محدودهٔ تصویر' : 'Image scope'} value={scope} disabled={busy} options={[{ value: 'application', label: language === 'fa' ? 'کل برنامه' : 'Full app' }, { value: 'scientific', label: language === 'fa' ? 'اسکرین‌شات فضای مرکزی' : 'Centre workspace screenshot' }]} onChange={val => { setScope(val as 'application' | 'scientific'); setOptionsOpen(false); }} />
+        </div>,
+        document.body,
+      )}
       <button
         type="button"
         className="button button--small"

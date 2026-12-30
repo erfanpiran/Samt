@@ -52,18 +52,20 @@ test('Stage P18: Formula Inspector toggles P–Z–X triangle, triple Sun paths,
 test('Stage P18: Map terminator/twilight, Experiments EoT curve, and Gnomon conic/sundial overlays', async ({ page }) => {
   await open(page, 'fa', 'dark');
   await page.getByTestId('view-map').click();
-  await page.getByTestId('toggle-map-terminator').check();
-  await page.getByTestId('toggle-map-twilight').check();
-  await expect(page.getByTestId('map-terminator')).toBeVisible();
-  await expect(page.getByTestId('map-twilight')).toBeVisible();
+  await page.getByTestId('toggle-map-terminator').click();
+  await page.getByTestId('toggle-map-twilight').click();
+  await expect(page.getByTestId('map-terminator')).toBeAttached();
+  await expect(page.getByTestId('map-twilight')).toBeAttached();
 
   await page.getByTestId('view-experiments').click();
+  await page.getByTestId('exp-card-analemma-events').click();
   await page.getByTestId('toggle-eot-chart').check();
   await expect(page.getByTestId('eot-svg')).toBeVisible();
   await expect(page.getByTestId('eot-live-readout')).toContainText('min');
 
   await page.getByTestId('view-gnomon').click();
   await expect(page.getByTestId('gnomon-conic')).toBeVisible();
+  await page.getByTestId('gnomon-advanced-details').locator('> summary').click();
   await page.getByTestId('toggle-sundial-lines').check();
   await expect(page.getByTestId('gnomon-sundial-lines')).toBeVisible();
 });

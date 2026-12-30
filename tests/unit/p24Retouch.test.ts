@@ -145,8 +145,8 @@ describe('Stage P24.5 — super-minimal & immersiveTeaching persistence', () => 
     expect(useOlympiadOverlayStore.getState().showPrecessionCone).toBe(true);
   });
 
-  it('defines 8 standalone teaching topics with valid non-empty formulas and bilingual copy', () => {
-    expect(TEACHING_TOPICS.length).toBe(8);
+  it('defines 14 standalone teaching topics with valid non-empty formulas and bilingual copy', () => {
+    expect(TEACHING_TOPICS.length).toBe(14);
     for (const topic of TEACHING_TOPICS) {
       expect(topic.title.en.length).toBeGreaterThan(0);
       expect(topic.title.fa.length).toBeGreaterThan(0);

@@ -20,42 +20,103 @@ const parseUtc = (s: string): number => { const fields = parseDateTimeText(s); r
 type Snapshot = ReturnType<typeof eclipseSnapshot>;
 
 function SkyDisks({ snapshot, zoom }: { snapshot: Snapshot; zoom: number }) {
-  const { t } = useI18n(), clip = useId();
+  const { t } = useI18n();
+  const clip = useId();
+  const corona = useId();
   const solar = snapshot.type === 'solar', d = solar ? snapshot.solarDisk : snapshot.lunarDisk;
   const k = 180 / (1.2 * Math.PI / 180) * zoom, cx = 180 + d.xRad * k, cy = 120 - d.yRad * k;
-  return <svg viewBox="0 0 360 240" role="img" aria-label={t('eclipses.disks')} data-testid="eclipse-disks" data-utc={snapshot.utcMs} data-site={siteKey(snapshot.site)} data-origin="topocentric" data-scale={k}>
-    <defs><clipPath id={clip}><circle cx="180" cy="120" r={d.targetRadiusRad * k} /></clipPath></defs>
-    <rect width="360" height="240" fill="var(--viewport)" />
-    <path d="M180 8v16M8 120h16" stroke="var(--text-muted)" /><text x="186" y="20" fontSize="11">N</text><text x="10" y="112" fontSize="11">E →</text>
-    <circle data-testid="eclipse-target-disk" cx="180" cy="120" r={d.targetRadiusRad * k} fill={solar ? 'var(--amber)' : 'var(--surface-strong)'} stroke={solar ? 'var(--amber)' : 'var(--text-muted)'} />
-    {solar ? <circle data-testid="eclipse-occluder-disk" cx={cx} cy={cy} r={d.otherRadiusRad * k} fill="var(--text-muted)" stroke="var(--text)" /> : snapshot.lunarShadow.axialKm > 0 && <>
-      <circle cx={cx} cy={cy} r={snapshot.lunarPenumbraRad * k} fill="none" stroke="var(--border-strong)" strokeDasharray="5 3" />
-      <g clipPath={`url(#${clip})`}><circle cx={cx} cy={cy} r={snapshot.lunarPenumbraRad * k} fill="var(--border-strong)" opacity=".25" /><circle data-testid="eclipse-umbra-disk" cx={cx} cy={cy} r={d.otherRadiusRad * k} fill="var(--amber)" opacity=".65" /></g>
-      <circle cx={cx} cy={cy} r={d.otherRadiusRad * k} fill="none" stroke="var(--amber)" strokeDasharray="3 3" />
-    </>}
-    <text x="10" y="229" fontSize="11">{solar ? `Sun ${ (snapshot.sun.angularRadiusRad * 180 / Math.PI).toFixed(5)}° / Moon ${(snapshot.moon.angularRadiusRad * 180 / Math.PI).toFixed(5)}°` : `Moon ${(snapshot.moon.angularRadiusRad * 180 / Math.PI).toFixed(5)}° / umbra ${(d.otherRadiusRad * 180 / Math.PI).toFixed(5)}°`}</text>
-  </svg>;
+  return (
+    <svg viewBox="0 0 360 244" role="img" aria-label={t('eclipses.disks')} data-testid="eclipse-disks" data-utc={snapshot.utcMs} data-site={siteKey(snapshot.site)} data-origin="topocentric" data-scale={k} className="exp-svg-modern" direction="ltr">
+      <defs>
+        <clipPath id={clip}><circle cx="180" cy="120" r={d.targetRadiusRad * k} /></clipPath>
+        <radialGradient id={corona} cx="50%" cy="50%" r="50%">
+          <stop offset="65%" stopColor="var(--amber)" stopOpacity="0.45" />
+          <stop offset="100%" stopColor="var(--amber)" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <rect width="360" height="244" rx="8" fill="var(--viewport)" stroke="var(--border)" />
+      {/* Subtle polar reticle */}
+      <circle cx="180" cy="120" r="88" fill="none" stroke="var(--border)" strokeWidth="0.8" strokeDasharray="3 4" opacity="0.55" />
+      <path d="M180 10v16M180 202v10M10 120h16M334 120h16" stroke="var(--text-muted)" strokeWidth="1.2" opacity="0.7" />
+      <text x="188" y="21" fontSize="10" fontWeight="650" fill="var(--text-muted)">N</text>
+      <text x="12" y="112" fontSize="10" fontWeight="650" fill="var(--text-muted)">E →</text>
+      {solar && <circle cx="180" cy="120" r={Math.max(10, d.targetRadiusRad * k * 1.48)} fill={`url(#${corona})`} />}
+      <circle
+        data-testid="eclipse-target-disk"
+        cx="180"
+        cy="120"
+        r={d.targetRadiusRad * k}
+        fill={solar ? 'var(--amber)' : 'var(--surface-strong)'}
+        stroke={solar ? 'var(--amber)' : 'var(--text-muted)'}
+        strokeWidth="1.4"
+      />
+      {solar ? (
+        <circle data-testid="eclipse-occluder-disk" cx={cx} cy={cy} r={d.otherRadiusRad * k} fill="var(--viewport)" stroke="var(--text)" strokeWidth="1.4" />
+      ) : (
+        snapshot.lunarShadow.axialKm > 0 && (
+          <>
+            <circle cx={cx} cy={cy} r={snapshot.lunarPenumbraRad * k} fill="none" stroke="var(--border-strong)" strokeWidth="1.1" strokeDasharray="5 3" />
+            <g clipPath={`url(#${clip})`}>
+              <circle cx={cx} cy={cy} r={snapshot.lunarPenumbraRad * k} fill="var(--border-strong)" opacity="0.28" />
+              <circle data-testid="eclipse-umbra-disk" cx={cx} cy={cy} r={d.otherRadiusRad * k} fill="var(--amber)" opacity="0.62" />
+            </g>
+            <circle cx={cx} cy={cy} r={d.otherRadiusRad * k} fill="none" stroke="var(--amber)" strokeWidth="1.2" strokeDasharray="3 3" />
+          </>
+        )
+      )}
+      <rect x="8" y="216" width="344" height="20" rx="5" fill="var(--surface)" stroke="var(--border)" strokeWidth="0.8" />
+      <text x="180" y="229.5" textAnchor="middle" fontSize="10" fill="var(--text-muted)">
+        {solar
+          ? `Sun ${(snapshot.sun.angularRadiusRad * 180 / Math.PI).toFixed(5)}°  /  Moon ${(snapshot.moon.angularRadiusRad * 180 / Math.PI).toFixed(5)}°`
+          : `Moon ${(snapshot.moon.angularRadiusRad * 180 / Math.PI).toFixed(5)}°  /  Umbra ${(d.otherRadiusRad * 180 / Math.PI).toFixed(5)}°`}
+      </text>
+    </svg>
+  );
 }
 
 function ShadowGeometry({ snapshot }: { snapshot: Snapshot }) {
-  const { t } = useI18n(), solar = snapshot.type === 'solar', s = solar ? snapshot.solarShadow : snapshot.lunarShadow;
+  const { t } = useI18n();
+  const sunGlow = useId();
+  const solar = snapshot.type === 'solar', s = solar ? snapshot.solarShadow : snapshot.lunarShadow;
   const targetRadius = solar ? 6371 : snapshot.moonRadiusKm;
   const occluder = solar ? t('body.moon') : `${t('eclipses.earth')} + 88 km`, target = solar ? t('eclipses.earth') : t('body.moon');
   const bodyR = solar ? 7 : 22, targetR = solar ? 22 : 7;
-  const y = 110 + Math.min(70, s.offsetKm / targetRadius * targetR);
-  const p = Math.min(95, Math.max(0, s.penumbraRadiusKm / targetRadius * targetR));
-  const u = Math.max(-95, Math.min(95, s.umbraRadiusKm / targetRadius * targetR));
+  const y = 112 + Math.min(68, s.offsetKm / targetRadius * targetR);
+  const p = Math.min(92, Math.max(0, s.penumbraRadiusKm / targetRadius * targetR));
+  const u = Math.max(-92, Math.min(92, s.umbraRadiusKm / targetRadius * targetR));
   const targetX = s.axialKm > 0 ? 330 : 95;
-  return <svg viewBox="0 0 380 235" role="img" aria-label={t('eclipses.geometry')} data-testid="eclipse-geometry" data-utc={snapshot.utcMs}>
-    <rect width="380" height="235" fill="var(--viewport)" /><circle cx="32" cy="110" r="26" fill="var(--surface-strong)" stroke="var(--amber)" /><text x="32" y="155" textAnchor="middle" fontSize="12">{t('body.sun')}</text>
-    {s.axialKm > 0 && <><path d={`M155 ${110 - bodyR}L330 ${110 - p}L330 ${110 + p}L155 ${110 + bodyR}Z`} fill="var(--surface-strong)" stroke="var(--border-strong)" />
-      <path d={`M155 ${110 - bodyR}L330 ${110 - u}L330 ${110 + u}L155 ${110 + bodyR}Z`} fill="var(--text-muted)" opacity=".4" /><path d="M60 110H370" stroke="var(--text-muted)" strokeDasharray="4 4" />
-      <text x="245" y="20" textAnchor="middle" fontSize="11">{t('eclipses.penumbra')}</text><text x="245" y="110" textAnchor="middle" fontSize="11">{t(u >= 0 ? 'eclipses.umbra' : 'eclipses.antumbra')}</text></>}
-    <circle cx="155" cy="110" r={bodyR} fill={solar ? 'var(--surface-strong)' : 'var(--surface-strong)'} stroke="var(--text-muted)" /><text x="155" y="155" textAnchor="middle" fontSize="11">{occluder}</text>
-    <circle cx={targetX} cy={y} r={targetR} fill={solar ? 'var(--surface-strong)' : 'var(--surface-strong)'} stroke="var(--text-muted)" /><text x={targetX} y="204" textAnchor="middle" fontSize="12">{target}</text>
-    {s.axialKm <= 0 && <text x="260" y="60" textAnchor="middle" fontSize="11">{t('eclipses.sunward')}</text>}
-    <text x="8" y="224" fontSize="10">{t('eclipses.nonScale')}</text>
-  </svg>;
+  return (
+    <svg viewBox="0 0 384 244" role="img" aria-label={t('eclipses.geometry')} data-testid="eclipse-geometry" data-utc={snapshot.utcMs} className="exp-svg-modern" direction="ltr">
+      <defs>
+        <radialGradient id={sunGlow} cx="50%" cy="50%" r="50%">
+          <stop offset="35%" stopColor="var(--amber)" stopOpacity="0.6" />
+          <stop offset="100%" stopColor="var(--amber)" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <rect width="384" height="244" rx="8" fill="var(--viewport)" stroke="var(--border)" />
+      <circle cx="38" cy="112" r="42" fill={`url(#${sunGlow})`} />
+      <circle cx="38" cy="112" r="24" fill="var(--amber)" opacity="0.28" stroke="var(--amber)" strokeWidth="1.6" />
+      <text x="38" y="158" textAnchor="middle" fontSize="11" fontWeight="600" fill="var(--amber)">{t('body.sun')}</text>
+      {s.axialKm > 0 && (
+        <>
+          <path d={`M156 ${112 - bodyR} L330 ${112 - p} L330 ${112 + p} L156 ${112 + bodyR} Z`} fill="var(--surface-strong)" opacity="0.55" stroke="var(--border-strong)" strokeWidth="1" />
+          <path d={`M156 ${112 - bodyR} L330 ${112 - u} L330 ${112 + u} L156 ${112 + bodyR} Z`} fill="var(--text-muted)" opacity="0.34" />
+          <path d="M64 112 H372" stroke="var(--amber)" strokeWidth="1" strokeDasharray="4 4" opacity="0.65" />
+          <rect x="200" y="12" width="94" height="18" rx="4" fill="var(--surface)" stroke="var(--border)" strokeWidth="0.8" />
+          <text x="247" y="24.5" textAnchor="middle" fontSize="10" fontWeight="600" fill="var(--text-muted)">{t('eclipses.penumbra')}</text>
+          <rect x="200" y="103" width="94" height="18" rx="4" fill="var(--surface)" stroke="var(--border-strong)" strokeWidth="0.8" />
+          <text x="247" y="115.5" textAnchor="middle" fontSize="10" fontWeight="650" fill="var(--text)">{t(u >= 0 ? 'eclipses.umbra' : 'eclipses.antumbra')}</text>
+        </>
+      )}
+      <circle cx="156" cy="112" r={bodyR} fill="var(--surface-strong)" stroke="var(--blue)" strokeWidth="1.5" />
+      <text x="156" y="158" textAnchor="middle" fontSize="10.5" fontWeight="600" fill="var(--text)">{occluder}</text>
+      <circle cx={targetX} cy={y} r={targetR} fill="var(--surface-strong)" stroke="var(--green)" strokeWidth="1.6" />
+      <text x={targetX} y="202" textAnchor="middle" fontSize="11" fontWeight="600" fill="var(--green)">{target}</text>
+      {s.axialKm <= 0 && <text x="260" y="60" textAnchor="middle" fontSize="11" fill="var(--text-muted)">{t('eclipses.sunward')}</text>}
+      <rect x="8" y="216" width="368" height="20" rx="5" fill="var(--surface)" stroke="var(--border)" strokeWidth="0.8" />
+      <text x="192" y="229.5" textAnchor="middle" fontSize="9.5" fill="var(--text-muted)">{t('eclipses.nonScale')}</text>
+    </svg>
+  );
 }
 
 export function EclipseView() {

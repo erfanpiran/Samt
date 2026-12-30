@@ -3,10 +3,12 @@ import { useLabStore } from './labStore';
 import { useLearningStore } from './learningStore';
 import { useOlympiadOverlayStore } from './olympiadOverlayStore';
 import { usePlaybackStore } from './playbackStore';
+import { useAnalyticalSatelliteStore } from './analyticalSatelliteStore';
 
 /** Single-click clean workspace reset shared by the viewport dock and Ctrl+K command palette. */
 export function performResetAll(): void {
   usePlaybackStore.getState().pause();
+  useAnalyticalSatelliteStore.getState().resetAll();
   useConstructionStore.getState().clearAll();
   const ov = useOlympiadOverlayStore.getState();
   ov.setShowPzxTriangle(false);

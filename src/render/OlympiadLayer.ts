@@ -11,7 +11,7 @@ import { sampleSatelliteOrbit3dEqj, type AnalyticalSatelliteParams } from '../co
 import { computeGreatCirclePath, sampleGreatCirclePath, type GeoLatLon } from '../core/geodesy/greatCirclePath';
 import { DEFAULT_OBLIQUITY_J2000_DEG } from '../core/time/equationOfTime';
 import type { Vec3 } from '../core/geometry/vector';
-import { projectToScreen, type ViewBasis } from './picking';
+import { projectToScreen, type InspectablePolyline, type ViewBasis } from './picking';
 import { frameToSceneMatrix } from './ReferenceLayer';
 import type { TransitionController } from './transitionController';
 
@@ -63,6 +63,22 @@ const PZX_LESSON_REVEAL_TIMING: Readonly<Record<PzxArcKey, { delayMs: number; du
   zx: { delayMs: 200, durationMs: 950 },
 };
 
+export interface Satellite3dModel {
+  readonly id: string;
+  readonly name: string;
+  readonly colorHex: number;
+  readonly ringEqj: readonly [number, number, number][];
+  readonly bodyEqj: readonly [number, number, number];
+  readonly ascendingNodeEqj: readonly [number, number, number];
+  readonly descendingNodeEqj: readonly [number, number, number];
+  readonly perigeeEqj: readonly [number, number, number];
+  readonly apogeeEqj: readonly [number, number, number];
+  readonly showMarkers: boolean;
+  readonly showSightline: boolean;
+  readonly aboveHorizon: boolean;
+  readonly sightlineTargetEqj?: readonly [number, number, number];
+}
+
 export interface OlympiadRenderModel {
   readonly eqjToHorizontal: Matrix3;
   readonly eqjToEqd: Matrix3;
@@ -71,6 +87,7 @@ export interface OlympiadRenderModel {
   readonly showTripleSunPaths: boolean;
   readonly showTwilightCircles: boolean;
   readonly showPolarTriangle?: boolean;
+  readonly polarSourceVertices?: readonly [Vec3, Vec3, Vec3] | null;
   readonly showSphericalArea?: boolean;
   readonly hasConstructionTriangle?: boolean;
   readonly showRateVectors?: boolean;
@@ -82,6 +99,7 @@ export interface OlympiadRenderModel {
   readonly precessionEpochYear?: number;
   readonly zenithEqj?: Vec3;
   readonly satellite3d?: AnalyticalSatelliteParams | null;
+  readonly satellites3d?: readonly Satellite3dModel[];
   readonly showGreatCirclePath?: boolean;
   readonly gcFrom?: GeoLatLon;
   readonly gcTo?: GeoLatLon;
@@ -176,6 +194,8 @@ export class OlympiadLayer {
   private readonly satDescPill: MarkerPill;
   private readonly vertexPill: MarkerPill;
   private readonly polarPills: MarkerPill[];
+  private dynamicSatPills: MarkerPill[] = [];
+  private polarPickables: InspectablePolyline[] = [];
   private model: OlympiadRenderModel | null = null;
   private hadPzx = false;
   private showBackSide = true;
@@ -239,11 +259,11 @@ export class OlympiadLayer {
     this.nepPill.el.textContent = 'NEP';
     this.gammaPill = this.makeMarkerPill('precession-gamma-marker', 'course-pill course-pill--nep is-hidden');
     this.gammaPill.el.textContent = 'γ';
-    this.satBodyPill = this.makeMarkerPill('sat3d-body-marker', 'course-pill course-pill--pole is-hidden');
+    this.satBodyPill = this.makeMarkerPill('sat3d-legacy-body', 'course-pill course-pill--pole is-hidden');
     this.satBodyPill.el.textContent = 'Sat';
-    this.satAscPill = this.makeMarkerPill('sat3d-node-asc', 'course-pill is-hidden');
+    this.satAscPill = this.makeMarkerPill('sat3d-legacy-asc', 'course-pill is-hidden');
     this.satAscPill.el.textContent = 'Ω';
-    this.satDescPill = this.makeMarkerPill('sat3d-node-desc', 'course-pill is-hidden');
+    this.satDescPill = this.makeMarkerPill('sat3d-legacy-desc', 'course-pill is-hidden');
     this.satDescPill.el.textContent = '☋';
     this.vertexPill = this.makeMarkerPill('gc-vertex-marker', 'course-pill course-pill--vertex is-hidden');
     this.polarPills = (['A', 'B', 'C', 'A′', 'B′', 'C′'] as const).map((label) => {
@@ -279,12 +299,15 @@ export class OlympiadLayer {
     this.clearGroup(this.precessionGroup);
     this.clearGroup(this.greatCircleGroup);
     this.clearGroup(this.polarGroup);
+    this.polarPickables = [];
     this.clearGroup(this.satellite3dGroup);
     this.staticMaterials.length = 0;
     for (const m of [this.polePill, this.nepPill, this.gammaPill, this.satBodyPill, this.satAscPill, this.satDescPill, this.vertexPill, ...this.polarPills]) {
       m.scenePos = null;
       m.el.classList.add('is-hidden');
     }
+    for (const dp of this.dynamicSatPills) dp.el.remove();
+    this.dynamicSatPills = [];
     this.counts = {
       pzxArcs: 0,
       triplePaths: 0,
@@ -331,21 +354,25 @@ export class OlympiadLayer {
     }
 
     if (model.showPolarTriangle) {
-      // Non-degenerate acute spherical triangle ABC and its exact Smart §11 polar dual A'B'C'.
+      // Uses the Triangle Solver's vertices when supplied; otherwise falls back to a non-degenerate acute triangle.
       const norm = (v: Vec3): Vec3 => {
         const l = Math.hypot(v[0], v[1], v[2]) || 1;
         return [v[0] / l, v[1] / l, v[2] / l];
       };
-      const a = norm([0.85, 0.25, 0.45]);
-      const b = norm([0.2, 0.92, 0.34]);
-      const c = norm([0.28, 0.22, 0.93]);
+      const [a, b, c] = model.polarSourceVertices
+        ? [norm(model.polarSourceVertices[0]), norm(model.polarSourceVertices[1]), norm(model.polarSourceVertices[2])]
+        : [norm([0.85, 0.25, 0.45]), norm([0.2, 0.92, 0.34]), norm([0.28, 0.22, 0.93])];
       const pt = buildPolarTriangle(a, b, c);
       if (pt) {
         for (const seg of [pt.srcArcBC, pt.srcArcCA, pt.srcArcAB]) {
-          this.addCurve(this.polarGroup, seg.map(eqjToScene), PZX_RADIUS, OLYMPIAD_PALETTE.juneSolstice, 2.5, false);
+          const pts = seg.map(eqjToScene);
+          this.addCurve(this.polarGroup, pts, PZX_RADIUS, OLYMPIAD_PALETTE.juneSolstice, 2.5, false);
+          this.polarPickables.push({ id: 'polar-triangle', kind: 'polar-triangle', points: pts });
         }
         for (const seg of [pt.arcBC, pt.arcCA, pt.arcAB]) {
-          this.addCurve(this.polarGroup, seg.map(eqjToScene), PZX_RADIUS + 0.001, OLYMPIAD_PALETTE.precession, 2.3, true);
+          const pts = seg.map(eqjToScene);
+          this.addCurve(this.polarGroup, pts, PZX_RADIUS + 0.001, OLYMPIAD_PALETTE.precession, 2.3, true);
+          this.polarPickables.push({ id: 'polar-triangle', kind: 'polar-triangle', points: pts });
         }
         const verts = [a, b, c, pt.aPrime, pt.bPrime, pt.cPrime] as const;
         verts.forEach((v, i) => {
@@ -399,7 +426,50 @@ export class OlympiadLayer {
       this.counts.precessionCone = 1;
     }
 
-    if (model.satellite3d) {
+    if (model.satellites3d && model.satellites3d.length > 0) {
+      model.satellites3d.forEach((sat, idx) => {
+        const orbitR = SAT_ORBIT_RADIUS + idx * 0.00025;
+        this.addCurve(this.satellite3dGroup, sat.ringEqj.map(eqjToScene), orbitR, sat.colorHex, 2.3, false);
+        const bodyS = eqjToScene(sat.bodyEqj);
+        this.addDot(this.satellite3dGroup, bodyS, orbitR + 0.0022, sat.colorHex, 0.028);
+        const bodyPill = this.makeMarkerPill(idx === 0 ? 'sat3d-body-marker' : `sat3d-body-${sat.id}`, 'course-pill course-pill--pole');
+        bodyPill.el.textContent = sat.name;
+        bodyPill.el.dataset.satId = sat.id;
+        bodyPill.scenePos = bodyS;
+        this.dynamicSatPills.push(bodyPill);
+
+        if (sat.showMarkers) {
+          const markers: readonly [string, Vec3, number, string, string][] = [
+            ['Ω', sat.ascendingNodeEqj, OLYMPIAD_PALETTE.equinox, idx === 0 ? 'sat3d-node-asc' : `sat3d-asc-${sat.id}`, 'course-pill'],
+            ['☋', sat.descendingNodeEqj, OLYMPIAD_PALETTE.juneSolstice, idx === 0 ? 'sat3d-node-desc' : `sat3d-desc-${sat.id}`, 'course-pill'],
+            ['P', sat.perigeeEqj, 0x0284c7, idx === 0 ? 'sat3d-perigee' : `sat3d-p-${sat.id}`, 'course-pill'],
+            ['A', sat.apogeeEqj, 0x64748b, idx === 0 ? 'sat3d-apogee' : `sat3d-a-${sat.id}`, 'course-pill'],
+          ];
+          for (const [label, eqjPt, color, testId, cls] of markers) {
+            const sp = eqjToScene(eqjPt);
+            this.addDot(this.satellite3dGroup, sp, orbitR + 0.001, color, 0.017);
+            const mp = this.makeMarkerPill(testId, cls);
+            mp.el.textContent = label;
+            mp.el.dataset.satId = sat.id;
+            mp.scenePos = sp;
+            this.dynamicSatPills.push(mp);
+          }
+        }
+
+        if (sat.showSightline && model.zenithEqj) {
+          const target = sat.sightlineTargetEqj ?? sat.bodyEqj;
+          const arcPts = this.sampleGreatCircleArcScene(model.zenithEqj, target, 48);
+          this.addCurve(
+            this.satellite3dGroup,
+            arcPts,
+            orbitR + 0.0015,
+            sat.aboveHorizon ? sat.colorHex : 0x64748b,
+            sat.aboveHorizon ? 2.4 : 1.7,
+            !sat.aboveHorizon,
+          );
+        }
+      });
+    } else if (model.satellite3d) {
       const orb = sampleSatelliteOrbit3dEqj(model.satellite3d, 128);
       this.addCurve(this.satellite3dGroup, orb.ringEqj.map(eqjToScene), SAT_ORBIT_RADIUS, OLYMPIAD_PALETTE.precession, 2.2, false);
       const ascS = eqjToScene(orb.ascendingNodeEqj);
@@ -409,10 +479,13 @@ export class OlympiadLayer {
       this.addDot(this.satellite3dGroup, descS, SAT_ORBIT_RADIUS + 0.001, OLYMPIAD_PALETTE.juneSolstice, 0.018);
       this.addDot(this.satellite3dGroup, bodyS, SAT_ORBIT_RADIUS + 0.002, OLYMPIAD_PALETTE.highlight, 0.026);
       this.satAscPill.scenePos = ascS;
+      this.satAscPill.el.dataset.testid = 'sat3d-node-asc';
       this.satAscPill.el.classList.remove('is-hidden');
       this.satDescPill.scenePos = descS;
+      this.satDescPill.el.dataset.testid = 'sat3d-node-desc';
       this.satDescPill.el.classList.remove('is-hidden');
       this.satBodyPill.scenePos = bodyS;
+      this.satBodyPill.el.dataset.testid = 'sat3d-body-marker';
       this.satBodyPill.el.classList.remove('is-hidden');
     }
 
@@ -514,6 +587,10 @@ export class OlympiadLayer {
     }
   }
 
+  pickablePolylines(): readonly InspectablePolyline[] {
+    return this.polarPickables;
+  }
+
   get debug(): typeof this.counts {
     return { ...this.counts };
   }
@@ -528,13 +605,32 @@ export class OlympiadLayer {
         pill.el.style.transform = `translate(${s.x.toFixed(1)}px, ${s.y.toFixed(1)}px)`;
       }
     }
-    for (const marker of [this.polePill, this.nepPill, this.gammaPill, this.satBodyPill, this.satAscPill, this.satDescPill, this.vertexPill, ...this.polarPills]) {
+    for (const marker of [this.polePill, this.nepPill, this.gammaPill, this.satBodyPill, this.satAscPill, this.satDescPill, this.vertexPill, ...this.polarPills, ...this.dynamicSatPills]) {
       if (!marker.scenePos) continue;
       const s = projectToScreen(basis, marker.scenePos);
       marker.el.classList.toggle('is-back', s.depth < 0);
       marker.el.style.visibility = s.depth < 0 && !this.showBackSide ? 'hidden' : 'visible';
       marker.el.style.transform = `translate(${s.x.toFixed(1)}px, ${s.y.toFixed(1)}px)`;
     }
+  }
+
+  private sampleGreatCircleArcScene(aEqj: readonly [number, number, number], bEqj: readonly [number, number, number], segments: number): Vec3[] {
+    const dot = Math.max(-1, Math.min(1, aEqj[0] * bEqj[0] + aEqj[1] * bEqj[1] + aEqj[2] * bEqj[2]));
+    const omega = Math.acos(dot);
+    if (omega < 1e-6) return [eqjToScene(aEqj), eqjToScene(bEqj)];
+    const sinO = Math.sin(omega);
+    const out: Vec3[] = [];
+    for (let i = 0; i <= segments; i += 1) {
+      const t = i / segments;
+      const w0 = Math.sin((1 - t) * omega) / sinO;
+      const w1 = Math.sin(t * omega) / sinO;
+      const x = w0 * aEqj[0] + w1 * bEqj[0];
+      const y = w0 * aEqj[1] + w1 * bEqj[1];
+      const z = w0 * aEqj[2] + w1 * bEqj[2];
+      const len = Math.hypot(x, y, z) || 1;
+      out.push(eqjToScene([x / len, y / len, z / len]));
+    }
+    return out;
   }
 
   dispose(): void {
@@ -564,6 +660,8 @@ export class OlympiadLayer {
     this.satDescPill.el.remove();
     this.vertexPill.el.remove();
     for (const pill of this.polarPills) pill.el.remove();
+    for (const dp of this.dynamicSatPills) dp.el.remove();
+    this.dynamicSatPills = [];
   }
 
   private addDot(group: Group, pos: Vec3, radius: number, color: number, size: number): void {

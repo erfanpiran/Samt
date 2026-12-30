@@ -15,11 +15,13 @@ import { usePlaybackStore } from './playbackStore';
 import { usePresetStore } from './presetStore';
 import { useExperimentStore } from './experimentStore';
 import { useEclipseStore } from './eclipseStore';
+import { useAnalyticalSatelliteStore } from './analyticalSatelliteStore';
 import { executeExperiment } from './experimentJobs';
 
 export function captureScene(): SceneInputs {
-  const o = useObserverStore.getState(), c = useConstructionStore.getState(), l = useLabStore.getState(), s = useSkyViewStore.getState(), g = useGnomonStore.getState(), e = useEphemerisStore.getState(), p = usePlaybackStore.getState(), preset = usePresetStore.getState(), eclipse = useEclipseStore.getState();
+  const o = useObserverStore.getState(), c = useConstructionStore.getState(), l = useLabStore.getState(), s = useSkyViewStore.getState(), g = useGnomonStore.getState(), e = useEphemerisStore.getState(), p = usePlaybackStore.getState(), preset = usePresetStore.getState(), eclipse = useEclipseStore.getState(), kepler = useAnalyticalSatelliteStore.getState();
   const experiment = useExperimentStore.getState().input;
+  const includeKepler = kepler.satellites.some((sat) => sat.visible) || kepler.satellites.length > 1 || c.history.present.order.some((id) => c.history.present.objects[id]?.kind === 'point' && (c.history.present.objects[id] as { binding?: string }).binding === 'satellite');
   return structuredClone({
     observer: { location: o.location, utcMs: o.utcMs, timeZone: o.timeZone }, construction: c.transient ?? c.history.present, selection: c.selection,
     constructionSettings: { farSide: c.farSide, newBinding: c.newBinding, radius: c.radius },
@@ -30,6 +32,7 @@ export function captureScene(): SceneInputs {
     playback: { speed: p.speed, stepSize: p.stepSize, windowDuration: p.windowDuration, window: p.window },
     preset: { active: preset.active, copies: preset.copies, ids: preset.ids }, experiment: experiment?.kind === 'events' || experiment?.kind === 'analemma' ? experiment : null,
     eclipse: { selected: eclipse.selected ? { type: eclipse.selected.type, peakUtcMs: eclipse.selected.peakUtcMs } : null, request: eclipse.request, zoom: eclipse.zoom },
+    ...(includeKepler ? { keplerianSatellites: { items: kepler.satellites, activeId: kepler.activeId } } : {}),
   });
 }
 export function captureRecovery(): SceneInputs | null {
@@ -80,6 +83,12 @@ export function applyProject(input: unknown): ProjectDocument {
   usePlaybackStore.setState({ ...s.playback, playing: false, anchor: null });
   useExperimentStore.setState({ input: s.experiment, result: ready.result, status: ready.result ? 'done' : 'idle', progress: ready.result ? 1 : 0, error: null });
   useEclipseStore.setState({ selected: ready.selected, local: ready.local, localStatus: ready.local ? 'done' : 'idle', request: s.eclipse.request, result: ready.eclipseResult?.kind === 'eclipses' ? ready.eclipseResult.result : null, status: ready.eclipseResult ? 'done' : 'idle', seedRevision: revision, zoom: s.eclipse.zoom });
+  if (s.keplerianSatellites) {
+    useAnalyticalSatelliteStore.getState().replaceAll(s.keplerianSatellites.items, s.keplerianSatellites.activeId);
+    useConstructionStore.getState().reevaluate();
+  } else {
+    useAnalyticalSatelliteStore.getState().resetAll();
+  }
   refreshTraces();
   return doc;
 }

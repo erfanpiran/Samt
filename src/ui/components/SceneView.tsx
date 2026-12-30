@@ -1,6 +1,8 @@
 import { eqjToEqdMatrix } from '../../adapters/astronomyEngine';
 import { buildPzxTriangleModel, observerFromZenithEqj } from '../../core/coordinates/olympiadOverlays';
 import { sampleSatelliteOrbit3dEqj } from '../../core/geometry/satellites';
+import { computeKeplerTopocentric, propagateKepler, sampleKeplerOrbit3dEqj } from '../../core/orbital/kepler';
+import type { Satellite3dModel } from '../../render/OlympiadLayer';
 import type { SnapResult, SnapTargetCircle, SnapTargetPoint } from '../../core/geometry/snap';
 import { precessedNorthPoleEqj } from '../../core/coordinates/precession';
 import { useAnalyticalSatelliteStore } from '../../state/analyticalSatelliteStore';
@@ -15,7 +17,7 @@ import { toolInstruction, type ToolEvent } from '../../core/construction';
 import { unitVector } from '../../core/geometry/vector';
 import type { ReferenceLabel } from '../../shared/viewTypes';
 import { buildConstructionRenderModel } from '../../render/constructionRenderModel';
-import { SphereScene, type InteractionMode, type SceneClick } from '../../render/SphereScene';
+import { SphereScene, type InspectCandidate, type InspectTarget, type InteractionMode, type ModifierHint, type SceneClick } from '../../render/SphereScene';
 import { currentConstruction, useConstructionStore, type ConstructionState } from '../../state/constructionStore';
 import { useLabStore } from '../../state/labStore';
 import { useObserverStore, type ObserverState } from '../../state/observerStore';
@@ -32,6 +34,9 @@ import type { MessageKey } from '../i18n/messages';
 import { TOOL_LABELS } from './ToolsPanel';
 import { MapView } from './MapView';
 import { CanvasWatermark } from '../CanvasWatermark';
+import { FocusStudioHud } from './FocusStudioHud';
+import { ObjectInfoCard } from './ObjectInfoCard';
+import { buildObjectInfo } from '../objectInfoModel';
 import { GnomonView } from './GnomonView';
 import { ExperimentsView } from './ExperimentsView';
 import { EclipseView } from './EclipseView';
@@ -39,7 +44,7 @@ import { SatellitesView } from './SatellitesView';
 import { usePresetStore } from '../../state/presetStore';
 import { logToApp } from '../bridge';
 import { useI18n, type Translate } from '../i18n/useI18n';
-import { AnalemmaIcon, EarthMapIcon, EclipseIcon, GnomonIcon, ObserverHorizonIcon, SatelliteIcon, SphereIcon } from '../icons/astronomyIcons';
+import { AnalemmaIcon, EarthMapIcon, GnomonIcon, ObserverHorizonIcon, SatelliteIcon, SphereIcon } from '../icons/astronomyIcons';
 import { performResetAll } from '../../state/resetAll';
 import { Magnet, Maximize2, Minimize2, RotateCcw, Tags, Trash2, SlidersHorizontal } from 'lucide-react';
 
@@ -76,7 +81,9 @@ function pushBodies(scene: SphereScene, t: Translate): void {
 /** First-person field of view on the external sphere: only in the observer stage, from the shared camera model. */
 function pushFov(scene: SphereScene): void {
   const sky = useSkyViewStore.getState();
-  if (useLabStore.getState().stageView !== 'observer' || (!sky.showFrustumOnSphere && !sky.coneEnabled)) {
+  const isFocus = useLabStore.getState().workspaceLayout === 'focus';
+  const stageView = useLabStore.getState().stageView;
+  if (stageView !== 'observer' || (!sky.showFrustumOnSphere && !sky.coneEnabled) || (isFocus && !sky.showFrustumOnSphere)) {
     scene.setFieldOfView(null);
     return;
   }
@@ -134,8 +141,23 @@ export function SceneView() {
   const snapToReferences = useLabStore((state) => state.snapToReferences);
   const uiVerbosity = useLabStore((state) => state.uiVerbosity);
   const workspaceLayout = useLabStore((state) => state.workspaceLayout);
+  const observerGlobeVisible = useLabStore((state) => state.observerGlobeVisible);
+  const observerInfoVisible = useLabStore((state) => state.observerInfoVisible);
+  const showObjectInfoCards = useLabStore((state) => state.showObjectInfoCards);
   const [dockStatus, setDockStatus] = useState<string | null>(null);
   const [activeSnapLabel, setActiveSnapLabel] = useState<string | null>(null);
+  const [modifierHint, setModifierHint] = useState<ModifierHint>(null);
+  const [inspected, setInspected] = useState<InspectTarget | null>(null);
+  const observerFrames = useObserverStore((s) => s.frames);
+  const observerBodies = useObserverStore((s) => s.bodies);
+  const observerUtcMs = useObserverStore((s) => s.utcMs);
+  const observerSite = useObserverStore((s) => s.site);
+  const ephemerisOrigin = useEphemerisStore((s) => s.origin);
+  const ephemerisRefraction = useEphemerisStore((s) => s.refraction);
+  const precision = useLabStore((s) => s.coordinatePrecision);
+  const constructionState = useConstructionStore((s) => s);
+  const showPrecessionCone = useOlympiadOverlayStore((s) => s.showPrecessionCone);
+  const precessionEpochYear = useOlympiadOverlayStore((s) => s.precessionEpochYear);
   const presetRevision = usePresetStore(state => state.revision);
   const primary = useSkyViewStore((state) => state.primary);
   const setStageView = useLabStore((state) => state.setStageView);
@@ -195,7 +217,12 @@ export function SceneView() {
           obs.setSite({ latitudeDeg: next.latitudeDeg, longitudeDeg: next.longitudeDeg, heightM: obs.site.heightM });
         },
         onSnapChange: (snap: SnapResult | null) => setActiveSnapLabel(snap ? snap.label : null),
+        onInspectObject: (target) => setInspected(target),
         onInteractionModeChange: setMode,
+        onModifierHintChange: setModifierHint,
+        onHoverCoords: (eqj) => {
+          window.dispatchEvent(new CustomEvent('sal:sphere-hover-coords', { detail: eqj }));
+        },
       });
     } catch (error) {
       logToApp('error', `Scene initialisation failed: ${error instanceof Error ? error.message : String(error)}`);
@@ -205,10 +232,12 @@ export function SceneView() {
     scene.setAppearance(resolveTheme(useLabStore.getState().appTheme,useLabStore.getState().redIntensity,useLabStore.getState().sphereStyle));
     scene.setReducedMotion(useLabStore.getState().reduceMotion);
     scene.setSnapEnabled(useLabStore.getState().snapToReferences);
+    scene.setOverThePoleMode(useLabStore.getState().overThePoleMode);
     const unsubscribeAppearance=useLabStore.subscribe((next,prev)=>{
       if(next.appTheme!==prev.appTheme || next.redIntensity!==prev.redIntensity || next.sphereStyle!==prev.sphereStyle) scene.setAppearance(resolveTheme(next.appTheme,next.redIntensity,next.sphereStyle));
       if(next.reduceMotion!==prev.reduceMotion) scene.setReducedMotion(next.reduceMotion);
       if(next.snapToReferences!==prev.snapToReferences) scene.setSnapEnabled(next.snapToReferences);
+      if(next.overThePoleMode!==prev.overThePoleMode) scene.setOverThePoleMode(next.overThePoleMode);
     });
     sceneRef.current = scene;
     sphereSceneRegistry.scene = scene;
@@ -216,7 +245,7 @@ export function SceneView() {
     // Construction → display: rebuilt from the evaluated (P02) geometry whenever the model, selection or picks change.
     const pushConstruction = (state: ConstructionState, animateArcId: string | null = null): void => {
       scene.setConstruction(buildConstructionRenderModel(currentConstruction(state), state.evaluation, state.selection, state.toolState.picks), animateArcId);
-      scene.setInteraction({ mode: state.toolState.tool === 'select' ? 'select' : 'create', farSide: state.farSide });
+      scene.setInteraction({ mode: state.toolState.tool === 'select' || state.toolState.tool === 'satellite' ? 'select' : 'create', farSide: state.farSide });
     };
     pushConstruction(useConstructionStore.getState());
     const unsubscribeConstruction = useConstructionStore.subscribe((next, previous) => {
@@ -274,7 +303,40 @@ export function SceneView() {
       if (disp.showSun) snapPoints.push({ id: 'sun', label: 'Sun', eqj: obs.bodies.sun[origin].direction, kind: 'body' });
       if (disp.showMoon) snapPoints.push({ id: 'moon', label: 'Moon', eqj: obs.bodies.moon[origin].direction, kind: 'body' });
       const satParams = sat.showOnSphere ? { aKm: sat.aKm, e: sat.e, iDeg: sat.iDeg, raanDeg: sat.raanDeg, argLatDeg: sat.argLatDeg } : null;
-      if (satParams) {
+      const gmstDeg = obs.frames.sidereal.gastHours * 15;
+      const visibleKeplerSats = sat.satellites.filter((item) => item.visible);
+      const satellites3d: Satellite3dModel[] = visibleKeplerSats.map((item) => {
+        const orb = sampleKeplerOrbit3dEqj(item, obs.utcMs, 128);
+        const st = propagateKepler(item, obs.utcMs);
+        const tp = computeKeplerTopocentric(st, obs.site.latitudeDeg, obs.site.longitudeDeg, obs.site.heightM, gmstDeg);
+        const colorHex = Number.parseInt(item.color.replace('#', ''), 16) || 0x7e22ce;
+        return {
+          id: item.id,
+          name: item.name,
+          colorHex,
+          ringEqj: orb.ringEqj,
+          bodyEqj: orb.bodyEqj,
+          ascendingNodeEqj: orb.ascendingNodeEqj,
+          descendingNodeEqj: orb.descendingNodeEqj,
+          perigeeEqj: orb.perigeeEqj,
+          apogeeEqj: orb.apogeeEqj,
+          showMarkers: item.showMarkers,
+          showSightline: item.showSightline,
+          aboveHorizon: tp.aboveHorizon,
+          sightlineTargetEqj: tp.topocentricUnitEqj,
+        };
+      });
+      if (satellites3d.length > 0) {
+        for (const s3 of satellites3d) {
+          snapPoints.push(
+            { id: `sat-body-${s3.id}`, label: s3.name, eqj: s3.bodyEqj, kind: 'satellite' },
+            { id: `sat-asc-${s3.id}`, label: 'Ω', eqj: s3.ascendingNodeEqj, kind: 'satellite' },
+            { id: `sat-desc-${s3.id}`, label: '☋', eqj: s3.descendingNodeEqj, kind: 'satellite' },
+            { id: `sat-p-${s3.id}`, label: 'P', eqj: s3.perigeeEqj, kind: 'satellite' },
+            { id: `sat-a-${s3.id}`, label: 'A', eqj: s3.apogeeEqj, kind: 'satellite' },
+          );
+        }
+      } else if (satParams) {
         const orb = sampleSatelliteOrbit3dEqj(satParams, 24);
         snapPoints.push(
           { id: 'sat-body', label: 'Sat', eqj: orb.bodyEqj, kind: 'satellite' },
@@ -301,6 +363,40 @@ export function SceneView() {
         snapCircles.push({ id: 'meridian', label: 'PZ Meridian', normalEqj: [-zenithEqj[1], zenithEqj[0], 0] });
       }
       scene.setSnapTargets(snapPoints, snapCircles);
+
+      // Build clickable inspect candidates (bodies + fundamental poles/equinoxes/cardinals).
+      const eps = (23.439291 * Math.PI) / 180;
+      const inspectCandidates: InspectCandidate[] = [];
+      if (disp.showSun) inspectCandidates.push({ id: 'sun', kind: 'body', eqj: obs.bodies.sun[origin].direction, radiusPx: 14 });
+      if (disp.showMoon) inspectCandidates.push({ id: 'moon', kind: 'body', eqj: obs.bodies.moon[origin].direction, radiusPx: 14 });
+      inspectCandidates.push(
+        { id: 'ncp', kind: 'reference', eqj: ov.showPrecessionCone ? precessedNorthPoleEqj(ov.precessionEpochYear).eqjVec : [0, 0, 1], radiusPx: 12 },
+        { id: 'scp', kind: 'reference', eqj: [0, 0, -1], radiusPx: 12 },
+        { id: 'nep', kind: 'reference', eqj: [0, -Math.sin(eps), Math.cos(eps)], radiusPx: 12 },
+        { id: 'sep', kind: 'reference', eqj: [0, Math.sin(eps), -Math.cos(eps)], radiusPx: 12 },
+        { id: 'vernal-equinox', kind: 'reference', eqj: [1, 0, 0], radiusPx: 12 },
+        { id: 'autumnal-equinox', kind: 'reference', eqj: [-1, 0, 0], radiusPx: 12 },
+      );
+      if (disp.showHorizon || disp.showMeridian || ov.showPzxTriangle) {
+        const refSet = buildReferenceSet(obs.frames, obs.site.latitudeDeg);
+        for (const m of refSet.markers) {
+          if (['zenith', 'nadir', 'north', 'east', 'south', 'west', 'ncp-date', 'scp-date'].includes(m.id)) {
+            inspectCandidates.push({ id: m.id, kind: 'reference', eqj: [m.eqj[0], m.eqj[1], m.eqj[2]], radiusPx: 12 });
+          }
+        }
+      }
+      for (const s3 of satellites3d) {
+        inspectCandidates.push({ id: `kepler:${s3.id}:body`, kind: 'reference', eqj: s3.bodyEqj, radiusPx: 14 });
+        if (s3.showMarkers) {
+          inspectCandidates.push(
+            { id: `kepler:${s3.id}:asc`, kind: 'reference', eqj: s3.ascendingNodeEqj, radiusPx: 11 },
+            { id: `kepler:${s3.id}:desc`, kind: 'reference', eqj: s3.descendingNodeEqj, radiusPx: 11 },
+            { id: `kepler:${s3.id}:perigee`, kind: 'reference', eqj: s3.perigeeEqj, radiusPx: 11 },
+            { id: `kepler:${s3.id}:apogee`, kind: 'reference', eqj: s3.apogeeEqj, radiusPx: 11 },
+          );
+        }
+      }
+      scene.setInspectTargets(inspectCandidates);
 
       const anyActive =
         ov.showPzxTriangle ||
@@ -330,6 +426,7 @@ export function SceneView() {
           showTripleSunPaths: ov.showTripleSunPaths,
           showTwilightCircles: ov.showTwilightCircles,
           showPolarTriangle: ov.showPolarTriangle,
+          polarSourceVertices: ov.polarSourceVertices,
           showSphericalArea: ov.showSphericalArea,
           hasConstructionTriangle,
           showRateVectors: ov.showRateVectors,
@@ -341,6 +438,7 @@ export function SceneView() {
           precessionEpochYear: ov.precessionEpochYear,
           zenithEqj,
           satellite3d: satParams,
+          satellites3d,
           showGreatCirclePath: ov.showGreatCirclePath,
           gcFrom: ov.gcFrom,
           gcTo: ov.gcTo,
@@ -354,6 +452,7 @@ export function SceneView() {
       pushOlympiad(next.pzxRevealSeq !== prev.pzxRevealSeq);
     });
     const unsubscribeAnalyticalSat = useAnalyticalSatelliteStore.subscribe(() => {
+      useConstructionStore.getState().reevaluate();
       pushOlympiad(false);
     });
     const unsubscribeOlympiadConstruction = useConstructionStore.subscribe((next, prev) => {
@@ -486,6 +585,89 @@ export function SceneView() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [language]);
 
+  useEffect(() => {
+    const onDismiss = () => setInspected(null);
+    window.addEventListener('sal:dismiss-object-info', onDismiss);
+    return () => window.removeEventListener('sal:dismiss-object-info', onDismiss);
+  }, []);
+
+  // Build live reference directions + Object Info Card view model & sync 3D selection ring.
+  const epsRad = (23.439291 * Math.PI) / 180;
+  const refDirections: Record<string, readonly [number, number, number]> = {
+    ncp: showPrecessionCone ? precessedNorthPoleEqj(precessionEpochYear).eqjVec : [0, 0, 1],
+    scp: [0, 0, -1],
+    nep: [0, -Math.sin(epsRad), Math.cos(epsRad)],
+    sep: [0, Math.sin(epsRad), -Math.cos(epsRad)],
+    'vernal-equinox': [1, 0, 0],
+    'autumnal-equinox': [-1, 0, 0],
+  };
+  for (const m of buildReferenceSet(observerFrames, observerSite.latitudeDeg).markers) {
+    refDirections[m.id] = [m.eqj[0], m.eqj[1], m.eqj[2]];
+  }
+  const activeConstruction = currentConstruction(constructionState);
+  const keplerSatellites = useAnalyticalSatelliteStore((s) => s.satellites);
+  const objectInfo =
+    stageView === 'sphere' && inspected && showObjectInfoCards
+      ? buildObjectInfo({
+          target: inspected,
+          language,
+          t,
+          precision,
+          origin: ephemerisOrigin,
+          refraction: ephemerisRefraction,
+          utcMs: observerUtcMs,
+          frames: observerFrames,
+          bodies: observerBodies,
+          latitudeDeg: observerSite.latitudeDeg,
+          construction: activeConstruction,
+          evaluation: constructionState.evaluation,
+          referenceDirections: refDirections,
+          satellites: keplerSatellites,
+          observerSite,
+          gmstDeg: observerFrames.sidereal.gastHours * 15,
+        })
+      : null;
+
+  useEffect(() => {
+    const scene = sceneRef.current;
+    if (!scene) return;
+    if (!inspected || stageView !== 'sphere') {
+      scene.setInspectHighlight(null);
+      return;
+    }
+    if (inspected.kind === 'body') {
+      const dir = observerBodies[inspected.id][ephemerisOrigin].direction;
+      scene.setInspectHighlight({ eqj: [dir[0], dir[1], dir[2]], radius: 0.062 });
+    } else if (inspected.kind === 'kepler-sat') {
+      const sat = keplerSatellites.find((s) => s.id === inspected.satId);
+      if (sat) {
+        const st = propagateKepler(sat, observerUtcMs);
+        const eqj =
+          inspected.marker === 'asc'
+            ? st.keyPoints.ascendingNode.unitEqj
+            : inspected.marker === 'desc'
+              ? st.keyPoints.descendingNode.unitEqj
+              : inspected.marker === 'perigee'
+                ? st.keyPoints.perigee.unitEqj
+                : inspected.marker === 'apogee'
+                  ? st.keyPoints.apogee.unitEqj
+                  : st.unitEqj;
+        scene.setInspectHighlight({ eqj: [eqj[0], eqj[1], eqj[2]], radius: 0.055 });
+      } else {
+        scene.setInspectHighlight(null);
+      }
+    } else if (inspected.kind === 'reference') {
+      const dir = refDirections[inspected.id];
+      scene.setInspectHighlight(dir ? { eqj: dir, radius: 0.048 } : null);
+    } else if (inspected.kind === 'construction') {
+      const ev = constructionState.evaluation[inspected.id];
+      scene.setInspectHighlight(ev && ev.status === 'ok' && ev.kind === 'point' ? { eqj: ev.direction, radius: 0.048 } : null);
+    } else {
+      scene.setInspectHighlight(null);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [inspected, stageView, observerBodies, observerFrames, observerSite.latitudeDeg, observerUtcMs, ephemerisOrigin, showPrecessionCone, precessionEpochYear, constructionState.evaluation, keplerSatellites]);
+
   const instruction = toolInstruction(toolState);
   const badgeKind = mode === 'orbit' ? 'orbit' : mode === 'drag-point' ? 'edit' : toolState.tool === 'select' ? 'select' : 'create';
   const badgeText =
@@ -502,7 +684,13 @@ export function SceneView() {
       className={`stage${stageView === 'sphere' ? '' : ` stage--${stageView}`}`}
       aria-label={t('app.title')}
       data-view={stageView}
-      {...(stageView === 'observer' ? { 'data-primary': primary } : {})}
+      {...(stageView === 'observer'
+        ? {
+            'data-primary': primary,
+            'data-globe': observerGlobeVisible ? 'on' : 'off',
+            'data-obs-panel': observerInfoVisible ? 'on' : 'off',
+          }
+        : {})}
     >
       {stageView === 'map' && <MapView />}
       {stageView === 'gnomon' && <GnomonView key={presetRevision} />}
@@ -511,6 +699,17 @@ export function SceneView() {
       {stageView === 'satellites' && <SatellitesView />}
       {stageView === 'observer' && <FirstPersonView inset={primary === 'sphere'} />}
       {stageView === 'observer' && <ObserverPanel />}
+      {stageView === 'observer' && workspaceLayout === 'focus' && !observerInfoVisible && (
+        <button
+          type="button"
+          className="obs-floating-controls-btn"
+          data-testid="obs-floating-controls-toggle"
+          onClick={() => useLabStore.getState().toggleObserverInfo()}
+        >
+          <SlidersHorizontal size={13} aria-hidden="true" />
+          <span>{language === 'fa' ? 'پنل رصدگر' : 'Observer Controls'}</span>
+        </button>
+      )}
       {/* The same sphere scene in every view: in the map and observer views it becomes a synchronized inset (never hidden). */}
       <div className="scene-frame">
         <div ref={containerRef} className="stage__viewport" data-testid="sphere-viewport" />
@@ -556,12 +755,12 @@ export function SceneView() {
             className="viewport-dock__btn"
             aria-pressed={workspaceLayout === 'focus'}
             data-testid="dock-focus-toggle"
-            title={language === 'fa' ? 'نمای تمرکز (تمام‌صفحه کره)' : 'Focus Canvas Mode'}
-            aria-label={language === 'fa' ? 'نمای تمرکز (تمام‌صفحه کره)' : 'Focus Canvas Mode'}
+            title={language === 'fa' ? 'نمای تمام‌صفحه (F)' : 'Full Screen Mode (F)'}
+            aria-label={language === 'fa' ? 'نمای تمام‌صفحه' : 'Full Screen Mode'}
             onClick={() => useLabStore.getState().setWorkspaceLayout(workspaceLayout === 'focus' ? 'standard' : 'focus')}
           >
             {workspaceLayout === 'focus' ? <Minimize2 size={14} strokeWidth={1.5} aria-hidden="true" /> : <Maximize2 size={14} strokeWidth={1.5} aria-hidden="true" />}
-            <span>{language === 'fa' ? 'تمرکز' : 'Focus'}</span>
+            <span>{language === 'fa' ? 'تمام‌صفحه' : 'Full Screen'}</span>
           </button>
           <button
             type="button"
@@ -599,8 +798,28 @@ export function SceneView() {
             </span>
           )}
         </div>
+        {objectInfo && (
+          <ObjectInfoCard
+            model={objectInfo}
+            language={language}
+            onClose={() => {
+              setInspected(null);
+              sceneRef.current?.setInspectHighlight(null);
+            }}
+          />
+        )}
+        {stageView === 'sphere' && modifierHint && (
+          <div className="modifier-hint-pill" role="status" data-testid="modifier-hint-pill" dir={language === 'fa' ? 'rtl' : 'ltr'}>
+            {modifierHint === 'trackball'
+              ? (language === 'fa' ? 'راست/وسط + درگ · چرخش فراقطبی آزاد' : 'Right/Middle-Drag · Over-the-Pole Trackball')
+              : modifierHint === 'ctrl'
+                ? (language === 'fa' ? 'Ctrl · چرخش دقیق (۰.۲×)' : 'Ctrl · Fine Precision (0.2×)')
+                : (language === 'fa' ? 'Shift · قفل زاویه‌ای ۱۵°' : 'Shift · 15° Angle Snap')}
+          </div>
+        )}
       </div>
-      {(stageView === 'map' || stageView === 'gnomon' || stageView === 'experiments' || stageView === 'eclipses' || (stageView === 'observer' && primary === 'observer')) && (
+      {workspaceLayout === 'focus' && !failure && <FocusStudioHud />}
+      {(stageView === 'map' || stageView === 'gnomon' || stageView === 'experiments' || stageView === 'eclipses' || (stageView === 'observer' && primary === 'observer' && observerGlobeVisible)) && (
         <p className="stage__inset-caption" data-testid="inset-caption">
           {t('map.insetCaption')}
         </p>
@@ -622,7 +841,7 @@ export function SceneView() {
               <button type="button" className="button button--small" aria-pressed={stageView === 'sphere'} onClick={() => setStageView('sphere')} data-testid="view-sphere" aria-label={t('map.viewSphere')} title={t('map.viewSphere')}>
                 <SphereIcon size={14} /><span className="btn-label">{t('map.viewSphere')}</span>
               </button>
-              <button type="button" className="button button--small" aria-pressed={stageView === 'map'} onClick={() => setStageView('map')} data-testid="view-map" aria-label={t('map.viewMap')} title={t('map.viewMap')}>
+              <button type="button" className="button button--small" aria-pressed={stageView === 'map'} onClick={() => setStageView('map')} data-testid="view-map" aria-label={t('map.viewMap')} title={language === 'fa' ? 'تسطیح و نقشه‌نگاری' : 'Map & Sphere Projections'}>
                 <EarthMapIcon size={14} /><span className="btn-label">{t('map.viewMap')}</span>
               </button>
               <button type="button" className="button button--small" aria-pressed={stageView === 'observer'} onClick={() => setStageView('observer')} data-testid="view-observer" aria-label={t('map.viewObserver')} title={t('map.viewObserver')}>
@@ -633,9 +852,6 @@ export function SceneView() {
               </button>
               <button type="button" className="button button--small" aria-pressed={stageView === 'experiments'} onClick={() => setStageView('experiments')} data-testid="view-experiments" aria-label={t('experiments.title')} title={t('experiments.title')}>
                 <AnalemmaIcon size={14} /><span className="btn-label">{t('experiments.title')}</span>
-              </button>
-              <button type="button" className="button button--small" aria-pressed={stageView === 'eclipses'} onClick={() => setStageView('eclipses')} data-testid="view-eclipses" aria-label={t('eclipses.title')} title={t('eclipses.title')}>
-                <EclipseIcon size={14} /><span className="btn-label">{t('eclipses.title')}</span>
               </button>
               <button type="button" className="button button--small" aria-pressed={stageView === 'satellites'} onClick={() => setStageView('satellites')} data-testid="view-satellites" aria-label={language === 'fa' ? 'ماهواره‌ها' : 'Satellites'} title={language === 'fa' ? 'ماهواره‌ها' : 'Satellites'}>
                 <SatelliteIcon size={14} /><span className="btn-label">{language === 'fa' ? 'ماهواره‌ها' : 'Satellites'}</span>

@@ -89,7 +89,7 @@ test.describe('P07 observer view and field of view', () => {
     await page.getByTestId('sky-fov').fill('4');
     await point(page, 15, 45);
     await nextFrames(page);
-    await page.evaluate(() => document.querySelectorAll<HTMLElement>('.observer-overlay, .fp-reticle, .observer-view__readout, .observer-view__hint, .stage__toolbar').forEach((e) => (e.style.display = 'none')));
+    await page.evaluate(() => document.querySelectorAll<HTMLElement>('.observer-overlay, .fp-reticle, .observer-view__readout, .observer-view__hint, .stage__toolbar, .stage__viewport, .stage__inset-caption').forEach((e) => (e.style.display = 'none')));
     const pixels = await analyzePng(browser, await page.locator('canvas.observer-canvas').screenshot(), 244, [247, 247, 245]);
     expect(pixels.cornersWhite).toBe(true);
     expect(pixels.nonWhiteCount).toBe(0);
@@ -212,6 +212,7 @@ test.describe('P07 observer view and field of view', () => {
     await open(page);
     await setUtc(page, '2026-10-03 09:00:00'); // midday in Tehran, Sun up
     await openObserver(page);
+    await page.getByTestId('sky-frustum-on-sphere').check();
     await page.getByTestId('sky-look-sun').click();
     const before = await observer(page);
     const c = await fpCentre(page);
@@ -296,6 +297,7 @@ test.describe('P07 observer view and field of view', () => {
     await open(page);
     await setUtc(page, '2026-10-03 09:00:00');
     await openObserver(page);
+    await page.getByTestId('sky-frustum-on-sphere').check();
     await page.getByTestId('sky-look-sun').click();
     let info = (await page.evaluate(() => window.__SAL_DEBUG__!.getInfo()!)).fov;
     expect(info.frustumPoints).toBeGreaterThan(100);
@@ -355,6 +357,7 @@ test.describe('P07 observer view and field of view', () => {
 
   test('constructions: the same evaluated points and arcs appear in the first-person view and the inclusion table', async ({ page }) => {
     await open(page);
+    await page.getByTestId('view-experiments').click();
     await page.locator('[data-example="octant"]').click();
     await openObserver(page);
     await expect.poll(async () => (await fp(page)).constructionLines).toBeGreaterThan(0);

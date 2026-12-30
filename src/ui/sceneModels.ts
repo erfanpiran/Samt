@@ -1,3 +1,5 @@
+import { moonIllumination } from '../adapters/astronomyEngine';
+import { moonWaxingSign } from '../core/coordinates/moonOrbit';
 import type { BodyRenderItem, BodyRenderModel, BodyTraceItem } from '../render/BodyLayer';
 import { buildConstructionRenderModel, type ConstructionRenderModel } from '../render/constructionRenderModel';
 import { summarizeBody } from '../state/bodySummary';
@@ -33,6 +35,14 @@ export function bodyRenderModel(t: Translate): BodyRenderModel {
       angularRadius: state.angularRadiusRad,
       label: `${t(body === 'sun' ? 'body.sun' : 'body.moon')} · ${originText}`,
       below: !summary.aboveHorizon,
+      ...(body === 'moon'
+        ? {
+            moonPhase: {
+              fraction: moonIllumination(observer.utcMs).fraction,
+              waxing: moonWaxingSign(observer.bodies.sun.geocentric.direction, observer.bodies.moon.geocentric.direction),
+            },
+          }
+        : {}),
     });
   }
   const traceItems: BodyTraceItem[] = [];

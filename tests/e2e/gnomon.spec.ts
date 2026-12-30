@@ -9,6 +9,7 @@ async function open(page: Page, language: 'en' | 'fa' = 'en'): Promise<void> {
   await expect(page.locator('canvas.sphere-canvas')).toBeVisible();
   await page.getByTestId('view-gnomon').click();
   await expect(page.getByTestId('gnomon-svg')).toBeVisible();
+  await page.getByTestId('gnomon-advanced-details').locator('> summary').click();
 }
 
 async function tip(page: Page): Promise<{ east: number; north: number; x: number; y: number }> {
@@ -64,6 +65,7 @@ test('live shadow reuses shared topocentric Sun, UTC and observer independently 
   await pickOption(page, 'observer-preset', 'tehran');
   await page.getByTestId('time-utc').fill('2026-10-04 09:00:00'); await page.getByTestId('time-utc-apply').click();
   const p = await tip(page);
+  await pickOption(page, 'coordinate-precision', 'auto');
   const altitude = Number((await page.getByTestId('gnomon-alt').innerText()).replace('°', ''));
   expect(Math.hypot(p.east, p.north) / (1 / Math.tan(altitude * Math.PI / 180))).toBeCloseTo(1, 6);
   // The sphere origin does not change physical sunlight on the local ground.
@@ -111,7 +113,7 @@ test('white ground and sphere inset stay accessible at narrow and wide sizes in 
       await expect(page.locator('canvas.sphere-canvas')).toBeVisible();
       await expect(page.getByTestId('gnomon-svg')).toBeVisible();
       const layout = await page.evaluate(() => {
-        const panel = document.querySelector('.gnomon-panel')!, svg = document.querySelector('.gnomon-ground svg')!, inset = document.querySelector('.stage__viewport')!;
+        const panel = document.querySelector('.gnomon-panel')!, svg = document.querySelector('[data-testid="gnomon-svg"]')!, inset = document.querySelector('.stage__viewport')!;
         return { overflow: panel.scrollWidth - panel.clientWidth, svg: svg.getBoundingClientRect().toJSON() as DOMRect, inset: inset.getBoundingClientRect().toJSON() as DOMRect, bg: getComputedStyle(document.querySelector('.gnomon-ground')!).backgroundColor };
       });
       expect(layout.overflow).toBeLessThanOrEqual(1);

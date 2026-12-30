@@ -15,10 +15,12 @@ test.describe('Stage P28 final polish, rail, magnetic snap, Teaching width & Per
     await openLab(page, 'en');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('SAMT — Spherical Astronomy Modeling Toolkit');
 
-    await page.getByTestId('header-about-btn').click();
+    await expect(page.getByTestId('header-about-btn')).toHaveCount(0);
+    await page.getByTestId('about-open').click();
     await expect(page.getByTestId('about-dialog')).toBeVisible();
     await expect(page.getByTestId('about-dialog')).toContainText('Spherical Astronomy Modeling Toolkit');
     await expect(page.getByTestId('about-contact-github')).toBeVisible();
+    await expect(page.getByTestId('about-copy-github')).toHaveCount(0);
     await page.getByTestId('about-close').click();
     await expect(page.getByTestId('about-dialog')).toHaveCount(0);
     expect(errors).toEqual([]);
@@ -85,9 +87,9 @@ test.describe('Stage P28 final polish, rail, magnetic snap, Teaching width & Per
 
   test('super-minimal mode enlarges icons and hit targets', async ({ page }) => {
     await openLab(page, 'en');
-    await page.getByTestId('workspace-open').click();
+    await page.getByTestId('control-center-open').click();
     await page.getByTestId('verbosity-mode').getByRole('button', { name: 'Icons' }).click();
-    await page.getByTestId('workspace-close').click();
+    await page.getByTestId('control-center-close').click();
     await expect(page.locator('html')).toHaveAttribute('data-verbosity', 'super-minimal');
 
     const toolBox = await page.locator('[data-tool="point"]').boundingBox();
@@ -101,6 +103,7 @@ test.describe('Stage P28 final polish, rail, magnetic snap, Teaching width & Per
     page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
     await openLab(page, 'fa');
     await page.getByTestId('view-experiments').click();
+    await page.getByTestId('exp-card-analemma-events').click();
     await pickOption(page, 'event-kind', 'march-equinox');
     await expect(page.getByTestId('event-kind')).toContainText('اعتدال بهاری');
     await pickOption(page, 'event-kind', 'june-solstice');
@@ -111,10 +114,11 @@ test.describe('Stage P28 final polish, rail, magnetic snap, Teaching width & Per
     await expect(page.getByTestId('event-kind')).toContainText('انقلاب زمستانی');
 
     await page.getByTestId('view-sphere').click();
-    await page.getByTestId('scene-export-open').click();
+    await page.getByTestId('control-center-open').click();
+    await page.getByTestId('cc-tab-export').click();
     await page.getByTestId('export-preview-button').click();
     await expect(page.getByTestId('export-preview')).toBeVisible();
-    await page.getByTestId('scene-export-close').click();
+    await page.getByTestId('control-center-close').click();
     expect(errors).toEqual([]);
   });
 });

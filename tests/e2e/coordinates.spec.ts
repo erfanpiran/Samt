@@ -106,8 +106,8 @@ test.describe('P04 coordinate systems', () => {
       return page.getByTestId('point-position').innerText();
     };
     const first = await readouts('p1');
-    expect(first).toContain('5.500000 h (82.50000°)');
-    expect(first).toContain('-5.39000°');
+    expect(first).toContain('5.50 h (82.50°)');
+    expect(first).toContain('-5.39°');
     for (const id of ['p2', 'p3', 'p4']) expect((await readouts(id)).replace(/\s+/g, ' ')).toBe(first.replace(/\s+/g, ' '));
   });
 
@@ -146,8 +146,8 @@ test.describe('P04 coordinate systems', () => {
     expect(p2After.angles.horizontal.latDeg).toBeCloseTo(30, 9);
     expect(separation(p2After.eqj, p2Before.eqj)).toBeGreaterThan(0.5);
     await page.locator('[data-object="p2"]').click();
-    await expect(page.getByTestId('coord-horizontal')).toContainText('180.00000°');
-    await expect(page.getByTestId('coord-horizontal')).toContainText('+30.00000°');
+    await expect(page.getByTestId('coord-horizontal')).toContainText('180.00°');
+    await expect(page.getByTestId('coord-horizontal')).toContainText('+30.00°');
 
     // Rebinding does not move the point now
     await page.getByTestId('rebind').click();

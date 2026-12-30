@@ -50,7 +50,7 @@ function ObjectsList() {
                 {displayName(construction, object)}
               </bdi>
               {invalid && <span className="badge badge--invalid">{t('objects.invalid')}</span>}
-              {object.kind === 'point' && object.link && <span className="badge badge--linked">{t('objects.linked')}</span>}
+              {object.kind === 'point' && (object.link || object.binding === 'satellite') && <span className="badge badge--linked">{t('objects.linked')}</span>}
               {object.kind === 'point' && object.snapshot && <span className="badge badge--snapshot">{t('objects.snapshot')}</span>}
               {object.kind !== 'point' && mixesOrigins(construction, object) && <span className="badge badge--below">{t('objects.mixed')}</span>}
             </button>
@@ -208,7 +208,15 @@ function PointCoordinates({ point, direction, t }: { point: PointObject; directi
           <span data-binding={point.binding}>
             {point.link
               ? t('binding.body', { body: bodyName(point.link.body), origin: originName(point.link.origin) })
-              : t(point.binding === 'pole-of-date' ? 'binding.poleOfDate' : point.binding === 'inertial' ? 'binding.inertial' : 'binding.horizon')}
+              : t(
+                  point.binding === 'satellite'
+                    ? 'binding.satellite'
+                    : point.binding === 'pole-of-date'
+                      ? 'binding.poleOfDate'
+                      : point.binding === 'inertial'
+                        ? 'binding.inertial'
+                        : 'binding.horizon',
+                )}
           </span>
         </Row>
         {snap && (

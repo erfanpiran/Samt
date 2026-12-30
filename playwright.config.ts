@@ -27,7 +27,7 @@ export default defineConfig({
   projects: [
     {
       name: 'renderer',
-      testMatch: /(?:^|[\\/])(renderer|construction|coordinates|ephemeris|earthmap|observer|gnomon|experiments|eclipses|input-layout|scene-export|satellites|product-workspace|hardening|qol|qol-perf|olympiad-overlays|learning|p22-qol|p23-animations|p24-retouch|p25-rework|p26-release|p27-polish|p28-final)\.spec\.ts$/,
+      testMatch: /(?:^|[\\/])(renderer|construction|coordinates|ephemeris|earthmap|observer|gnomon|experiments|eclipses|input-layout|scene-export|satellites|product-workspace|hardening|qol|qol-perf|olympiad-overlays|learning|p22-qol|p23-animations|p24-retouch|p25-rework|p26-release|p27-polish|p28-final|v11-stage1|v11-stage5a|v11-stage5b|v11-stage6a|v11-stage6b|v11-stage7a|v11-stage7b|v11-stage7c|projections|kepler-satellites|gnomon-3d|experiments-lab)\.spec\.ts$/,
       use: {
         baseURL: 'http://127.0.0.1:4173',
         viewport: { width: 1360, height: 860 },

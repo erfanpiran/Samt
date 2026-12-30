@@ -66,7 +66,7 @@ test('satellite PNG contains model annotations after HTML overlay removal, with 
   await page.goto('/index.html?debug=1&skipLaunch=1'); await addClassicalSatellite(page); await page.getByTestId('sat-center').click();
   await page.evaluate(()=>document.fonts.ready.then(()=>undefined));
   await page.evaluate(()=>document.querySelector('.satellite-overlay')?.remove());
-  await page.getByTestId('scene-export-open').click(); await pickOption(page, 'export-theme', 'transparent');
+  await page.getByTestId('control-center-open').click(); await page.getByTestId('cc-tab-export').click(); await pickOption(page, 'export-theme', 'transparent');
   await page.getByTestId('export-preview-button').click(); await expect(page.getByTestId('export-preview')).toBeVisible();
   const info=await page.getByTestId('export-preview').evaluate(async element=> {
     const image=element as HTMLImageElement; await image.decode();

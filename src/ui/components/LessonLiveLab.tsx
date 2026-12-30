@@ -131,7 +131,7 @@ export function LessonLiveLab({ topicId }: { topicId: string }) {
     );
   }
 
-  if (topicId === 'topic-08-satellites') {
+  if (topicId === 'topic-08-satellites' || topicId === 'topic-12-kepler-visibility') {
     const s = computeAnalyticalSatellite(sat);
     const topo = satelliteTopocentricFromEci(s.eciKm, site.latitudeDeg, site.longitudeDeg, frames.sidereal.gastHours * 15);
     return (
@@ -146,7 +146,46 @@ export function LessonLiveLab({ topicId }: { topicId: string }) {
           <input type="range" min={0} max={180} step={1} value={sat.iDeg} onChange={(e) => sat.setParam({ iDeg: Number(e.target.value) })} />
         </label>
         <span className="num" dir="ltr">
-          {`T=${s.periodMin.toFixed(1)} min · h=${topo.altitudeDeg.toFixed(1)}° · A=${topo.azimuthDeg.toFixed(1)}°`}
+          {`T=${s.periodMin.toFixed(1)} min · f=${(s.coverageFraction * 100).toFixed(1)}% · h=${topo.altitudeDeg.toFixed(1)}°`}
+        </span>
+      </div>
+    );
+  }
+
+  if (topicId === 'topic-09-spherical-area') {
+    const [A, B, C] = activeTri.angles;
+    const excessRad = Math.max(0, A + B + C - Math.PI);
+    const pct = (excessRad / (4 * Math.PI)) * 100;
+    return (
+      <div className="lesson-live-lab" data-testid="lesson-live-verification">
+        <strong>{fa ? 'محاسبهٔ زندهٔ مازاد کروی (ژیرارد)' : 'Live Girard Excess & Solid Angle'}</strong>
+        <span className="num" dir="ltr">
+          {`E = ${(excessRad * RAD).toFixed(2)}° · Ω = ${excessRad.toFixed(4)} sr · ${pct.toFixed(2)}% of sky`}
+        </span>
+      </div>
+    );
+  }
+
+  if (topicId === 'topic-10-projections') {
+    const lat = Math.max(-80, Math.min(80, site.latitudeDeg));
+    const sec2 = 1 / Math.cos(lat * DEG) ** 2;
+    return (
+      <div className="lesson-live-lab" data-testid="lesson-live-verification">
+        <strong>{fa ? 'اعوجاج زندهٔ مرکاتور در عرض ناظر' : 'Live Mercator Area Distortion at Site'}</strong>
+        <span className="num" dir="ltr">
+          {`φ = ${lat.toFixed(2)}° · sec²φ = ${sec2.toFixed(2)}× apparent area`}
+        </span>
+      </div>
+    );
+  }
+
+  if (topicId === 'topic-11-sundial-conics') {
+    const phi = site.latitudeDeg;
+    return (
+      <div className="lesson-live-lab" data-testid="lesson-live-verification">
+        <strong>{fa ? 'پارامتر زندهٔ ساعت آفتابی در عرض ناظر' : 'Live Sundial Parameters at Site'}</strong>
+        <span className="num" dir="ltr">
+          {`Polar tilt = ${Math.abs(phi).toFixed(2)}° · e(δ=±23.44°) = ${(Math.abs(Math.cos(phi * DEG)) / Math.sin(23.44 * DEG)).toFixed(3)}`}
         </span>
       </div>
     );

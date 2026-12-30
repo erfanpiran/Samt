@@ -18,12 +18,12 @@ import type { DailyShadowTrace } from '../../src/core/gnomon/dailyTrace';
 import type { LocalEclipse } from '../../src/core/eclipses/model';
 
 describe('Stage P25 — sal.problem.v1 (v2 bank) & sal.lesson.v1 validators', () => {
-  it('validates the bundled Olympiad problem catalog v2 (24 problems, 39 questions)', () => {
+  it('validates the bundled Olympiad problem catalog v2 (31 problems, 49 questions)', () => {
     const result = validateProblemCatalog(rawProblems);
     expect(result.ok).toBe(true);
     if (!result.ok) return;
-    expect(result.value.problems).toHaveLength(24);
-    expect(result.value.problems.reduce((s, p) => s + p.questions.length, 0)).toBe(39);
+    expect(result.value.problems).toHaveLength(31);
+    expect(result.value.problems.reduce((s, p) => s + p.questions.length, 0)).toBe(49);
     expect(result.value.schemaVersion).toBe('sal.problem.v1');
     expect(result.value.author).toBe('Erfan Piran');
   });
@@ -75,6 +75,67 @@ describe('Stage P25 — problem bank v2 structural audit', () => {
         }
       }
     }
+  });
+
+  it('verifies Stage 7B new problems (oly-25..oly-28) match exact closed-form astronomy & projection math', () => {
+    const DEG = Math.PI / 180;
+    const byId = new Map(parsed.value.problems.map((p) => [p.id, p]));
+    const numAns = (pid: string, qid: string) => {
+      const q = byId.get(pid)?.questions.find((item) => item.id === qid);
+      if (!q || q.type !== 'numeric') throw new Error(`missing numeric ${pid}:${qid}`);
+      return q;
+    };
+
+    const om30 = 2 * Math.PI * (1 - Math.cos(30 * DEG));
+    expect(gradeNumericAnswer(om30.toFixed(4), numAns('oly-25-spherical-cap-solid-angle', 'q25a').answer, numAns('oly-25-spherical-cap-solid-angle', 'q25a').tolerance).status).toBe('correct');
+    expect(gradeNumericAnswer(((om30 / (4 * Math.PI)) * 100).toFixed(2), numAns('oly-25-spherical-cap-solid-angle', 'q25b').answer, numAns('oly-25-spherical-cap-solid-angle', 'q25b').tolerance).status).toBe('correct');
+
+    const excess = (90 + 75 + 60 - 180) * DEG;
+    expect(gradeNumericAnswer(excess.toFixed(4), numAns('oly-26-girard-excess-earth-area', 'q26a').answer, numAns('oly-26-girard-excess-earth-area', 'q26a').tolerance).status).toBe('correct');
+    expect(gradeNumericAnswer((6371 * 6371 * excess).toFixed(0), numAns('oly-26-girard-excess-earth-area', 'q26b').answer, numAns('oly-26-girard-excess-earth-area', 'q26b').tolerance).status).toBe('correct');
+
+    expect(gradeNumericAnswer((1 / Math.cos(60 * DEG) ** 2).toFixed(2), numAns('oly-27-mercator-area-distortion', 'q27a').answer, numAns('oly-27-mercator-area-distortion', 'q27a').tolerance).status).toBe('correct');
+    expect(gradeNumericAnswer((1 / Math.cos(45 * DEG) ** 2).toFixed(2), numAns('oly-27-mercator-area-distortion', 'q27b').answer, numAns('oly-27-mercator-area-distortion', 'q27b').tolerance).status).toBe('correct');
+
+    const stereoR = 10 * Math.tan(((90 - 30) / 2) * DEG);
+    expect(gradeNumericAnswer(stereoR.toFixed(2), numAns('oly-28-polar-stereographic-radius', 'q28a').answer, numAns('oly-28-polar-stereographic-radius', 'q28a').tolerance).status).toBe('correct');
+  });
+
+  it('verifies Stage 8 new problems (oly-29..oly-31) match exact closed-form vector & rotating-zenith math', () => {
+    const DEG = Math.PI / 180;
+    const RAD = 180 / Math.PI;
+    const byId = new Map(parsed.value.problems.map((p) => [p.id, p]));
+    const numAns = (pid: string, qid: string) => {
+      const q = byId.get(pid)?.questions.find((item) => item.id === qid);
+      if (!q || q.type !== 'numeric') throw new Error(`missing numeric ${pid}:${qid}`);
+      return q;
+    };
+
+    // oly-29: cos(35°) = sin²φ + cos²φ cos(45°) (accepts both solar 38.21° and sidereal 38.39°)
+    const phi29Solar = Math.asin(Math.sqrt((Math.cos(35 * DEG) - Math.cos(45 * DEG)) / (1 - Math.cos(45 * DEG)))) * RAD;
+    const phi29Sid = Math.asin(Math.sqrt((Math.cos(35 * DEG) - Math.cos((45 * 86400 / 86164.0905) * DEG)) / (1 - Math.cos((45 * 86400 / 86164.0905) * DEG)))) * RAD;
+    const q29 = numAns('oly-29-four-stars-same-azimuth', 'q29a');
+    expect(gradeNumericAnswer(phi29Solar.toFixed(2), q29.answer, q29.tolerance).status).toBe('correct');
+    expect(gradeNumericAnswer(phi29Sid.toFixed(2), q29.answer, q29.tolerance).status).toBe('correct');
+
+    // oly-30: Procyon & Sirius perpendicular bisector tangency (negative South latitude where h > 0°)
+    const toVec = (raHours: number, decDeg: number): [number, number, number] => {
+      const ra = raHours * 15 * DEG;
+      const d = decDeg * DEG;
+      return [Math.cos(d) * Math.cos(ra), Math.cos(d) * Math.sin(ra), Math.sin(d)];
+    };
+    const a = toVec(7 + 39 / 60, 5.22);
+    const b = toVec(6 + 49 / 60, -16.72);
+    const m: [number, number, number] = [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+    const mLen = Math.hypot(m[0], m[1], m[2]);
+    const phi30 = -(90 - Math.asin(Math.abs(m[2]) / mLen) * RAD);
+    const q30 = numAns('oly-30-equal-altitude-tangency', 'q30a');
+    expect(gradeNumericAnswer(phi30.toFixed(2), q30.answer, q30.tolerance).status).toBe('correct');
+
+    // oly-31: cos η = sin(35.69°) / cos(23.44°)
+    const eta = Math.acos(Math.sin(35.69 * DEG) / Math.cos(23.44 * DEG)) * RAD;
+    const q31 = numAns('oly-31-vector-horizon-setting-angle', 'q31a');
+    expect(gradeNumericAnswer(eta.toFixed(2), q31.answer, q31.tolerance).status).toBe('correct');
   });
 });
 

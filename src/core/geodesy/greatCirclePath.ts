@@ -168,15 +168,21 @@ export function computeGreatCirclePath(from: GeoLatLon, to: GeoLatLon, radiusKm 
   };
 }
 
-/** Splits a great-circle polyline cleanly at the ±180° antimeridian for safe plate carrée SVG rendering. */
-export function sampleGreatCirclePath(from: GeoLatLon, to: GeoLatLon, segments = 96): GeoLatLon[][] {
-  const count = Math.max(8, Math.floor(segments));
+/** Pure dense 3D unit-vector SLERP sampling along a great circle (returns lat/lon points). */
+export function sampleGreatCirclePoints(from: GeoLatLon, to: GeoLatLon, segments = 200): GeoLatLon[] {
+  const count = Math.max(16, Math.floor(segments));
   const u1 = latLonToVec(from);
   const u2 = latLonToVec(to);
   const samples: GeoLatLon[] = [];
   for (let i = 0; i <= count; i += 1) {
     samples.push(vecToLatLon(slerpVec(u1, u2, i / count)));
   }
+  return samples;
+}
+
+/** Splits a great-circle polyline cleanly at the ±180° antimeridian for safe plate carrée rendering. */
+export function sampleGreatCirclePath(from: GeoLatLon, to: GeoLatLon, segments = 200): GeoLatLon[][] {
+  const samples = sampleGreatCirclePoints(from, to, segments);
 
   const parts: GeoLatLon[][] = [];
   let current: GeoLatLon[] = [samples[0]!];

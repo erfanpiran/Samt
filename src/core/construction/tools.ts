@@ -14,8 +14,8 @@ import { NO_OBSERVER, displayName, getPoint, pointDirection, type Construction, 
  * In shape tools, clicking empty sphere creates a point there and uses it.
  */
 
-export type ToolId = 'select' | 'point' | 'arc' | 'triangle' | 'great-circle' | 'small-circle';
-export const TOOL_IDS: readonly ToolId[] = ['select', 'point', 'arc', 'triangle', 'great-circle', 'small-circle'];
+export type ToolId = 'select' | 'point' | 'arc' | 'triangle' | 'great-circle' | 'small-circle' | 'satellite';
+export const TOOL_IDS: readonly ToolId[] = ['select', 'point', 'arc', 'triangle', 'great-circle', 'small-circle', 'satellite'];
 
 export interface ToolState {
   readonly tool: ToolId;
@@ -47,7 +47,7 @@ export interface ToolOutcome {
   readonly message?: ToolMessage;
 }
 
-const NEEDED: Readonly<Record<ToolId, number>> = { select: 0, point: 0, arc: 2, triangle: 3, 'great-circle': 2, 'small-circle': 1 };
+const NEEDED: Readonly<Record<ToolId, number>> = { select: 0, point: 0, arc: 2, triangle: 3, 'great-circle': 2, 'small-circle': 1, satellite: 0 };
 
 export function errorMessage(code: string): ToolMessage {
   return { kind: 'error', key: `err.${code}` };
@@ -68,6 +68,8 @@ export function toolInstruction(state: ToolState): { key: string; params?: Recor
       return state.awaitingGuide ? { key: 'tool.gc.guide' } : { key: state.picks.length === 0 ? 'tool.gc.first' : 'tool.gc.second' };
     case 'small-circle':
       return { key: state.picks.length === 0 ? 'tool.sc.pole' : 'tool.sc.radius' };
+    case 'satellite':
+      return { key: 'tool.satellite.hint' };
   }
 }
 
@@ -117,7 +119,8 @@ export function applyToolEvent(construction: Construction, state: ToolState, eve
   }
 
   switch (state.tool) {
-    case 'select': {
+    case 'select':
+    case 'satellite': {
       if (event.type === 'click-point' || event.type === 'click-object') return { toolState: state, selection: [event.id] };
       return { toolState: state, selection: [] };
     }

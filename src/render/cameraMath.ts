@@ -10,7 +10,9 @@ export const SPHERE_RADIUS = 1;
 export const FIT_HALF_EXTENT = 1.18;
 export const MIN_ZOOM = 0.6;
 export const MAX_ZOOM = 6;
-export const MAX_PITCH_DEG = 88;
+export const MAX_PITCH_DEG = 89.5;
+export const ANGLE_SNAP_STEP_DEG = 15;
+export const FINE_ORBIT_SCALE = 0.2;
 export const DEFAULT_YAW_DEG = 28;
 export const DEFAULT_PITCH_DEG = 20;
 export const MAX_PIXEL_RATIO = 2;
@@ -68,9 +70,101 @@ export function sphereRadiusPixels(width: number, height: number, zoom: number):
   return SPHERE_RADIUS * pixelsPerUnit(width, height, zoom);
 }
 
+/** Snaps an angle in degrees to the nearest multiple of `stepDeg`. */
+export function snapAngleDeg(deg: number, stepDeg = ANGLE_SNAP_STEP_DEG): number {
+  if (!Number.isFinite(deg) || !(stepDeg > 0)) return deg;
+  const snapped = Math.round(deg / stepDeg) * stepDeg;
+  return Object.is(snapped, -0) ? 0 : snapped;
+}
+
+export interface Quaternion {
+  readonly x: number;
+  readonly y: number;
+  readonly z: number;
+  readonly w: number;
+}
+
+function normalizeQuat(q: Quaternion): Quaternion {
+  const len = Math.hypot(q.x, q.y, q.z, q.w) || 1;
+  return { x: q.x / len, y: q.y / len, z: q.z / len, w: q.w / len };
+}
+
+function mulQuat(a: Quaternion, b: Quaternion): Quaternion {
+  return {
+    w: a.w * b.w - a.x * b.x - a.y * b.y - a.z * b.z,
+    x: a.w * b.x + a.x * b.w + a.y * b.z - a.z * b.y,
+    y: a.w * b.y - a.x * b.z + a.y * b.w + a.z * b.x,
+    z: a.w * b.z + a.x * b.y - a.y * b.x + a.z * b.w,
+  };
+}
+
+function axisAngleQuat(ax: number, ay: number, az: number, rad: number): Quaternion {
+  const half = rad * 0.5;
+  const s = Math.sin(half);
+  return { x: ax * s, y: ay * s, z: az * s, w: Math.cos(half) };
+}
+
+export function rotateVecByQuat(v: readonly [number, number, number], q: Quaternion): [number, number, number] {
+  const [vx, vy, vz] = v;
+  const tx = 2 * (q.y * vz - q.z * vy);
+  const ty = 2 * (q.z * vx - q.x * vz);
+  const tz = 2 * (q.x * vy - q.y * vx);
+  return [
+    vx + q.w * tx + (q.y * tz - q.z * ty),
+    vy + q.w * ty + (q.z * tx - q.x * tz),
+    vz + q.w * tz + (q.x * ty - q.y * tx),
+  ];
+}
+
 /**
- * Drag -> new angles. 1 px of pointer travel moves the surface point under the cursor by about
- * 1 px (grab-like), so rotation slows down automatically when zoomed in.
+ * Converts Euler orbit angles (yaw around +Y, pitch upward toward +Y) into a unit camera orientation quaternion
+ * where local +Z points from the origin toward the camera and local +Y is camera up.
+ */
+export function anglesToQuaternion(yawDeg: number, pitchDeg: number): Quaternion {
+  const yaw = (yawDeg * Math.PI) / 180;
+  const pitch = (pitchDeg * Math.PI) / 180;
+  const qYaw = axisAngleQuat(0, 1, 0, yaw);
+  const qPitch = axisAngleQuat(1, 0, 0, -pitch);
+  return normalizeQuat(mulQuat(qYaw, qPitch));
+}
+
+/** Extracts standard yaw/pitch/direction from a camera orientation quaternion (readout & mode handoff). */
+export function quaternionToCameraState(q: Quaternion): {
+  readonly direction: [number, number, number];
+  readonly up: [number, number, number];
+  readonly yawDeg: number;
+  readonly pitchDeg: number;
+} {
+  const direction = rotateVecByQuat([0, 0, 1], q);
+  const up = rotateVecByQuat([0, 1, 0], q);
+  const pitchDeg = (Math.asin(clamp(direction[1], -1, 1)) * 180) / Math.PI;
+  const horiz = Math.hypot(direction[0], direction[2]);
+  const yawDeg = horiz > 1e-6 ? wrapDegrees((Math.atan2(direction[0], direction[2]) * 180) / Math.PI) : 0;
+  return { direction, up, yawDeg, pitchDeg };
+}
+
+/**
+ * Gimbal-lock-free trackball / over-the-pole rotation: increments orientation around the camera's OWN local
+ * up (+Y) and right (+X) axes so dragging continuously over the North/South poles never snaps or flips.
+ */
+export function rotateQuaternionTrackball(
+  q: Quaternion,
+  dxPixels: number,
+  dyPixels: number,
+  width: number,
+  height: number,
+  zoom: number,
+  fine = false,
+): Quaternion {
+  const scale = fine ? FINE_ORBIT_SCALE : 1;
+  const radPerPx = (1 / sphereRadiusPixels(width, height, zoom)) * scale;
+  const qRight = axisAngleQuat(1, 0, 0, -dyPixels * radPerPx);
+  const qUp = axisAngleQuat(0, 1, 0, -dxPixels * radPerPx);
+  return normalizeQuat(mulQuat(q, mulQuat(qUp, qRight)));
+}
+
+/**
+ * Drag -> new angles with optional modifier scaling (`fine`: 0.2x sensitivity, `snap`: 15° increments).
  */
 export function applyDrag(
   angles: ViewAngles,
@@ -79,13 +173,18 @@ export function applyDrag(
   width: number,
   height: number,
   zoom: number,
+  options?: { readonly fine?: boolean; readonly snap?: boolean; readonly snapStepDeg?: number },
 ): ViewAngles {
-  const radiansPerPixel = 1 / sphereRadiusPixels(width, height, zoom);
-  const degreesPerPixel = (radiansPerPixel * 180) / Math.PI;
-  return {
-    yawDeg: wrapDegrees(angles.yawDeg - dxPixels * degreesPerPixel),
-    pitchDeg: clampPitchDeg(angles.pitchDeg + dyPixels * degreesPerPixel),
-  };
+  const scale = options?.fine ? FINE_ORBIT_SCALE : 1;
+  const degreesPerPixel = ((1 / sphereRadiusPixels(width, height, zoom)) * 180) / Math.PI * scale;
+  let yawDeg = wrapDegrees(angles.yawDeg - dxPixels * degreesPerPixel);
+  let pitchDeg = clampPitchDeg(angles.pitchDeg + dyPixels * degreesPerPixel);
+  if (options?.snap) {
+    const step = options.snapStepDeg ?? ANGLE_SNAP_STEP_DEG;
+    yawDeg = wrapDegrees(snapAngleDeg(yawDeg, step));
+    pitchDeg = clampPitchDeg(snapAngleDeg(pitchDeg, step));
+  }
+  return { yawDeg, pitchDeg };
 }
 
 export function applyWheel(zoom: number, deltaY: number): number {

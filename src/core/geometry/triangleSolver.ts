@@ -99,3 +99,84 @@ export function solveSphericalTriangle(given: TriangleGivens): TriangleSolveResu
   }
   return { status: singular ? 'singular' : 'impossible', solutions: [] };
 }
+
+export interface PolarTriangleMeasures {
+  /** Dual sides in radians: a' = π − A, b' = π − B, c' = π − C. */
+  readonly sides: readonly [number, number, number];
+  /** Dual angles in radians: A' = π − a, B' = π − b, C' = π − c. */
+  readonly angles: readonly [number, number, number];
+  /** Dual spherical excess E' = A' + B' + C' − π = 2π − (a + b + c) in steradians. */
+  readonly excess: number;
+  /** Perimeter a' + b' + c' = 3π − (A + B + C) = 2π − E in radians. */
+  readonly perimeter: number;
+  /** Maximum identity residual against the primal triangle (should be ~0). */
+  readonly maxDualityResidual: number;
+}
+
+/** Computes exact polar-dual triangle measures (a' = π − A, A' = π − a, cyclic). */
+export function polarTriangleMeasures(triangle: Pick<SphericalTriangle, 'sides' | 'angles' | 'solidAngle' | 'perimeter'>): PolarTriangleMeasures {
+  const [a, b, c] = triangle.sides;
+  const [A, B, C] = triangle.angles;
+  const sides: [number, number, number] = [PI - A, PI - B, PI - C];
+  const angles: [number, number, number] = [PI - a, PI - b, PI - c];
+  const excess = angles[0] + angles[1] + angles[2] - PI;
+  const perimeter = sides[0] + sides[1] + sides[2];
+  const r1 = Math.abs(excess - (2 * PI - triangle.perimeter));
+  const r2 = Math.abs(perimeter - (2 * PI - triangle.solidAngle));
+  return { sides, angles, excess, perimeter, maxDualityResidual: Math.max(r1, r2) };
+}
+
+export interface FourPartCotangentCheck {
+  readonly id: string;
+  readonly outerSide: TriangleQuantity;
+  readonly innerSide: TriangleQuantity;
+  readonly innerAngle: TriangleQuantity;
+  readonly outerAngle: TriangleQuantity;
+  /** Symbolic identity: cos(innerSide)·cos(innerAngle) = sin(innerSide)·cot(otherSide) − sin(innerAngle)·cot(otherAngle). */
+  readonly formula: string;
+  readonly lhs: number;
+  readonly rhs: number;
+  readonly residual: number;
+  readonly passed: boolean;
+}
+
+const cot = (rad: number): number => Math.cos(rad) / Math.sin(rad);
+
+/**
+ * Evaluates all six cyclic Four-Part (Cotangent) Formulas for a convex minor-arc spherical triangle:
+ *   cos(inner side)·cos(inner angle) = sin(inner side)·cot(other side) − sin(inner angle)·cot(other angle)
+ * For ordered consecutive four-parts `(outerSide, innerAngle, innerSide, outerAngle)`:
+ * e.g., `(a, C, b, A)` -> `cos(b)·cos(C) = sin(b)·cot(a) − sin(C)·cot(A)`.
+ */
+export function fourPartCotangentChecks(
+  triangle: Pick<SphericalTriangle, 'sides' | 'angles'>,
+  tolerance = 1e-8,
+): readonly FourPartCotangentCheck[] {
+  const [a, b, c] = triangle.sides;
+  const [A, B, C] = triangle.angles;
+  const specs: readonly [TriangleQuantity, number, TriangleQuantity, number, TriangleQuantity, number, TriangleQuantity, number][] = [
+    ['a', a, 'b', b, 'C', C, 'A', A],
+    ['b', b, 'a', a, 'C', C, 'B', B],
+    ['b', b, 'c', c, 'A', A, 'B', B],
+    ['c', c, 'b', b, 'A', A, 'C', C],
+    ['c', c, 'a', a, 'B', B, 'C', C],
+    ['a', a, 'c', c, 'B', B, 'A', A],
+  ];
+  return specs.map(([outerSide, osVal, innerSide, isVal, innerAngle, iaVal, outerAngle, oaVal]) => {
+    const lhs = Math.cos(isVal) * Math.cos(iaVal);
+    const rhs = Math.sin(isVal) * cot(osVal) - Math.sin(iaVal) * cot(oaVal);
+    const residual = Math.abs(lhs - rhs);
+    return {
+      id: `${outerSide}-${iaVal === C ? 'C' : iaVal === A ? 'A' : 'B'}-${innerSide}-${outerAngle}`,
+      outerSide,
+      innerSide,
+      innerAngle,
+      outerAngle,
+      formula: `cos(${innerSide})·cos(${innerAngle}) = sin(${innerSide})·cot(${outerSide}) − sin(${innerAngle})·cot(${outerAngle})`,
+      lhs,
+      rhs,
+      residual,
+      passed: Number.isFinite(residual) && residual <= tolerance,
+    };
+  });
+}

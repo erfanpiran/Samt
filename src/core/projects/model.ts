@@ -5,6 +5,7 @@ import type { EventRequest } from '../experiments/events';
 import type { AnalemmaRequest } from '../experiments/analemma';
 import type { EclipseSearchRequest, EclipseType } from '../eclipses/model';
 import type { DisplayOptions } from '../../shared/viewTypes';
+import type { KeplerianSatellite } from '../orbital/kepler';
 export interface SceneInputs {
   observer: { location: ObserverLocation; utcMs: number; timeZone: string };
   construction: Construction;
@@ -19,6 +20,7 @@ export interface SceneInputs {
   preset: { active: Preset | null; copies: readonly Preset[]; ids: Readonly<Record<string, string>> };
   experiment: { kind: 'events'; request: EventRequest } | { kind: 'analemma'; request: AnalemmaRequest } | null;
   eclipse: { selected: { type: EclipseType; peakUtcMs: number } | null; request: EclipseSearchRequest | null; zoom: number };
+  keplerianSatellites?: { readonly items: readonly KeplerianSatellite[]; readonly activeId: string | null };
 }
 export const PROJECT_CONVENTIONS = { frame: 'EQJ', equinox: 'mean-J2000', horizon: 'ENU', time: 'UTC-ms', angle: 'radian', height: 'ellipsoidal-H-plus-N', corrections: 'geometric-no-refraction-no-aberration' } as const;
 export interface ProjectDocument {

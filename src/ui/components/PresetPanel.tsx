@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { PRESETS, loadCatalogPreset, usePresetStore } from '../../state/presetStore';
-import { useLabStore } from '../../state/labStore';
 import { useI18n } from '../i18n/useI18n';
 import { InfoPopover } from './InfoPopover';
 import { SelectField } from './SelectField';
@@ -31,6 +30,5 @@ export function PresetPanel() {
     </div>
     {active && <><p data-testid="preset-active"><strong>{active.title[language]}</strong></p><p className="note">{active.objective[language]}</p><p className="note">{active.expectation[language]}</p></>}
     {error && <p role="alert" data-testid="preset-error">{t('experiments.invalid')} <bdi>{error}</bdi></p>}
-    <button className="button button--small" data-testid="experiments-open" onClick={() => useLabStore.getState().setStageView('experiments')}>{t('experiments.open')}</button>
   </section>;
 }

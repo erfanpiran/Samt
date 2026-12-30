@@ -34,12 +34,22 @@ export interface FrameFieldsValue {
 }
 
 /** Frame selector + longitude (with RA unit) + latitude inputs, shared by the numeric input and the point editor. */
-export function FrameFields({ value, onChange, testPrefix }: { value: FrameFieldsValue; onChange: (next: FrameFieldsValue) => void; testPrefix: string }) {
+export function FrameFields({
+  value,
+  onChange,
+  testPrefix,
+  inlineExtra,
+}: {
+  value: FrameFieldsValue;
+  onChange: (next: FrameFieldsValue) => void;
+  testPrefix: string;
+  inlineExtra?: React.ReactNode;
+}) {
   const { t, language } = useI18n();
   const fa = language === 'fa';
   return (
     <div className="frame-fields">
-      <div className="field-inline frame-fields__head">
+      <div className="frame-fields__head">
         <span>{t('frame.label')}</span>
         <InfoPopover
           label={fa ? 'راهنمای دستگاه‌های مختصات' : 'Coordinate frames help'}
@@ -57,12 +67,19 @@ export function FrameFields({ value, onChange, testPrefix }: { value: FrameField
         options={FRAME_IDS.map((frame) => ({ value: frame, label: t(FRAME_LABELS[frame]) }))}
         onChange={(frame) => onChange({ ...value, frame: frame as FrameId })}
       />
-      <div className="numeric__row">
-        <label className="field-inline">
+      <div className={`frame-fields__grid${inlineExtra ? ' frame-fields__grid--3' : ''}`}>
+        <label className="field-compact">
           <span>{t(LON_LABELS[value.frame])}</span>
           <input className="num" dir="ltr" inputMode="decimal" value={value.lon} onChange={(e) => onChange({ ...value, lon: e.target.value })} data-testid={`${testPrefix}-lon`} />
         </label>
-        {value.frame === 'equatorial' && (
+        <label className="field-compact">
+          <span>{t(LAT_LABELS[value.frame])}</span>
+          <input className="num" dir="ltr" inputMode="decimal" value={value.lat} onChange={(e) => onChange({ ...value, lat: e.target.value })} data-testid={`${testPrefix}-lat`} />
+        </label>
+        {inlineExtra}
+      </div>
+      {value.frame === 'equatorial' && (
+        <div className="frame-fields__unit">
           <SegmentedControl
             testId={`${testPrefix}-lon-unit`}
             value={value.lonUnit}
@@ -73,12 +90,8 @@ export function FrameFields({ value, onChange, testPrefix }: { value: FrameField
             ]}
             onChange={(lonUnit) => onChange({ ...value, lonUnit: lonUnit as LongitudeUnit })}
           />
-        )}
-      </div>
-      <label className="field-inline">
-        <span>{t(LAT_LABELS[value.frame])}</span>
-        <input className="num" dir="ltr" inputMode="decimal" value={value.lat} onChange={(e) => onChange({ ...value, lat: e.target.value })} data-testid={`${testPrefix}-lat`} />
-      </label>
+        </div>
+      )}
     </div>
   );
 }

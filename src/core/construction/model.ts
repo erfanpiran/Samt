@@ -21,7 +21,7 @@ export type ObjectKind = 'point' | 'arc' | 'triangle' | 'great-circle' | 'small-
 export type ObjectId = string;
 
 export type Binding = 'inertial' | 'horizon';
-export type PointBinding = Binding | 'body' | 'pole-of-date';
+export type PointBinding = Binding | 'body' | 'pole-of-date' | 'satellite';
 
 export type BodyName = 'sun' | 'moon';
 export type BodyOriginName = 'geocentric' | 'topocentric';
@@ -52,6 +52,8 @@ export interface BodySnapshot {
 export interface BindingContext {
   readonly eqjToHorizontal: Matrix3 | null;
   readonly bodyDirections?: BodyDirections | null;
+  /** Live EQJ unit directions of active Keplerian satellites (keyed by satellite id). */
+  readonly satelliteDirections?: Readonly<Record<string, UnitVec3>> | null;
   /** P09 north rotation pole in EQJ, from the current observer frame (not an ENU snapshot). */
   readonly northPoleEqj?: UnitVec3;
   /** The instant of this context (UTC ms), recorded when a body-linked point is frozen into a snapshot. */
@@ -74,6 +76,8 @@ export function storeVector(context: BindingContext, binding: Binding, eqj: Unit
   return normalizeKnownNonZero(applyMatrix(context.eqjToHorizontal, eqj));
 }
 
+export type PointColorId = 'default' | 'blue' | 'green' | 'amber' | 'violet' | 'pink';
+
 export interface PointObject {
   readonly kind: 'point';
   readonly id: ObjectId;
@@ -88,14 +92,22 @@ export interface PointObject {
   readonly link?: BodyLink;
   /** Present on inertial points created as a body snapshot. */
   readonly snapshot?: BodySnapshot;
+  /** Present exactly when binding === 'satellite'. */
+  readonly satelliteId?: string;
+  /** Optional display swatch id (CSP-safe class token, defaults to theme ink). */
+  readonly color?: PointColorId;
 }
 
-/** EQJ direction of a point for the context (null when it cannot be resolved: no observer / no ephemeris). */
+/** EQJ direction of a point for the context (null when it cannot be resolved: no observer / no ephemeris / missing satellite). */
 export function resolvePoint(context: BindingContext, point: PointObject): UnitVec3 | null {
   if (point.binding === 'pole-of-date') return context.northPoleEqj ?? null;
   if (point.binding === 'body') {
     if (!point.link) return null;
     return context.bodyDirections?.[point.link.body][point.link.origin] ?? null;
+  }
+  if (point.binding === 'satellite') {
+    if (!point.satelliteId) return null;
+    return context.satelliteDirections?.[point.satelliteId] ?? null;
   }
   return resolveVector(context, point.binding, point.vector);
 }

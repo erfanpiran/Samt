@@ -1,15 +1,15 @@
 import type { ComponentType } from 'react';
-import { Circle, CircleDot, MapPin, MousePointer2, Redo2, Spline, Triangle, Undo2 } from 'lucide-react';
+import { Circle, CircleDot, Eye, MapPin, MousePointer2, Redo2, Satellite, Spline, Triangle, Undo2 } from 'lucide-react';
 import { PanelResize } from './PanelResize';
-import { canRedo, canUndo, redoLabel, toolInstruction, undoLabel, TOOL_IDS, type ExampleId, type ToolId } from '../../core/construction';
-import { loadCatalogPreset } from '../../state/presetStore';
+import { canRedo, canUndo, redoLabel, toolInstruction, undoLabel, TOOL_IDS, type ToolId } from '../../core/construction';
 import { useConstructionStore } from '../../state/constructionStore';
+import { useLabStore } from '../../state/labStore';
 import { messageKey } from '../format';
 import { useI18n } from '../i18n/useI18n';
 import type { MessageKey } from '../i18n/messages';
 import { InfoPopover } from './InfoPopover';
 import { NumericInput } from './NumericInput';
-import { PresetPanel } from './PresetPanel';
+import { SatelliteToolEditor } from './SatelliteToolEditor';
 import { TriangleSolverPanel } from './TriangleSolverPanel';
 
 export const TOOL_LABELS: Readonly<Record<ToolId, MessageKey>> = {
@@ -19,6 +19,7 @@ export const TOOL_LABELS: Readonly<Record<ToolId, MessageKey>> = {
   triangle: 'tools.triangle',
   'great-circle': 'tools.greatCircle',
   'small-circle': 'tools.smallCircle',
+  satellite: 'tools.satellite',
 };
 
 const TOOL_ICONS: Readonly<Record<ToolId, ComponentType<{ size?: number; strokeWidth?: number | string; 'aria-hidden'?: boolean | 'true' | 'false' }>>> = {
@@ -28,6 +29,7 @@ const TOOL_ICONS: Readonly<Record<ToolId, ComponentType<{ size?: number; strokeW
   triangle: Triangle,
   'great-circle': Circle,
   'small-circle': CircleDot,
+  satellite: Satellite,
 };
 
 export function ToolsPanel() {
@@ -40,9 +42,6 @@ export function ToolsPanel() {
   const actions = useConstructionStore.getState;
   const instruction = toolInstruction(toolState);
   const undoWhat = undoLabel(history);
-  const loadExample = (id: ExampleId): void => {
-    loadCatalogPreset(id);
-  };
   const redoWhat = redoLabel(history);
 
   return (
@@ -84,6 +83,7 @@ export function ToolsPanel() {
       <p className="tool-hint" data-testid="tool-hint">
         {t(messageKey(instruction.key, 'tool.select.hint'), instruction.params)}
       </p>
+      {toolState.tool === 'satellite' && <SatelliteToolEditor />}
       {message && (
         <p className={`tool-message tool-message--${message.kind}`} role="status" data-testid="tool-message">
           {t(messageKey(message.key, 'err.invalid-parameter'), message.params)}
@@ -115,29 +115,32 @@ export function ToolsPanel() {
           <Redo2 size={14} strokeWidth={1.5} aria-hidden="true" />
           <span className="btn-label">{t('tools.redo')}</span>
         </button>
+        <label className={`far-side-pill${farSide ? ' is-active' : ''}`} title={t('tools.farSideHelp')}>
+          <input
+            type="checkbox"
+            checked={farSide}
+            onChange={(e) => actions().setFarSide(e.target.checked)}
+            data-testid="far-side"
+            className="far-side-pill__input"
+          />
+          <Eye size={13} strokeWidth={1.6} aria-hidden="true" />
+          <span>{fa ? 'پشت' : 'Far'}</span>
+        </label>
       </div>
-
-      <label className="check" title={t('tools.farSideHelp')}>
-        <input type="checkbox" checked={farSide} onChange={(e) => actions().setFarSide(e.target.checked)} data-testid="far-side" />
-        <span>{t('tools.farSide')}</span>
-      </label>
 
       <TriangleSolverPanel />
       <NumericInput />
 
-      <section aria-labelledby="examples-title">
-        <h3 id="examples-title">{t('examples.title')}</h3>
-        <div className="numeric__actions">
-          <button type="button" className="button button--small" data-example="octant" onClick={() => loadExample('octant')}>
-            {t('examples.octant')}
-          </button>
-          <button type="button" className="button button--small" data-example="great-vs-small" onClick={() => loadExample('great-vs-small')}>
-            {t('examples.greatVsSmall')}
-          </button>
-        </div>
-      </section>
-
-      <PresetPanel />
+      <div className="tools-experiments-link">
+        <button
+          type="button"
+          className="button button--small"
+          data-testid="experiments-open"
+          onClick={() => useLabStore.getState().setStageView('experiments')}
+        >
+          {t('experiments.open')}
+        </button>
+      </div>
 
       <p className="note">{t('tools.shortcuts')}</p>
       <p className="note">{t('tools.note')}</p>

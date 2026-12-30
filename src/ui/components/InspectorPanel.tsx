@@ -13,6 +13,7 @@ import {
 import type { AppInfo } from '../../shared/bridge';
 import type { DisplayOptions } from '../../shared/viewTypes';
 import { useLabStore } from '../../state/labStore';
+import { MAX_PITCH_DEG } from '../../render/cameraMath';
 import { getBridge } from '../bridge';
 import { formatCoordinate } from '../format';
 import { useI18n } from '../i18n/useI18n';
@@ -225,11 +226,11 @@ export function InspectorPanel() {
             <span>{t('inspector.pitch')}</span>
             <input
               type="range"
-              min={-89}
-              max={89}
-              step={1}
+              min={-MAX_PITCH_DEG}
+              max={MAX_PITCH_DEG}
+              step={0.5}
               data-testid="camera-pitch-slider"
-              value={Math.round(camera.pitchDeg)}
+              value={Math.max(-MAX_PITCH_DEG, Math.min(MAX_PITCH_DEG, camera.pitchDeg))}
               onChange={(e) => restoreCamera({ ...camera, pitchDeg: Number(e.target.value) })}
             />
             <span data-testid="readout-pitch"><Num>{fixed(camera.pitchDeg, 1)}°</Num></span>

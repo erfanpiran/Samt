@@ -1,6 +1,8 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { HelpCircle } from 'lucide-react';
 import { createPortal } from 'react-dom';
+import { useI18n } from '../i18n/useI18n';
+import { clampPopoverRect } from '../viewportPosition';
 
 export interface InfoPopoverProps {
   readonly text: string;
@@ -13,8 +15,9 @@ export interface InfoPopoverProps {
  * Closes cleanly on Escape or click-outside; zero external dependencies, strict CSP safe.
  */
 export function InfoPopover({ text, label = 'More info', testId }: InfoPopoverProps) {
+  const { dir } = useI18n();
   const [open, setOpen] = useState(false);
-  const [pos, setPos] = useState<{ top: number; left: number } | null>(null);
+  const [pos, setPos] = useState<{ top: number; left: number; maxHeight: number } | null>(null);
   const btnRef = useRef<HTMLButtonElement>(null);
   const popRef = useRef<HTMLDivElement>(null);
   const popId = useId();
@@ -24,10 +27,8 @@ export function InfoPopover({ text, label = 'More info', testId }: InfoPopoverPr
     const place = () => {
       const rect = btnRef.current?.getBoundingClientRect();
       if (!rect) return;
-      const maxWidth = 260;
-      const left = Math.max(8, Math.min(window.innerWidth - maxWidth - 8, rect.left));
-      const top = rect.bottom + 6 + 110 > window.innerHeight ? Math.max(8, rect.top - 92) : rect.bottom + 6;
-      setPos({ top, left });
+      const popH = popRef.current?.scrollHeight || 110;
+      setPos(clampPopoverRect(rect, 260, popH, dir, 8, 6));
     };
     place();
     const onKey = (event: KeyboardEvent) => {
@@ -52,7 +53,7 @@ export function InfoPopover({ text, label = 'More info', testId }: InfoPopoverPr
       window.removeEventListener('resize', place);
       window.removeEventListener('scroll', place, true);
     };
-  }, [open]);
+  }, [open, dir]);
 
   return (
     <>
@@ -78,10 +79,11 @@ export function InfoPopover({ text, label = 'More info', testId }: InfoPopoverPr
             ref={popRef}
             id={popId}
             role="dialog"
+            dir={dir}
             aria-label={label}
             className="info-popover__card"
             data-testid="info-popover"
-            style={{ top: pos.top, left: pos.left }}
+            style={{ top: pos.top, left: pos.left, maxHeight: pos.maxHeight }}
           >
             {text}
           </div>,

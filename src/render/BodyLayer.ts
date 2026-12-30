@@ -27,6 +27,20 @@ export interface BodyRenderItem {
   readonly label: string;
   /** Below the observer's horizon (topocentric altitude < 0, or apparent altitude with refraction enabled). */
   readonly below: boolean;
+  /** Illuminated fraction (0–1) and waxing (+1) / waning (−1) sign for refined Moon disc shading. */
+  readonly moonPhase?: { readonly fraction: number; readonly waxing: 1 | -1 };
+}
+
+function moonPhaseSvgPath(fraction: number, waxing: 1 | -1): string {
+  const f = Math.max(0, Math.min(1, fraction));
+  if (f <= 0.01) return '';
+  if (f >= 0.99) return 'M 8 1 A 7 7 0 1 1 7.99 1 Z';
+  // Exact projected terminator ellipse semi-axis rx = 7 * |2f - 1|
+  const rx = 7 * Math.abs(2 * f - 1);
+  const rightLit = waxing === 1;
+  const outerSweep = rightLit ? 1 : 0;
+  const termSweep = f > 0.5 ? (rightLit ? 1 : 0) : rightLit ? 0 : 1;
+  return `M 8 1 A 7 7 0 0 ${outerSweep} 8 15 A ${rx.toFixed(2)} 7 0 0 ${termSweep} 8 1 Z`;
 }
 
 export interface BodyTraceItem {
@@ -177,11 +191,32 @@ export class BodyLayer {
         marker.dataset.body = body.id;
         const dot = document.createElement('span');
         dot.className = 'body-marker__dot';
+        if (body.id === 'moon') {
+          const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+          svg.setAttribute('viewBox', '0 0 16 16');
+          svg.setAttribute('class', 'body-marker__moon-svg');
+          const bg = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          bg.setAttribute('cx', '8');
+          bg.setAttribute('cy', '8');
+          bg.setAttribute('r', '7');
+          bg.setAttribute('class', 'moon-disc-bg');
+          const lit = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          lit.setAttribute('class', 'moon-disc-lit');
+          svg.append(bg, lit);
+          dot.appendChild(svg);
+        }
         const label = document.createElement('span');
         label.className = 'body-marker__label';
         marker.append(dot, label);
         this.overlay.appendChild(marker);
         this.markers.set(body.id, marker);
+      }
+      if (body.id === 'moon' && body.moonPhase) {
+        const lit = marker.querySelector('.moon-disc-lit');
+        if (lit) {
+          const d = moonPhaseSvgPath(body.moonPhase.fraction, body.moonPhase.waxing);
+          if (lit.getAttribute('d') !== d) lit.setAttribute('d', d);
+        }
       }
       const label = marker.querySelector('.body-marker__label');
       if (label && label.textContent !== body.label) label.textContent = body.label;

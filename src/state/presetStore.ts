@@ -75,7 +75,16 @@ export const usePresetStore = create<PresetState>()((set, get) => ({
       useObserverStore.setState({ utcMs, timeZone: preset.timeZone, site: { ...preset.observer }, location: { latitudeDeg: preset.observer.latitudeDeg, longitudeDeg: preset.observer.longitudeDeg, elevationM: preset.observer.heightM, heightDatum: 'ellipsoid', geoidUndulationM: 0 }, ...derived });
       const c = useConstructionStore.getState();
       useConstructionStore.setState({ history: pushHistory(c.history, built.construction, `preset: ${preset.id}`), transient: null, evaluation, selection: built.select, toolState: initialToolState('select'), farSide: false, radius: { enabled: false, value: 1, unit: 'km' }, newBinding: 'inertial', message: null });
-      useLabStore.setState({ panels: { ...preset.panels }, stageView: preset.view, display: { ...DEFAULT_DISPLAY_OPTIONS, showHorizon: preset.frames.includes('horizontal'), showHorizonGrid: preset.experiment === 'daily-motion', showEcliptic: preset.frames.includes('ecliptic'), showGalactic: preset.frames.includes('galactic'), showMeridian: preset.experiment === 'triangle', showBodyTraces: preset.experiment === 'season' || preset.experiment === 'parallax' } });
+      const nextStageView = preset.view === 'eclipses' ? 'experiments' : preset.view;
+      const pendingLab =
+        preset.view === 'eclipses'
+          ? 'eclipses'
+          : preset.analemma
+            ? 'analemma-events'
+            : preset.experiment === 'triangle'
+              ? 'sphere-geometry'
+              : null;
+      useLabStore.setState({ panels: { ...preset.panels }, stageView: nextStageView, pendingExperimentLab: pendingLab, display: { ...DEFAULT_DISPLAY_OPTIONS, showHorizon: preset.frames.includes('horizontal'), showHorizonGrid: preset.experiment === 'daily-motion', showEcliptic: preset.frames.includes('ecliptic'), showGalactic: preset.frames.includes('galactic'), showMeridian: preset.experiment === 'triangle', showBodyTraces: preset.experiment === 'season' || preset.experiment === 'parallax' } });
       useSkyViewStore.setState({ pointing: { azimuthDeg: preset.camera.azimuthDeg, altitudeDeg: preset.camera.altitudeDeg }, fovAxis: 'horizontal', fovDeg: preset.camera.fovDeg, coneEnabled: false, showFrustumOnSphere: true, primary: 'observer' });
       useGnomonStore.setState({ heightM: 1, unit: 'm', radiusM: 5, demo: null, date: null });
       useEphemerisStore.setState({ origin: 'topocentric', refraction: false, traceSpan: 'day', traceMode: 'horizon' });
@@ -93,7 +102,12 @@ export const usePresetStore = create<PresetState>()((set, get) => ({
     useEclipseStore.getState().clear();
     useObserverStore.setState({ ...r.observer, ...deriveObserver(r.observer.utcMs, r.observer.site) });
     useConstructionStore.setState({ ...r.construction, evaluation: evaluateConstruction(r.construction.transient ?? r.construction.history.present, useObserverStore.getState().context) });
-    useLabStore.setState(r.lab); useSkyViewStore.setState(r.sky); useGnomonStore.setState(r.gnomon); useEphemerisStore.setState(r.ephemeris);
+    useLabStore.setState(
+      r.lab.stageView === 'eclipses' || (r.lab.stageView === 'experiments' && r.eclipse.selected !== null)
+        ? { ...r.lab, stageView: 'experiments', pendingExperimentLab: 'eclipses' }
+        : { ...r.lab, pendingExperimentLab: null },
+    );
+    useSkyViewStore.setState(r.sky); useGnomonStore.setState(r.gnomon); useEphemerisStore.setState(r.ephemeris);
     usePlaybackStore.setState({ ...r.playback, playing: false, anchor: null });
     useLabStore.getState().restoreCamera(r.camera);
     useEclipseStore.setState({ ...r.eclipse, seedRevision: get().revision + 1 });

@@ -14,7 +14,7 @@ for(const language of ['fa','en'])for(const mode of ['light','dark','red'])test(
   await open(page,mode,language);mkdirSync(shots,{recursive:true});
   for(const width of [1360,1000,800]){
     await page.setViewportSize({width,height:width===1000?640:860});
-    for(const view of ['sphere','observer','map','gnomon','experiments','eclipses']) {
+    for(const view of ['sphere','observer','map','gnomon','experiments','satellites']) {
       await page.getByTestId('view-'+view).click();
       await page.screenshot({path:`${shots}/${language}-${mode}-${width}-${view}.png`});
       const p=await pixels(page,await page.screenshot());
@@ -41,9 +41,9 @@ test('commands, RTL search, modal isolation, panel sizing and persistence',async
   await page.getByTestId('resize-tools').focus();await page.keyboard.press('ArrowLeft');
   await expect(page.getByTestId('resize-tools')).toHaveAttribute('aria-valuenow','252');
   await page.reload();await expect(page.getByTestId('resize-tools')).toHaveAttribute('aria-valuenow','252');
-  await page.getByTestId('workspace-open').click();await page.getByTestId('reset-layout').click();await pickOption(page, 'density', 'compact');await pickOption(page, 'ui-scale', '1.25');await page.getByTestId('workspace-close').click();
+  await page.getByTestId('control-center-open').click();await page.getByTestId('reset-layout').click();await pickOption(page, 'density', 'compact');await pickOption(page, 'ui-scale', '1.25');await page.getByTestId('control-center-close').click();
   await expect(page.getByTestId('resize-tools')).toHaveAttribute('aria-valuenow','236');
-  await pickOption(page, 'quick-theme', 'red');await page.getByTestId('exit-red').click();await expect(page.locator('html')).toHaveAttribute('data-theme','dark');
+  await page.getByTestId('quick-theme-red').click();await expect(page.locator('html')).toHaveAttribute('data-theme','red');await page.getByTestId('quick-theme-dark').click();await expect(page.locator('html')).toHaveAttribute('data-theme','dark');
 });
 
 test('theme changes reuse scientific scenes; draft numerals, stepping and escape',async({page})=>{
@@ -51,17 +51,17 @@ test('theme changes reuse scientific scenes; draft numerals, stepping and escape
   await expect.poll(()=>page.evaluate(()=>Object.keys(window.__SAL_DEBUG__?.getInfo()?.bodies.traces??{}).length)).toBe(2);
   await page.evaluate(()=>new Promise<void>(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));
   const before=await page.evaluate(()=>({info:window.__SAL_DEBUG__!.getInfo(),observer:window.__SAL_DEBUG__!.observer(),construction:window.__SAL_DEBUG__!.construction()}));
-  for(let i=0;i<12;i++)await pickOption(page, 'quick-theme', ['dark','red','light'][i%3]!);
+  for(let i=0;i<12;i++)await page.getByTestId(`quick-theme-${['dark','red','light'][i%3]!}`).click();
   const after=await page.evaluate(()=>({info:window.__SAL_DEBUG__!.getInfo(),observer:window.__SAL_DEBUG__!.observer(),construction:window.__SAL_DEBUG__!.construction()}));
   expect(after.observer).toEqual(before.observer);expect(after.construction).toEqual(before.construction);expect(after.info?.activeScenes).toBe(1);expect(after.info?.geometries).toBe(before.info?.geometries);expect(after.info?.programs).toBe(before.info?.programs);
-  await page.getByTestId('view-gnomon').click();const field=page.getByTestId('gnomon-height');const initial=await field.inputValue();
+  await page.getByTestId('view-gnomon').click();await page.locator('[data-testid="gnomon-advanced-details"] > summary').click();const field=page.getByTestId('gnomon-height');const initial=await field.inputValue();
   await field.fill('-');await field.press('Enter');await expect(field).toHaveValue('-');await expect(field).toHaveAttribute('aria-invalid','true');
   await field.press('Escape');await expect(field).toHaveValue(initial);await field.fill('۱۲٫۵');await field.press('Enter');await expect(field).toHaveValue('12.5');
   await field.press('ArrowUp');await expect(field).toHaveValue('13.5');const box=(await field.boundingBox())!;await page.mouse.move(box.x+5,box.y+5);await page.mouse.wheel(0,300);await expect(field).toHaveValue('13.5');
 });
 
 test('red view PNG themes stay independent, with real alpha and accurate current preview',async({page})=>{
-  await open(page,'red');await page.getByTestId('scene-export-open').click();await expect(page.getByTestId('export-preview')).toHaveCount(0);
+  await open(page,'red');await page.getByTestId('control-center-open').click();await page.getByTestId('cc-tab-export').click();await expect(page.getByTestId('export-preview')).toHaveCount(0);
   for(const mode of ['current','light','dark','transparent']) {
     await pickOption(page, 'export-theme', mode);await page.getByTestId('export-preview-button').click();await expect(page.getByTestId('export-preview')).toBeVisible();
     const corner=await page.getByTestId('export-preview').evaluate(async el=>{const img=el as HTMLImageElement;await img.decode();const c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;const x=c.getContext('2d')!;x.drawImage(img,0,0);return Array.from(x.getImageData(0,0,1,1).data);});

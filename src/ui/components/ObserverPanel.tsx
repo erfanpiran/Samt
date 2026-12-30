@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
+import { X } from 'lucide-react';
 import { parseUserNumber } from '../../core/coordinates/eqjInput';
+import { WORLD_CAPITALS } from '../../core/data/worldCapitals';
 import { applyMatrix, transpose } from '../../core/coordinates/frames';
 import { displayName } from '../../core/construction';
 import type { Vec3 } from '../../core/geometry/vector';
@@ -12,8 +14,10 @@ import { useObserverStore } from '../../state/observerStore';
 import { currentSkyCamera, useSkyViewStore } from '../../state/skyViewStore';
 import type { MessageKey } from '../i18n/messages';
 import { useI18n } from '../i18n/useI18n';
+import { InlineEditableNumber } from './InlineEditableNumber';
 import { Num } from './StatusBadge';
 import { SegmentedControl } from './SegmentedControl';
+import { SelectField } from './SelectField';
 
 const fix = (value: number, digits: number): string => (Object.is(value, -0) ? 0 : value).toFixed(digits);
 
@@ -41,9 +45,17 @@ interface InclusionRow {
  * external sphere's display camera for "centre sphere on view").
  */
 export function ObserverPanel() {
-  const { t } = useI18n();
+  const { t, language } = useI18n();
+  const fa = language === 'fa';
   const visible = useLabStore((s) => s.observerInfoVisible);
+  const isFocus = useLabStore((s) => s.workspaceLayout === 'focus');
+  const observerGlobeVisible = useLabStore((s) => s.observerGlobeVisible);
+  const showCapitals = useLabStore((s) => s.showCapitals);
+  const lookDetailsVisible = useLabStore((s) => s.lookDetailsVisible);
+  const labActions = useLabStore.getState;
   const sky = useSkyViewStore();
+  const site = useObserverStore((s) => s.site);
+  const setSite = useObserverStore((s) => s.setSite);
   const frames = useObserverStore((s) => s.frames);
   const bodies = useObserverStore((s) => s.bodies);
   const origin = useEphemerisStore((s) => s.origin);
@@ -54,6 +66,10 @@ export function ObserverPanel() {
   const [azText, setAzText] = useState(fix(sky.pointing.azimuthDeg, 2));
   const [altText, setAltText] = useState(fix(sky.pointing.altitudeDeg, 2));
   const [error, setError] = useState(false);
+
+  const matchedCapital = WORLD_CAPITALS.find(
+    (c) => Math.abs(c.latDeg - site.latitudeDeg) < 0.05 && Math.abs(c.lonDeg - site.longitudeDeg) < 0.05,
+  );
 
   useEffect(() => {
     setAzText(fix(sky.pointing.azimuthDeg, 2));
@@ -119,12 +135,120 @@ export function ObserverPanel() {
   );
 
   return (
-    <aside id="observer-information" className="observer-panel" hidden={!visible} aria-labelledby="observer-title" data-testid="sky-panel">
+    <aside id="observer-information" className={`observer-panel${isFocus ? ' is-floating' : ''}`} hidden={!visible} aria-labelledby="observer-title" data-testid="sky-panel">
       <div className="observer-panel__head">
         <h3 id="observer-title">{t('observer.title')}</h3>
-        <button type="button" className="button button--small" onClick={() => sky.setPrimary(sky.primary === 'observer' ? 'sphere' : 'observer')} data-testid="sky-swap">
-          {t('observer.swap')}
-        </button>
+        <div className="observer-panel__head-actions">
+          <button type="button" className="button button--small" onClick={() => sky.setPrimary(sky.primary === 'observer' ? 'sphere' : 'observer')} data-testid="sky-swap">
+            {t('observer.swap')}
+          </button>
+          {isFocus && (
+            <button
+              type="button"
+              className="icon-button"
+              aria-label={fa ? 'بستن پنل رصدگر' : 'Close observer panel'}
+              data-testid="obs-panel-close"
+              onClick={() => labActions().toggleObserverInfo()}
+            >
+              <X size={13} aria-hidden="true" />
+            </button>
+          )}
+        </div>
+      </div>
+
+      {/* Dedicated Observer View Display & Location Controls */}
+      <div className="observer-panel__controls" data-testid="obs-dedicated-controls">
+        <div className="observer-panel__toggles">
+          <label className="check">
+            <input
+              type="checkbox"
+              checked={observerGlobeVisible}
+              data-testid="obs-toggle-globe"
+              onChange={(e) => labActions().setObserverGlobeVisible(e.target.checked)}
+            />
+            <span>{fa ? 'نمایش کرهٔ ناظر' : 'Show mini-globe'}</span>
+          </label>
+          <label className="check">
+            <input
+              type="checkbox"
+              checked={showCapitals}
+              data-testid="obs-toggle-capitals"
+              onChange={(e) => labActions().setShowCapitals(e.target.checked)}
+            />
+            <span>{fa ? 'پایتخت‌های جهان' : 'World capitals'}</span>
+          </label>
+          <label className="check">
+            <input
+              type="checkbox"
+              checked={lookDetailsVisible}
+              data-testid="obs-toggle-look-details"
+              onChange={() => labActions().toggleLookDetails()}
+            />
+            <span>{fa ? 'نمایش جهت دید' : 'View-direction readout'}</span>
+          </label>
+        </div>
+
+        <div className="observer-panel__city">
+          <span>{fa ? 'انتخاب سریع پایتخت' : 'Quick capital picker'}</span>
+          <SelectField
+            testId="obs-capital-picker"
+            value={matchedCapital?.id ?? ''}
+            placeholder={fa ? 'انتخاب پایتخت...' : 'Choose capital…'}
+            ariaLabel={fa ? 'انتخاب پایتخت جهان' : 'Choose world capital'}
+            options={WORLD_CAPITALS.map((c) => ({
+              value: c.id,
+              label: fa ? `${c.nameFa} (${c.nameEn})` : `${c.nameEn} · ${c.countryEn}`,
+            }))}
+            onChange={(id) => {
+              const cap = WORLD_CAPITALS.find((c) => c.id === id);
+              if (cap) {
+                setSite({ latitudeDeg: cap.latDeg, longitudeDeg: cap.lonDeg, heightM: cap.elevationM });
+              }
+            }}
+          />
+        </div>
+
+        <div className="observer-panel__coords num" dir="ltr" data-testid="obs-coords-readout">
+          <span>
+            φ{' '}
+            <InlineEditableNumber
+              value={site.latitudeDeg}
+              display={`${fix(site.latitudeDeg, 3)}°`}
+              min={-90}
+              max={90}
+              suffix="°"
+              ariaLabel={fa ? 'عرض جغرافیایی' : 'Latitude (°)'}
+              testId="obs-site-lat"
+              onCommit={(lat) => setSite({ latitudeDeg: lat, longitudeDeg: site.longitudeDeg, heightM: site.heightM })}
+            />
+          </span>
+          <span>
+            λ{' '}
+            <InlineEditableNumber
+              value={site.longitudeDeg}
+              display={`${fix(site.longitudeDeg, 3)}°`}
+              min={-180}
+              max={180}
+              suffix="°"
+              ariaLabel={fa ? 'طول جغرافیایی' : 'Longitude (°)'}
+              testId="obs-site-lon"
+              onCommit={(lon) => setSite({ latitudeDeg: site.latitudeDeg, longitudeDeg: lon, heightM: site.heightM })}
+            />
+          </span>
+          <span>
+            h{' '}
+            <InlineEditableNumber
+              value={site.heightM}
+              display={`${fix(site.heightM, 0)}m`}
+              min={-500}
+              max={9000}
+              suffix="m"
+              ariaLabel={fa ? 'ارتفاع از سطح دریا (متر)' : 'Elevation (m)'}
+              testId="obs-site-elev"
+              onCommit={(elev) => setSite({ latitudeDeg: site.latitudeDeg, longitudeDeg: site.longitudeDeg, heightM: elev })}
+            />
+          </span>
+        </div>
       </div>
 
       <h4>{t('observer.pointing')}</h4>

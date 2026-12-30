@@ -27,17 +27,17 @@ describe('Stage P25-A & P25 unit verification', () => {
     expect(AUTHOR_PROFILE.githubUrl).toBe('https://github.com/erfanpiran/Samt');
   });
 
-  it('validates olympiad-problems-v2.json (24 problems, 39 questions)', () => {
+  it('validates olympiad-problems-v2.json (31 problems, 49 questions)', () => {
     const res = validateProblemCatalog(rawProblems);
     expect(res.ok).toBe(true);
     if (!res.ok) return;
-    expect(res.value.problems.length).toBe(24);
-    expect(res.value.problems.reduce((s, p) => s + p.questions.length, 0)).toBe(39);
+    expect(res.value.problems.length).toBe(31);
+    expect(res.value.problems.reduce((s, p) => s + p.questions.length, 0)).toBe(49);
     expect(res.value.author).toBe('Erfan Piran');
   });
 
-  it('has 8 standalone Teaching topics with full multi-step proof derivations', () => {
-    expect(TEACHING_TOPICS.length).toBe(8);
+  it('has 14 standalone Teaching topics with full multi-step proof derivations', () => {
+    expect(TEACHING_TOPICS.length).toBe(14);
     for (const topic of TEACHING_TOPICS) {
       expect(topic.steps.length).toBeGreaterThan(0);
       for (const step of topic.steps) {

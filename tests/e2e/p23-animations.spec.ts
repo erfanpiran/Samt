@@ -29,14 +29,20 @@ test('Stage P23: reduce motion persists across reload and completes transitions 
   const errors = collectConsoleProblems(page);
   await open(page, false);
 
-  const btn = page.getByTestId('toggle-reduce-motion');
-  await expect(btn).toHaveAttribute('aria-pressed', 'false');
-  await btn.click();
-  await expect(btn).toHaveAttribute('aria-pressed', 'true');
+  await page.getByTestId('control-center-open').click();
+  await page.getByTestId('cc-tab-display').click();
+  const btn = page.getByTestId('cc-reduce-motion');
+  await expect(btn).not.toBeChecked();
+  await page.locator('label.cc-switch', { has: btn }).click();
+  await expect(btn).toBeChecked();
+  await page.getByTestId('control-center-close').click();
 
   await page.reload();
   await expect.poll(() => page.evaluate(() => window.__SAL_DEBUG__?.getInfo()?.frames ?? 0)).toBeGreaterThan(0);
-  await expect(page.getByTestId('toggle-reduce-motion')).toHaveAttribute('aria-pressed', 'true');
+  await page.getByTestId('control-center-open').click();
+  await page.getByTestId('cc-tab-display').click();
+  await expect(page.getByTestId('cc-reduce-motion')).toBeChecked();
+  await page.getByTestId('control-center-close').click();
 
   await dragCanvas(page, 120, 0);
   await page.getByTestId('dock-reset-camera').click();

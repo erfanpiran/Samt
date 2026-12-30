@@ -1,5 +1,7 @@
 import { resolveTheme } from '../../shared/appearance';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { WORLD_CAPITALS } from '../../core/data/worldCapitals';
+import { computeGreatCirclePath } from '../../core/geodesy/greatCirclePath';
 import { dragPointing } from '../../core/view/skyCamera';
 import { ObserverScene, type FirstPersonLabels } from '../../render/ObserverScene';
 import { useConstructionStore } from '../../state/constructionStore';
@@ -58,9 +60,24 @@ export function FirstPersonView({ inset }: { inset: boolean }) {
   const fovDeg = useSkyViewStore((s) => s.fovDeg);
   const aspect = useSkyViewStore((s) => s.aspect);
   const language = useLabStore((s) => s.language);
+  const fa = language === 'fa';
   const precision = useLabStore((s) => s.coordinatePrecision);
   const lookDetailsVisible = useLabStore(s=>s.lookDetailsVisible);
+  const showCapitals = useLabStore((s) => s.showCapitals);
+  const site = useObserverStore((s) => s.site);
   const camera = currentSkyCamera({ pointing, fovAxis, fovDeg, aspect });
+
+  const capitalBearings = useMemo(() => {
+    if (!showCapitals || inset) return [];
+    const from = { latDeg: site.latitudeDeg, lonDeg: site.longitudeDeg };
+    return WORLD_CAPITALS.map((c) => {
+      const res = computeGreatCirclePath(from, { latDeg: c.latDeg, lonDeg: c.lonDeg });
+      return { cap: c, distKm: res.greatCircleKm, bearingDeg: res.initialBearingDeg };
+    })
+      .filter((item) => item.distKm > 10)
+      .sort((a, b) => a.distKm - b.distKm)
+      .slice(0, 8);
+  }, [showCapitals, inset, site.latitudeDeg, site.longitudeDeg]);
 
   const retry = useCallback(() => {
     setFailed(false);
@@ -188,6 +205,25 @@ export function FirstPersonView({ inset }: { inset: boolean }) {
                 </Num>
               </p>
               <p className="observer-view__hint" hidden={!lookDetailsVisible}>{t('observer.hint')}</p>
+              {showCapitals && capitalBearings.length > 0 && (
+                <div className="fp-capitals-strip" data-testid="fp-capitals-strip" aria-label={fa ? 'پایتخت‌های نزدیک' : 'Nearby world capitals'}>
+                  <span className="fp-capitals-strip__title">{fa ? 'جهت پایتخت‌ها' : 'Capitals bearing'}</span>
+                  <div className="fp-capitals-strip__list">
+                    {capitalBearings.map(({ cap, distKm, bearingDeg }) => (
+                      <button
+                        key={cap.id}
+                        type="button"
+                        className="fp-capital-pill"
+                        title={fa ? `${cap.nameFa} · آزیموت ${bearingDeg.toFixed(0)}°` : `Look toward ${cap.nameEn} (${bearingDeg.toFixed(0)}°)`}
+                        onClick={() => useSkyViewStore.getState().setPointing({ azimuthDeg: bearingDeg, altitudeDeg: 4 })}
+                      >
+                        <span>{fa ? cap.nameFa : cap.nameEn}</span>
+                        <bdi dir="ltr" className="num">{`${bearingDeg.toFixed(0)}° · ${Math.round(distKm)} km`}</bdi>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
             </>
           )}
         </>

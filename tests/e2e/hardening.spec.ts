@@ -7,9 +7,9 @@ async function open(page: Page) {
   await expect(page.locator('canvas.sphere-canvas')).toBeVisible();
 }
 async function panel(page: Page, name: string) {
-  await page.getByTestId('workspace-open').click();
-  await page.getByRole('dialog').getByRole('button',{name,exact:true}).click();
-  await page.getByTestId('workspace-close').click();
+  await page.getByTestId('control-center-open').click();
+  await page.getByTestId('control-center-drawer').getByRole('button',{name,exact:true}).click();
+  await page.getByTestId('control-center-close').click();
 }
 
 test('panel visibility preserves unfinished triangle, coordinate, satellite and time drafts',async({page})=>{
@@ -34,14 +34,12 @@ test('panel visibility preserves unfinished triangle, coordinate, satellite and 
 test('modal keyboard actions do not delete or undo the scene behind the dialog',async({page})=>{
   await open(page);await page.getByTestId('numeric-add-point').click();
   const before=await page.evaluate(()=>window.__SAL_DEBUG__!.construction());
-  for(const dialog of ['workspace','scene-export']) {
-    await page.getByTestId(`${dialog}-open`).click();
-    await page.getByTestId(`${dialog}-close`).focus();
-    await page.keyboard.press('Delete');await page.keyboard.press('Control+z');
-    expect(await page.evaluate(()=>window.__SAL_DEBUG__!.construction())).toEqual(before);
-    await page.keyboard.press('Escape');await expect(page.getByRole('dialog')).toHaveCount(0);
-    await expect(page.getByTestId(`${dialog}-open`)).toBeFocused();
-  }
+  await page.getByTestId('control-center-open').click();
+  await page.getByTestId('control-center-close').focus();
+  await page.keyboard.press('Delete');await page.keyboard.press('Control+z');
+  expect(await page.evaluate(()=>window.__SAL_DEBUG__!.construction())).toEqual(before);
+  await page.keyboard.press('Escape');await expect(page.getByTestId('control-center-drawer')).toHaveCount(0);
+  await expect(page.getByTestId('control-center-open')).toBeFocused();
   await page.locator('canvas.sphere-canvas').focus();await page.keyboard.press('Control+z');
   expect((await page.evaluate(()=>window.__SAL_DEBUG__!.construction())).order).toHaveLength(0);
 });
@@ -58,15 +56,16 @@ test('an existing satellite draft cannot be discarded by starting a different ed
 test('persisted workspace preferences round-trip and reset without altering scientific state',async({page})=>{
   await open(page);await page.getByTestId('numeric-add-point').click();
   const before=await page.evaluate(()=>({objects:window.__SAL_DEBUG__!.construction(),observer:window.__SAL_DEBUG__!.observer(),camera:window.__SAL_DEBUG__!.skyCamera()}));
-  await page.getByTestId('workspace-open').click();
-  await pickOption(page, 'app-theme', 'dark');await pickOption(page, 'workspace-layout', 'focus');
-  await pickOption(page, 'workspace-ratio', '9:16');await pickOption(page, 'workspace-precision', '0');
+  await page.getByTestId('quick-theme-dark').click();
+  await page.getByTestId('header-focus-toggle').click();
+  await page.getByTestId('focus-control-center-open').click();
+  await page.getByTestId('cc-tab-display').click();await pickOption(page, 'cc-coordinate-precision', '0');
   const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('sal.ui.v1')!).state);
-  expect(saved).toMatchObject({appTheme:'dark',workspaceLayout:'focus',workspaceRatio:'9:16',coordinatePrecision:0});
-  await page.getByTestId('workspace-reset').click();await page.keyboard.press('Escape');
+  expect(saved).toMatchObject({appTheme:'dark',workspaceLayout:'focus',workspaceRatio:'auto',coordinatePrecision:0});
+  await page.getByTestId('cc-tab-workspace').click();await page.getByTestId('workspace-reset').click();await page.keyboard.press('Escape');
   await expect(page.locator('html')).toHaveAttribute('data-theme','light');await expect(page.locator('.panel--tools')).toBeVisible();
   expect(await page.evaluate(()=>({objects:window.__SAL_DEBUG__!.construction(),observer:window.__SAL_DEBUG__!.observer(),camera:window.__SAL_DEBUG__!.skyCamera()}))).toEqual(before);
-  expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('sal.ui.v1')!).state)).toMatchObject({language:'en',workspaceLayout:'standard',workspaceRatio:'auto',coordinatePrecision:null});
+  expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('sal.ui.v1')!).state)).toMatchObject({language:'en',workspaceLayout:'standard',workspaceRatio:'auto',coordinatePrecision:2});
 });
 
 test('malformed and older preference payloads recover; valid settings survive reload',async({page})=>{
@@ -75,7 +74,7 @@ test('malformed and older preference payloads recover; valid settings survive re
   await expect(page.locator('canvas.sphere-canvas')).toBeVisible();await expect(page.locator('html')).toHaveAttribute('data-theme','light');
   await page.evaluate(()=>localStorage.setItem('sal.ui.v1',JSON.stringify({version:1,state:{language:'en',panels:{tools:'wrong'},display:{showAxes:false}}})));
   await page.reload();await expect(page.locator('.panel--tools')).toBeVisible();await expect(page.locator('[data-display="showAxes"]')).not.toBeChecked();
-  await page.getByTestId('workspace-open').click();await pickOption(page, 'app-theme', 'dark');await page.keyboard.press('Escape');
+  await page.getByTestId('quick-theme-dark').click();
   await page.reload();await expect(page.locator('html')).toHaveAttribute('data-theme','dark');await expect(page.locator('[data-display="showAxes"]')).not.toBeChecked();
 });
 
@@ -90,7 +89,7 @@ test('satellite motion crosses UTC midnight; display rounding does not replace o
     if(time.startsWith('2026'))await page.getByTestId('sat-frame-readout').evaluate((el,value)=>{el.dataset.previous=value!;},values);
     else expect(values).not.toBe(await page.getByTestId('sat-frame-readout').getAttribute('data-previous'));
   }
-  await page.getByTestId('workspace-open').click();await pickOption(page, 'workspace-precision', '0');await page.keyboard.press('Escape');
+  await page.getByTestId('control-center-open').click();await page.getByTestId('cc-tab-display').click();await pickOption(page, 'cc-coordinate-precision', '0');await page.keyboard.press('Escape');
   await page.getByTestId('sat-edit').click();await expect(page.getByTestId('sat-aKm')).toHaveValue('7300.123456789');
   await expect(page.getByTestId('sat-epoch')).toHaveValue('2026-12-31T23:59:50.000Z');
 });

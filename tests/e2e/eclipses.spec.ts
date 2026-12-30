@@ -7,7 +7,23 @@ async function open(page: Page, language: 'en'|'fa'='en') {
   await page.addInitScript(lang=>window.localStorage.setItem('sal.ui.v1',JSON.stringify({state:{language:lang},version:1})),language);
   await page.goto('/index.html?debug=1&skipLaunch=1'); await expect(page.locator('canvas.sphere-canvas')).toBeVisible();
 }
-async function load(page:Page,id:string) { await pickOption(page, 'preset-select', id); await page.getByTestId('preset-load').click(); await expect(page.getByTestId('eclipse-workspace')).toBeVisible(); await expect(page.getByTestId('eclipse-local-classification')).toBeVisible(); }
+async function openEclipseLab(page: Page) {
+  await page.getByTestId('view-experiments').click();
+  const card = page.getByTestId('exp-card-eclipses');
+  if ((await card.count()) > 0 && (await card.isVisible())) {
+    await card.click();
+  }
+  await expect(page.getByTestId('eclipse-workspace')).toBeVisible();
+}
+async function load(page:Page,id:string) {
+  await page.getByTestId('view-experiments').click();
+  const back = page.getByTestId('exp-back-hub');
+  if ((await back.count()) > 0 && (await back.isVisible())) await back.click();
+  await pickOption(page, 'preset-select', id);
+  await page.getByTestId('preset-load').click();
+  await expect(page.getByTestId('eclipse-workspace')).toBeVisible();
+  await expect(page.getByTestId('eclipse-local-classification')).toBeVisible();
+}
 async function search(page:Page,type:'solar'|'lunar',lo:string,hi:string) {
   await pickOption(page, 'eclipse-type', type); await page.getByTestId('eclipse-start').fill(lo); await page.getByTestId('eclipse-end').fill(hi); await page.getByTestId('eclipse-search').click();
 }
@@ -40,7 +56,7 @@ test('local annotations update after an existing map/numeric site edit and FOV/t
   const errors=collectConsoleProblems(page); await open(page); await load(page,'solar-2024-nasa-peak');
   await page.getByTestId('eclipse-open-map').click(); await expect(page.getByTestId('earth-map-svg')).toBeVisible();
   await page.getByTestId('observer-lat').fill('40.7166666667'); await page.getByTestId('observer-lon').fill('-74.0166666667'); await page.getByTestId('observer-height').fill('0'); await page.getByTestId('observer-apply').click();
-  await page.getByTestId('view-eclipses').click(); await expect(page.getByTestId('eclipse-local-classification')).toContainText('Partial');
+  await openEclipseLab(page); await expect(page.getByTestId('eclipse-local-classification')).toContainText('Partial');
   await expect(page.getByTestId('eclipse-snapshot')).toContainText('40.716');
   await page.getByTestId('eclipse-go-maximum').click();
   await expect(page.getByTestId('time-utc')).toHaveValue('2024-04-08 19:25:33');
@@ -49,11 +65,11 @@ test('local annotations update after an existing map/numeric site edit and FOV/t
   await expect.poll(()=>page.evaluate(()=>window.__SAL_DEBUG__!.observer().utcMs)).toBe(peakUtcMs+60000);
   await expect(page.getByTestId('time-utc')).toHaveValue('2024-04-08 19:26:33');
   await page.getByTestId('eclipse-open-sky').click(); await expect(page.locator('canvas.observer-canvas')).toBeVisible(); await expect(page.getByTestId('sky-fov-readout')).toBeVisible();
-  await page.getByTestId('view-eclipses').click(); await expect(page.getByTestId('eclipse-local-classification')).toContainText('Partial'); expect(errors).toEqual([]);
+  await openEclipseLab(page); await expect(page.getByTestId('eclipse-local-classification')).toContainText('Partial'); expect(errors).toEqual([]);
 });
 
 test('bounded finder lists actual eclipses, empty range and invalid range; selection changes single UTC',async({page})=>{
-  await open(page); await page.getByTestId('view-eclipses').click();
+  await open(page); await openEclipseLab(page);
   await search(page,'solar','2024-01-01 00:00:00','2025-01-01 00:00:00'); await expect(page.getByTestId('eclipse-select')).toHaveCount(2);
   await page.getByTestId('eclipse-select').first().click(); await expect(page.getByTestId('time-utc')).toHaveValue('2024-04-08 18:17:19');
   await search(page,'lunar','2024-03-01 00:00:00','2024-04-01 00:00:00'); await expect(page.getByTestId('eclipse-select')).toHaveCount(1); await expect(page.getByTestId('eclipse-results')).toContainText('Penumbral');
@@ -73,7 +89,7 @@ test('cancel terminates a real worker during startup, then new work can finish w
       override terminate() { clearTimeout(this.pending); record.p10Terminations++; super.terminate(); }
     };
   });
-  await open(page); await page.getByTestId('view-eclipses').click();
+  await open(page); await openEclipseLab(page);
   await search(page,'solar','2024-01-01 00:00:00','2025-01-01 00:00:00'); await expect(page.getByTestId('eclipse-cancel')).toBeEnabled(); await page.getByTestId('eclipse-cancel').click();
   await expect(page.getByTestId('eclipse-job-status')).toContainText('cancel'); expect(await page.evaluate(()=>(window as unknown as {p10Terminations:number}).p10Terminations)).toBe(1);
   await search(page,'solar','2024-04-01 00:00:00','2024-04-10 00:00:00'); await expect(page.getByTestId('eclipse-select')).toHaveCount(1);
@@ -84,7 +100,11 @@ test('disk radius ratios stay physical through common zoom; sphere origin overri
   const radius=async()=>({sun:Number(await page.getByTestId('eclipse-target-disk').getAttribute('r')),moon:Number(await page.getByTestId('eclipse-occluder-disk').getAttribute('r'))});
   const a=await radius(); await page.getByTestId('eclipse-zoom').fill('2'); const b=await radius(); expect(b.sun/a.sun).toBeCloseTo(2,12); expect(b.moon/a.moon).toBeCloseTo(2,12); expect(b.moon/b.sun).toBeCloseTo(a.moon/a.sun,12);
   const data=await page.evaluate(()=>window.__SAL_DEBUG__!.observer()); expect(Number(await page.getByTestId('eclipse-disks').getAttribute('data-utc'))).toBe(data.utcMs);
-  await page.getByTestId('preset-restore').click(); await expect(page.getByTestId('view-sphere')).toHaveAttribute('aria-pressed','true');
+  await page.getByTestId('view-experiments').click();
+  const back = page.getByTestId('exp-back-hub');
+  if ((await back.count()) > 0 && (await back.isVisible())) await back.click();
+  await page.getByTestId('preset-restore').click();
+  await expect(page.getByTestId('view-experiments')).toHaveAttribute('aria-pressed','true');
 });
 
 test('screenshots for the record: Persian solar, lunar, English minimum window, white sphere inset',async({page})=>{

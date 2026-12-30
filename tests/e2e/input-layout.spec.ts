@@ -30,9 +30,10 @@ for (const language of ['fa','en']) for (const width of [800,1000,1360]) test(`n
   await expect(page.getByTestId('radius-value')).toHaveAttribute('aria-invalid','true');
   await page.getByTestId('radius-value').fill('123456789012345678901');
   await expect(page.getByTestId('radius-value')).toHaveAttribute('aria-invalid','false');
-  for (const view of ['sphere','map','observer','gnomon','experiments','eclipses']) {
+  for (const view of ['sphere','map','observer','gnomon','experiments','satellites']) {
     await page.getByTestId(`view-${view}`).click(); await contained(page);
     if (view === 'gnomon') {
+      await page.getByTestId('gnomon-advanced-details').locator('> summary').click();
       const height = page.getByTestId('gnomon-height'); await height.fill('12.5'); await height.press('Enter');
       await height.focus(); await height.press('ArrowUp'); await height.press('Enter');
       expect(Number(await height.inputValue())).toBeGreaterThan(12.5);
@@ -64,6 +65,8 @@ test('precision and observer panel visibility leave raw coordinates and cameras 
   const box = await page.getByTestId('fp-viewport').boundingBox();
   await page.getByTestId('observer-info-toggle').click(); await expect(page.getByTestId('sky-panel')).toBeHidden();
   expect(await page.evaluate(() => window.__SAL_DEBUG__!.skyCamera())).toEqual(sky);
-  expect(await page.getByTestId('fp-viewport').boundingBox()).toEqual(box);
+  const expandedBox = await page.getByTestId('fp-viewport').boundingBox();
+  expect(expandedBox!.height).toBeCloseTo(box!.height, 1);
+  expect(expandedBox!.width).toBeGreaterThan(box!.width);
   await page.getByTestId('observer-info-toggle').click(); await expect(page.getByTestId('sky-panel')).toBeVisible();
 });

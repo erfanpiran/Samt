@@ -1,6 +1,6 @@
 {
   "schemaVersion": "sal.problem.v1",
-  "bankVersion": "2.0.0",
+  "bankVersion": "2.1.0",
   "author": "Erfan Piran",
   "sources": [
     "W. M. Smart — Textbook on Spherical Astronomy (6th ed.)",
@@ -1586,6 +1586,469 @@
       "visualVerifyAction": {
         "revealLockedFields": true,
         "highlightOverlay": "satellite-orbit"
+      }
+    },
+    {
+      "id": "oly-25-spherical-cap-solid-angle",
+      "difficulty": "intro",
+      "topic": "spherical-area",
+      "module": "celestial-sphere",
+      "source": "SAMT Original (IOAA Foundation)",
+      "title": {
+        "en": "Spherical Cap Solid Angle & Sky Fraction (z ≤ 30°)",
+        "fa": "زاویهٔ فضایی کلاهک کروی و سهم آسمان (z ≤ 30°)"
+      },
+      "statement": {
+        "en": "An observatory dome surveys all stars within zenith distance z ≤ 30°. Compute (a) the solid angle Ω of this spherical cap in steradians (sr), and (b) the percentage of the full 4π celestial sphere it covers.",
+        "fa": "یک رصدخانه تمام ستارگان با فاصلهٔ سرسویی z ≤ 30° را پوشش می‌دهد. (الف) زاویهٔ فضایی Ω این کلاهک کروی را بر حسب استرادیان (sr) و (ب) درصد پوشش آن از کل کرهٔ سماوی (4π) را محاسبه کنید."
+      },
+      "initialScene": {
+        "view": "sphere",
+        "dateUtc": "2026-06-21T20:00:00Z",
+        "observer": {
+          "latDeg": 35.69,
+          "lonDeg": 51.39,
+          "heightM": 1190
+        },
+        "lockedFields": []
+      },
+      "questions": [
+        {
+          "id": "q25a",
+          "prompt": {
+            "en": "Solid angle Ω (sr)",
+            "fa": "زاویهٔ فضایی Ω (استرادیان)"
+          },
+          "type": "numeric",
+          "unit": "sr",
+          "answer": 0.8418,
+          "tolerance": 0.005
+        },
+        {
+          "id": "q25b",
+          "prompt": {
+            "en": "Percentage of full sky (%)",
+            "fa": "درصد از کل آسمان (%)"
+          },
+          "type": "numeric",
+          "unit": "%",
+          "answer": 6.7,
+          "tolerance": 0.08
+        }
+      ],
+      "hints": [
+        {
+          "en": "Use the spherical cap solid-angle formula Ω = 2π(1 − cos θ) with θ = 30°.",
+          "fa": "از فرمول زاویهٔ فضایی کلاهک کروی Ω = 2π(1 − cos θ) با θ = 30° استفاده کنید."
+        },
+        {
+          "en": "The full sphere has solid angle 4π sr, so f = Ω / (4π) = (1 − cos θ)/2.",
+          "fa": "کل کره ۴π استرادیان است؛ بنابراین درصد پوشش برابر (1 − cos θ)/2 × 100% می‌شود."
+        }
+      ],
+      "solutionSteps": [
+        {
+          "en": "1. Ω = 2π(1 − cos 30°) = 2π(1 − 0.86603) = 0.8418 sr.",
+          "fa": "۱. Ω = 2π(1 − cos 30°) = 0.8418 استرادیان."
+        },
+        {
+          "en": "2. f = Ω / (4π) × 100% = (1 − 0.86603) / 2 × 100% = 6.70%.",
+          "fa": "۲. f = 0.8418 / (4π) × 100% = 6.70%."
+        }
+      ],
+      "visualVerifyAction": {
+        "revealLockedFields": true,
+        "highlightOverlay": "circumpolar-cap"
+      }
+    },
+    {
+      "id": "oly-26-girard-excess-earth-area",
+      "difficulty": "intro",
+      "topic": "spherical-area",
+      "module": "celestial-sphere",
+      "source": "SAMT Original (Girard's Theorem)",
+      "title": {
+        "en": "Girard's Theorem, Spherical Excess & Surface Area on Earth",
+        "fa": "قضیهٔ ژیرارد، مازاد کروی و مساحت سطح روی زمین"
+      },
+      "statement": {
+        "en": "A spherical triangle has interior angles A = 90°, B = 75°, and C = 60°. (a) Find its spherical excess E (solid angle Ω in steradians on a unit sphere). (b) Compute its surface area on Earth assuming R = 6371 km (in km²).",
+        "fa": "مثلثی کروی دارای زوایای داخلی A = 90°، B = 75° و C = 60° است. (الف) مازاد کروی E (زاویهٔ فضایی Ω بر حسب استرادیان روی کرهٔ واحد) و (ب) مساحت آن را روی زمین با شعاع R = 6371 km (بر حسب km²) بیابید."
+      },
+      "initialScene": {
+        "view": "sphere",
+        "dateUtc": "2026-03-20T12:00:00Z",
+        "observer": {
+          "latDeg": 35.69,
+          "lonDeg": 51.39,
+          "heightM": 0
+        },
+        "lockedFields": []
+      },
+      "questions": [
+        {
+          "id": "q26a",
+          "prompt": {
+            "en": "Spherical excess Ω (sr)",
+            "fa": "مازاد کروی Ω (استرادیان)"
+          },
+          "type": "numeric",
+          "unit": "sr",
+          "answer": 0.7854,
+          "tolerance": 0.005
+        },
+        {
+          "id": "q26b",
+          "prompt": {
+            "en": "Surface area on Earth (km²)",
+            "fa": "مساحت روی زمین (km²)"
+          },
+          "type": "numeric",
+          "unit": "km²",
+          "answer": 31879030,
+          "tolerance": 50000
+        }
+      ],
+      "hints": [
+        {
+          "en": "By Girard's Theorem, E = A + B + C − 180° converted to radians.",
+          "fa": "طبق قضیهٔ ژیرارد، E = A + B + C − 180° است که باید به رادیان تبدیل شود."
+        },
+        {
+          "en": "Multiply the excess in radians by R² = 6371² km².",
+          "fa": "مازاد کروی بر حسب رادیان را در R² = 6371² ضرب کنید."
+        }
+      ],
+      "solutionSteps": [
+        {
+          "en": "1. E = 90° + 75° + 60° − 180° = 45° = π/4 ≈ 0.7854 sr.",
+          "fa": "۱. E = 90° + 75° + 60° − 180° = 45° = π/4 ≈ 0.7854 استرادیان."
+        },
+        {
+          "en": "2. S = R²·E = 6371² × (π/4) = 31,879,030 km².",
+          "fa": "۲. S = R²·E = 6371² × (π/4) = 31,879,030 کیلومتر مربع."
+        }
+      ],
+      "visualVerifyAction": {
+        "revealLockedFields": true,
+        "highlightOverlay": "great-circle-arc"
+      }
+    },
+    {
+      "id": "oly-27-mercator-area-distortion",
+      "difficulty": "intermediate",
+      "topic": "projections",
+      "module": "earth-map",
+      "source": "SAMT Original (Projections)",
+      "title": {
+        "en": "Mercator Projection Area Distortion Factor",
+        "fa": "ضریب بزرگ‌نمایی مساحت در تسطیح مرکاتور"
+      },
+      "statement": {
+        "en": "A conformal Mercator map preserves local angles by stretching both East–West and North–South scales equally by sec φ. Compute the ratio of apparent map area to true area (relative to the Equator) at (a) φ = 60° and (b) φ = 45°.",
+        "fa": "نقشهٔ هم‌دیس مرکاتور با افزایش برابر مقیاس شرقی–غربی و شمالی–جنوبی به اندازهٔ sec φ، زوایای محلی را حفظ می‌کند. نسبت مساحت ظاهری روی نقشه به مساحت واقعی (نسبت به استوا) را در (الف) عرض φ = 60° و (ب) عرض φ = 45° محاسبه کنید."
+      },
+      "initialScene": {
+        "view": "map",
+        "dateUtc": "2026-06-21T12:00:00Z",
+        "observer": {
+          "latDeg": 60.0,
+          "lonDeg": 10.0,
+          "heightM": 0
+        },
+        "lockedFields": []
+      },
+      "questions": [
+        {
+          "id": "q27a",
+          "prompt": {
+            "en": "Area ratio at φ = 60° (×)",
+            "fa": "نسبت مساحت در φ = 60° (برابر)"
+          },
+          "type": "numeric",
+          "unit": "×",
+          "answer": 4.0,
+          "tolerance": 0.03
+        },
+        {
+          "id": "q27b",
+          "prompt": {
+            "en": "Area ratio at φ = 45° (×)",
+            "fa": "نسبت مساحت در φ = 45° (برابر)"
+          },
+          "type": "numeric",
+          "unit": "×",
+          "answer": 2.0,
+          "tolerance": 0.03
+        }
+      ],
+      "hints": [
+        {
+          "en": "Because both orthogonal linear scales equal sec φ, the area scale factor is σ_A = sec²φ = 1 / cos²φ.",
+          "fa": "چون هر دو مقیاس عمود بر هم sec φ هستند، ضریب مساحت برابر sec²φ = 1 / cos²φ است."
+        }
+      ],
+      "solutionSteps": [
+        {
+          "en": "1. At φ = 60°, cos 60° = 0.5 ⇒ σ_A = 1 / 0.25 = 4.00×.",
+          "fa": "۱. در φ = 60°: cos 60° = 0.5 ⇒ σ_A = 4.00 برابر."
+        },
+        {
+          "en": "2. At φ = 45°, cos 45° = √2/2 ⇒ σ_A = 1 / 0.5 = 2.00×.",
+          "fa": "۲. در φ = 45°: cos 45° = √2/2 ⇒ σ_A = 2.00 برابر."
+        }
+      ],
+      "visualVerifyAction": {
+        "revealLockedFields": true,
+        "highlightOverlay": "earth-parallels"
+      }
+    },
+    {
+      "id": "oly-28-polar-stereographic-radius",
+      "difficulty": "intermediate",
+      "topic": "astrolabe",
+      "module": "celestial-sphere",
+      "source": "SAMT Original (Astrolabe Geometry)",
+      "title": {
+        "en": "Declination Circle Radius on a Polar Stereographic Astrolabe",
+        "fa": "شعاع دایرهٔ میل روی اسطرلاب استریوگرافیک قطبی"
+      },
+      "statement": {
+        "en": "A North-Polar stereographic astrolabe plate projects from the South Celestial Pole onto the equatorial plane with an equator circle of radius R₀ = 10.0 cm. Calculate the radius r (in cm) of the declination circle δ = +30° on the plate.",
+        "fa": "صفحهٔ یک اسطرلاب استریوگرافیک قطب شمال از قطب جنوب سماوی روی صفحهٔ استوا نگاشته می‌شود و شعاع دایرهٔ استوا R₀ = 10.0 cm است. شعاع r (سانتی‌متر) دایرهٔ میل δ = +30° روی این صفحه چقدر است؟"
+      },
+      "initialScene": {
+        "view": "map",
+        "dateUtc": "2026-06-21T21:00:00Z",
+        "observer": {
+          "latDeg": 35.69,
+          "lonDeg": 51.39,
+          "heightM": 0
+        },
+        "lockedFields": []
+      },
+      "questions": [
+        {
+          "id": "q28a",
+          "prompt": {
+            "en": "Radius r for δ = +30° (cm)",
+            "fa": "شعاع r برای میل δ = +30° (cm)"
+          },
+          "type": "numeric",
+          "unit": "cm",
+          "answer": 5.77,
+          "tolerance": 0.05
+        }
+      ],
+      "hints": [
+        {
+          "en": "Use r = R₀ · tan((90° − δ)/2) for stereographic projection from the South Celestial Pole.",
+          "fa": "برای تسطیح استریوگرافیک از قطب جنوب سماوی از رابطهٔ r = R₀ · tan((90° − δ)/2) استفاده کنید."
+        }
+      ],
+      "solutionSteps": [
+        {
+          "en": "1. (90° − 30°) / 2 = 30° ⇒ r = 10.0 × tan(30°) = 10.0 / √3 ≈ 5.77 cm.",
+          "fa": "۱. r = 10.0 × tan(30°) ≈ 5.77 سانتی‌متر."
+        }
+      ],
+      "visualVerifyAction": {
+        "revealLockedFields": true,
+        "highlightOverlay": "celestial-equator"
+      }
+    },
+    {
+      "id": "oly-29-four-stars-same-azimuth",
+      "difficulty": "national",
+      "topic": "spherical-trig",
+      "module": "celestial-sphere",
+      "source": "Iranian Astronomy Olympiad (Rotating Zenith)",
+      "title": {
+        "en": "Same-Azimuth Four Stars — Rotating Zenith",
+        "fa": "چهار ستارهٔ هم‌سمت — تکنیک سرسوی چرخان"
+      },
+      "statement": {
+        "en": "Four stars share the same azimuth at one instant. Exactly 3.00 hours later, the altitude of all four stars has decreased by the exact same amount, 35.0°. Using cos 35° = sin²φ + cos²φ cos θ, find the magnitude of the observer's latitude |φ| (in degrees).",
+        "fa": "چهار ستاره در یک لحظه هم‌سمت هستند. دقیقاً ۳٫۰۰ ساعت بعد، ارتفاع هر چهار ستاره دقیقاً به اندازهٔ ۳۵٫۰° کاهش یافته است. با استفاده از رابطهٔ cos 35° = sin²φ + cos²φ cos θ قدر مطلق عرض جغرافیایی ناظر |φ| (بر حسب درجه) را بیابید."
+      },
+      "initialScene": {
+        "view": "sphere",
+        "dateUtc": "2026-03-20T18:00:00Z",
+        "observer": {
+          "latDeg": 38.21,
+          "lonDeg": 51.39,
+          "heightM": 0
+        },
+        "lockedFields": [
+          "observer.latDeg"
+        ]
+      },
+      "questions": [
+        {
+          "id": "q29a",
+          "prompt": {
+            "en": "Latitude magnitude |φ| (deg)",
+            "fa": "قدر مطلق عرض جغرافیایی |φ| (درجه)"
+          },
+          "type": "numeric",
+          "unit": "deg",
+          "answer": 38.21,
+          "tolerance": 0.45
+        }
+      ],
+      "hints": [
+        {
+          "en": "In the rotating-zenith frame, all four stars keep constant angular distance from the new zenith only if the rotation angle ZZ' equals the altitude drop 35.0°.",
+          "fa": "در دستگاه سرسوی چرخان، تنها زمانی تغییر ارتفاع هر چهار ستاره برابر ۳۵٫۰° است که فاصلهٔ زاویه‌ای ZZ' برابر ۳۵٫۰° باشد."
+        },
+        {
+          "en": "Apply the spherical law of cosines to isosceles triangle PZZ' with sides 90° − φ, 90° − φ, and included angle θ = 3 × 15° = 45°.",
+          "fa": "قانون کسینوس‌ها را روی مثلث متساوی‌الساقین PZZ' با اضلاع 90° − φ و زاویهٔ رأس θ = 45° بنویسید."
+        }
+      ],
+      "solutionSteps": [
+        {
+          "en": "1. After 3.00 h the zenith rotates by θ = 45.0° (solar) or 45.12° (sidereal) along colatitude 90° − φ.",
+          "fa": "۱. پس از ۳٫۰۰ ساعت، سرسو به اندازهٔ θ = 45.0° (خورشیدی) یا ۴۵٫۱۲° (نجومی) می‌چرخد."
+        },
+        {
+          "en": "2. cos 35° = sin²φ + cos²φ cos θ ⇒ sin²φ = (cos 35° − cos θ) / (1 − cos θ).",
+          "fa": "۲. از قانون کسینوس‌ها: sin²φ = (cos 35° − cos θ) / (1 − cos θ)."
+        },
+        {
+          "en": "3. For θ = 45.0°: sin²φ = 0.3826 ⇒ |φ| = 38.21° (sidereal gives 38.39°).",
+          "fa": "۳. برای θ = 45.0°: قدر مطلق عرض برابر ۳۸٫۲۱° است (با ساعت نجومی ۳۸٫۳۹°)."
+        }
+      ],
+      "visualVerifyAction": {
+        "revealLockedFields": true,
+        "highlightOverlay": "celestial-equator"
+      }
+    },
+    {
+      "id": "oly-30-equal-altitude-tangency",
+      "difficulty": "ioaa",
+      "topic": "diurnal-arc",
+      "module": "celestial-sphere",
+      "source": "Iranian Astronomy Olympiad (Perpendicular Bisector)",
+      "title": {
+        "en": "Equal Altitude Once Per Day — Spherical Perpendicular Bisector",
+        "fa": "هم‌ارتفاعی فقط یک بار در روز — عمودمنصف کروی"
+      },
+      "statement": {
+        "en": "Procyon (A: α = 7h 39m, δ = +5.22°) and Sirius (B: α = 6h 49m, δ = −16.72°) reach equal altitude above the horizon only once per sidereal day at an observer's latitude φ. Find φ in degrees (use a negative sign for Southern latitude).",
+        "fa": "شعرای شامی (A: α = 7h 39m, δ = +5.22°) و شعرای یمانی (B: α = 6h 49m, δ = −16.72°) در عرض جغرافیایی φ فقط یک بار در هر روز نجومی بالای افق هم‌ارتفاع می‌شوند. عرض جغرافیایی φ را بر حسب درجه بیابید (برای نیمکرهٔ جنوبی منفی)."
+      },
+      "initialScene": {
+        "view": "sphere",
+        "dateUtc": "2026-01-15T20:00:00Z",
+        "observer": {
+          "latDeg": -29.7,
+          "lonDeg": 51.39,
+          "heightM": 0
+        },
+        "lockedFields": [
+          "observer.latDeg"
+        ]
+      },
+      "questions": [
+        {
+          "id": "q30a",
+          "prompt": {
+            "en": "Observer latitude φ (deg, negative for South)",
+            "fa": "عرض جغرافیایی ناظر φ (درجه، منفی برای جنوب)"
+          },
+          "type": "numeric",
+          "unit": "deg",
+          "answer": -29.7,
+          "tolerance": 0.25
+        }
+      ],
+      "hints": [
+        {
+          "en": "Equal altitude means ZA = ZB, so zenith Z lies on the great-circle perpendicular bisector of AB with unit normal M̂ = normalize(n̂_A − n̂_B).",
+          "fa": "شرط هم‌ارتفاعی ZA = ZB یعنی سرسو Z روی عمودمنصف کروی کمان AB با بردار عمود M̂ = normalize(n̂_A − n̂_B) قرار می‌گیرد."
+        },
+        {
+          "en": "Tangency occurs when |φ| = 90° − |δ_M|. Check the sign of φ so both stars are above the horizon (h > 0°) at tangency!",
+          "fa": "مماس شدن در |φ| = 90° − |δ_M| رخ می‌دهد. علامت φ را طوری انتخاب کنید که هر دو ستاره در لحظهٔ تماس بالای افق باشند!"
+        }
+      ],
+      "solutionSteps": [
+        {
+          "en": "1. Compute unit vectors n̂_A (Procyon) and n̂_B (Sirius), then normal M̂ = normalize(n̂_A − n̂_B).",
+          "fa": "۱. بردارهای یکهٔ n̂_A و n̂_B و سپس بردار عمود M̂ = normalize(n̂_A − n̂_B) را محاسبه کنید."
+        },
+        {
+          "en": "2. The pole M̂ has |δ_M| = 60.30°, giving tangency latitude |φ| = 90° − 60.30° = 29.70°.",
+          "fa": "۲. میل قطب عمودمنصف ۶۰٫۳۰° است، پس قدر مطلق عرض ۲۹٫۷۰° خواهد بود."
+        },
+        {
+          "en": "3. At φ = −29.70° S, both stars reach +11.45° altitude at tangency (whereas at +29.70° N they are below the horizon, −4.36°). Hence φ = −29.70°.",
+          "fa": "۳. در φ = −29.70° جنوبی، هر دو ستاره در ارتفاع +۱۱٫۴۵° مماس می‌شوند (در +۲۹٫۷۰° شمالی زیر افق‌اند). پس φ = −29.70°."
+        }
+      ],
+      "visualVerifyAction": {
+        "revealLockedFields": true,
+        "highlightOverlay": "celestial-equator"
+      }
+    },
+    {
+      "id": "oly-31-vector-horizon-setting-angle",
+      "difficulty": "intermediate",
+      "topic": "pzx-triangle",
+      "module": "celestial-sphere",
+      "source": "SAMT Original (Vector Method)",
+      "title": {
+        "en": "Horizon Setting Angle via Vector Tangent",
+        "fa": "زاویهٔ غروب خورشید با افق از روش برداری"
+      },
+      "statement": {
+        "en": "Using the vector relation cos η = sin φ sec δ, calculate the angle η (in degrees) at which the Sun's diurnal path intersects the horizon at sunset on the June solstice (δ = +23.44°) as seen from Tehran (φ = 35.69° N).",
+        "fa": "با استفاده از رابطهٔ برداری cos η = sin φ sec δ، زاویهٔ η (بر حسب درجه) را که مسیر روزانهٔ خورشید در غروب انقلاب تابستانی (δ = +23.44°) در تهران (φ = 35.69° N) با افق می‌سازد محاسبه کنید."
+      },
+      "initialScene": {
+        "view": "sphere",
+        "dateUtc": "2026-06-21T16:30:00Z",
+        "observer": {
+          "latDeg": 35.69,
+          "lonDeg": 51.39,
+          "heightM": 1190
+        },
+        "lockedFields": []
+      },
+      "questions": [
+        {
+          "id": "q31a",
+          "prompt": {
+            "en": "Setting angle η with the horizon (deg)",
+            "fa": "زاویهٔ غروب η با افق (درجه)"
+          },
+          "type": "numeric",
+          "unit": "deg",
+          "answer": 50.52,
+          "tolerance": 0.2
+        }
+      ],
+      "hints": [
+        {
+          "en": "Substitute φ = 35.69° and δ = +23.44° directly into cos η = sin φ / cos δ.",
+          "fa": "مقادیر φ = 35.69° و δ = +23.44° را مستقیماً در cos η = sin φ / cos δ جایگذاری کنید."
+        }
+      ],
+      "solutionSteps": [
+        {
+          "en": "1. sin(35.69°) = 0.58340; cos(23.44°) = 0.91748.",
+          "fa": "۱. sin(35.69°) = 0.58340 و cos(23.44°) = 0.91748."
+        },
+        {
+          "en": "2. cos η = 0.58340 / 0.91748 = 0.63587 ⇒ η = 50.52°.",
+          "fa": "۲. cos η = 0.63587 ← η = 50.52°."
+        }
+      ],
+      "visualVerifyAction": {
+        "revealLockedFields": true,
+        "highlightOverlay": "celestial-equator"
       }
     }
   ]

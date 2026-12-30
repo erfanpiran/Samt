@@ -22,6 +22,17 @@ export async function pickOption(
     return;
   }
   await loc.click();
+  if (target === 'projection-select') {
+    const picker = page.getByTestId('projection-picker-panel');
+    await picker.waitFor({ state: 'visible' });
+    if (typeof choice === 'string') {
+      await picker.locator(`[data-option-value="${choice}"]`).click();
+    } else {
+      await picker.locator('[data-option-value]').filter({ hasText: choice.label }).first().click();
+    }
+    await picker.waitFor({ state: 'hidden' });
+    return;
+  }
   const menu = page.locator('[data-sal-overlay="select"]');
   await menu.waitFor({ state: 'visible' });
   if (typeof choice === 'string') {

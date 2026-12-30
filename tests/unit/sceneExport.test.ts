@@ -37,7 +37,7 @@ describe('coordinate display preferences', () => {
     useLabStore.getState().setCoordinatePrecision(8); useLabStore.getState().toggleObserverInfo();
     expect(useLabStore.getState().camera).toBe(before.camera);
     expect(useLabStore.getState().display).toBe(before.display);
-    for (const value of [-1,9,1.5,'2',Infinity]) expect(mergePersisted({coordinatePrecision:value}, before).coordinatePrecision).toBeNull();
+    for (const value of [-1,9,1.5,'2',Infinity]) expect(mergePersisted({coordinatePrecision:value}, before).coordinatePrecision).toBe(2);
     expect(mergePersisted({coordinatePrecision:0,observerInfoVisible:false}, before)).toMatchObject({coordinatePrecision:0,observerInfoVisible:false});
     useLabStore.setState(before);
   });

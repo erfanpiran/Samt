@@ -96,7 +96,7 @@ export const useSkyViewStore = create<SkyViewState>()(
       aspect: DEFAULT_ASPECT,
       coneEnabled: false,
       coneDeg: DEFAULT_CONE_DEG,
-      showFrustumOnSphere: true,
+      showFrustumOnSphere: false,
       primary: 'observer',
       setPrimary: (primary) => set({ primary }),
       setPointing: (pointing) => set({ pointing: normalizePointing(pointing) }),
@@ -116,7 +116,7 @@ export const useSkyViewStore = create<SkyViewState>()(
       setConeDeg: (deg) => set({ coneDeg: clampConeDeg(deg) }),
       setShowFrustumOnSphere: (showFrustumOnSphere) => set({ showFrustumOnSphere }),
       reset: () =>
-        set({ pointing: DEFAULT_POINTING, fovAxis: DEFAULT_FOV.axis, fovDeg: DEFAULT_FOV.degrees, coneEnabled: false, coneDeg: DEFAULT_CONE_DEG, showFrustumOnSphere: true }),
+        set({ pointing: DEFAULT_POINTING, fovAxis: DEFAULT_FOV.axis, fovDeg: DEFAULT_FOV.degrees, coneEnabled: false, coneDeg: DEFAULT_CONE_DEG, showFrustumOnSphere: false }),
     }),
     {
       name: 'sal.skyview.v1',
